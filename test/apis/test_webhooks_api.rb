@@ -20,7 +20,7 @@ class WebhooksApiTest < ApiTestBase
     limit = 10
     cursor = '3541d4fa-596d-428e-8a36-f274e1b3d505'
     cursor_direction = 'desc'
-    active = true
+    active = 'active'
 
     # Perform the API call through the SDK function
     result = @controller.list_webhooks(store_id, limit: limit, cursor: cursor,
@@ -207,36 +207,6 @@ class WebhooksApiTest < ApiTestBase
       ':false,"fired_on":"2026-04-11T15:30:10.000000Z","error_message":"Connec'\
       'tion timed out after 10s","created_on":"2026-04-11T15:30:00.000000Z"}],'\
       '"has_more":false}'
-    )
-    received_body = JSON.parse(@response_catcher.response.raw_body)
-    assert(ComparisonHelper.match_body(expected_body, received_body))
-  end
-
-  # Re-sends the webhook payload for a previously delivered (or failed) event. Returns 202 Accepted immediately; delivery is asynchronous.
-  def test_redeliver_webhook_event
-    # Parameters for the API call
-    store_id = '0cab399b-5621-425b-993b-f8507eba1e78'
-    id = 'c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4'
-    event_id = 'e1f2a3b4-c5d6-7890-efab-123456789cde'
-    idempotency_key = 'f64be872-353d-4c3c-84cb-3dc617fe89f7'
-
-    # Perform the API call through the SDK function
-    result = @controller.redeliver_webhook_event(
-      store_id, id, event_id, idempotency_key: idempotency_key
-    )
-
-    # Test response code
-    assert_equal(202, @response_catcher.response.status_code)
-    # Test headers
-    expected_headers = {}
-    expected_headers['content-type'] = 'application/json; charset=utf-8'
-
-    assert(ComparisonHelper.match_headers(expected_headers, @response_catcher.response.headers))
-
-    # Test whether the captured response is as we expected
-    refute_nil(result)
-    expected_body = JSON.parse(
-      '{}'
     )
     received_body = JSON.parse(@response_catcher.response.raw_body)
     assert(ComparisonHelper.match_body(expected_body, received_body))

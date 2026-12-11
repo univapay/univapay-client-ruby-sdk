@@ -13,19 +13,18 @@ Webhook envelope for charge lifecycle events. Fired as `charge_updated` whenever
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `id` | `UUID \| String` | Required | Unique ID of this webhook delivery. |
+| `id` | `UUID \| String` | Optional | Unique ID of this webhook delivery. |
 | `event` | [`ChargeEvent`](../../doc/models/charge-event.md) | Required | Event type discriminator — `charge_updated` or `charge_finished`. |
 | `data` | [`Charge`](../../doc/models/charge.md) | Optional | Charge resource returned by the payments API. |
-| `created_on` | `DateTime` | Required | Timestamp when the event was fired. |
+| `created_on` | `DateTime` | Optional | Timestamp when the event was fired. |
 | `additional_properties` | `Hash[String, Object]` | Optional | - |
 
 ## Example
 
 ```ruby
 charge_webhook_event = ChargeWebhookEvent.new(
-  id: '11ef0000-0000-4000-8000-000000000001',
   event: ChargeEvent::CHARGE_UPDATED,
-  created_on: DateTimeHelper.from_rfc3339('2026-04-09T07:35:50.000000Z'),
+  id: '11ef0000-0000-4000-8000-000000000001',
   data: Charge.new(
     id: '6efb4e5c-690a-40f3-a4f1-0e19c5f84e98',
     store_id: '11edf541-c42d-653c-8c3d-dfe0a55f95c0',
@@ -43,7 +42,8 @@ charge_webhook_event = ChargeWebhookEvent.new(
     error: nil,
     mode: ChargeMode::TEST,
     created_on: DateTimeHelper.from_rfc3339('2024-06-26T01:51:30.000000Z')
-  )
+  ),
+  created_on: DateTimeHelper.from_rfc3339('2026-04-09T07:35:50.000000Z')
 )
 ```
 

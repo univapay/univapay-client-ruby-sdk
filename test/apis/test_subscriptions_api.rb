@@ -13,7 +13,7 @@ class SubscriptionsApiTest < ApiTestBase
     @response_catcher = @controller.http_call_back
   end
 
-  # Creates a new subscription.
+  # Creates a new subscription. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
   def test_create_subscription
     # Parameters for the API call
     idempotency_key = 'f64be872-353d-4c3c-84cb-3dc617fe89f7'
@@ -656,7 +656,7 @@ class SubscriptionsApiTest < ApiTestBase
     assert(ComparisonHelper.match_body(expected_body, received_body))
   end
 
-  # Replaces the payment method (transaction token) used for a subscription. Useful when a card expires or a customer wants to switch payment methods. The new token must belong to the same store, be active, and match the subscription's processing mode (live/test). One-time tokens are not accepted; use a recurring or subscription token.
+  # Replaces the payment method (transaction token) used for a subscription. Useful when a card expires or a customer wants to switch payment methods. The new token must belong to the same store, be active, and match the subscription's processing mode (live/test). One-time tokens are not accepted; use a recurring or subscription token. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
   def test_update_subscription_token
     # Parameters for the API call
     store_id = '0cab399b-5621-425b-993b-f8507eba1e78'

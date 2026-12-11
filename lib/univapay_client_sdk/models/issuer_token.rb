@@ -30,7 +30,7 @@ module UnivapayClientSdk
     # JSON must be converted by the client to match the expected `content_type`
     # (e.g., transformed into an `application/x-www-form-urlencoded` string)
     # before sending the POST request.
-    # @return [IssuerTokenPayload]
+    # @return [Object]
     attr_accessor :payload
 
     # (Bank Transfer) Unique ID of the bank account issued by the connected
@@ -124,7 +124,7 @@ module UnivapayClientSdk
       payment_type = hash.key?('payment_type') ? hash['payment_type'] : nil
       issuer_token = hash.key?('issuer_token') ? hash['issuer_token'] : SKIP
       call_method = hash.key?('call_method') ? hash['call_method'] : SKIP
-      payload = IssuerTokenPayload.from_hash(hash['payload']) if hash['payload']
+      payload = hash.key?('payload') ? hash['payload'] : SKIP
       account_id = hash.key?('account_id') ? hash['account_id'] : SKIP
       branch_code = hash.key?('branch_code') ? hash['branch_code'] : SKIP
       branch_name = hash.key?('branch_name') ? hash['branch_name'] : SKIP

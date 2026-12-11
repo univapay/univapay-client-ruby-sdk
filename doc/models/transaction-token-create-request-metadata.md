@@ -3,7 +3,7 @@
 
 A free-form dictionary for custom metadata.
 
-*This model accepts additional fields of type [String | TrueClass | FalseClass | Float](../../doc/models/containers/transaction-token-create-metadata-props.md).*
+*This model accepts additional fields of type [String | nil | Integer | Float | TrueClass | FalseClass | Array[String | FalseClass]](../../doc/models/containers/transaction-token-create-metadata-props.md).*
 
 ## Structure
 
@@ -17,7 +17,7 @@ A free-form dictionary for custom metadata.
 | `univapay_customer_id` | `UUID \| String` | Optional | Customer ID. |
 | `univapay_name` | `String` | Optional | Consumer name passed to payment processors that require it (e.g., konbini, bank transfer). |
 | `univapay_phone_number` | `String` | Optional | Consumer phone number passed to payment processors that require it. |
-| `additional_properties` | Hash[String, String \| TrueClass \| FalseClass \| Float] | Optional | Transaction Token Create Metadata Props schema. |
+| `additional_properties` | Hash[String, String \| nil \| Integer \| Float \| TrueClass \| FalseClass \| Array[String \| FalseClass]] | Optional | Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract. |
 
 ## Example
 

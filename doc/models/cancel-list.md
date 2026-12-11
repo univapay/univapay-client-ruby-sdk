@@ -37,8 +37,8 @@ cancel_list = CancelList.new(
       ),
       metadata: GenericMetadata.new(
         order_id: 'ORD-987',
-        univapay_name: 'univapay-name8',
-        univapay_phone_number: 'univapay-phone-number2',
+        univapay_name: 'String9',
+        univapay_phone_number: 'String3',
         additional_properties: {
           'exampleAdditionalProperty' => 'String4'
         }
@@ -65,8 +65,8 @@ cancel_list = CancelList.new(
       ),
       metadata: GenericMetadata.new(
         order_id: 'ORD-988',
-        univapay_name: 'univapay-name8',
-        univapay_phone_number: 'univapay-phone-number2',
+        univapay_name: 'String9',
+        univapay_phone_number: 'String3',
         additional_properties: {
           'exampleAdditionalProperty' => 'String4'
         }

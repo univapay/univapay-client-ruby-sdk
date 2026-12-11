@@ -8,9 +8,11 @@ module UnivapayClientSdk
   # reasons that merchants cannot set but may still observe on fetched refunds.
   # `duplicate`: A duplicate charge was made. `fraud`: The charge is fraudulent.
   # `customer_request`: The customer requested the refund. `system_failure`: An
-  # internal system failure triggered the refund. `chargeback`: A chargeback was
-  # raised. `chargeback_fee_exempt`: A fee-exempt chargeback.
-  # `chargeback_reverse`: A chargeback reversal.
+  # internal system failure triggered the refund. `admin_initiated_silent`: A
+  # refund issued by the platform operator that sends no webhook or
+  # notification. `chargeback`: A chargeback was raised.
+  # `chargeback_fee_exempt`: A fee-exempt chargeback. `chargeback_reverse`: A
+  # chargeback reversal.
   class RefundReasonResponse
     REFUND_REASON_RESPONSE = [
       # TODO: Write general description for DUPLICATE
@@ -24,6 +26,9 @@ module UnivapayClientSdk
 
       # TODO: Write general description for SYSTEM_FAILURE
       SYSTEM_FAILURE = 'system_failure'.freeze,
+
+      # TODO: Write general description for ADMIN_INITIATED_SILENT
+      ADMIN_INITIATED_SILENT = 'admin_initiated_silent'.freeze,
 
       # TODO: Write general description for CHARGEBACK
       CHARGEBACK = 'chargeback'.freeze,
@@ -51,6 +56,7 @@ module UnivapayClientSdk
       when 'fraud' then FRAUD
       when 'customer_request' then CUSTOMER_REQUEST
       when 'system_failure' then SYSTEM_FAILURE
+      when 'admin_initiated_silent' then ADMIN_INITIATED_SILENT
       when 'chargeback' then CHARGEBACK
       when 'chargeback_fee_exempt' then CHARGEBACK_FEE_EXEMPT
       when 'chargeback_reverse' then CHARGEBACK_REVERSE

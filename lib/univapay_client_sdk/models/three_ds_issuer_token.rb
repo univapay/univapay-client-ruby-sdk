@@ -27,7 +27,7 @@ module UnivapayClientSdk
     # JSON must be converted by the client to match the expected `content_type`
     # (e.g., transformed into an `application/x-www-form-urlencoded` string)
     # before sending the POST request.
-    # @return [IssuerTokenPayload]
+    # @return [Object]
     attr_accessor :payload
 
     # The expected content type of the payload required by the card issuer's
@@ -80,7 +80,7 @@ module UnivapayClientSdk
       # Extract variables from the hash.
       issuer_token = hash.key?('issuer_token') ? hash['issuer_token'] : nil
       content_type = hash.key?('content_type') ? hash['content_type'] : nil
-      payload = IssuerTokenPayload.from_hash(hash['payload']) if hash['payload']
+      payload = hash.key?('payload') ? hash['payload'] : SKIP
 
       # Create a new hash for additional properties, removing known properties.
       new_hash = hash.reject { |k, _| names.value?(k) }

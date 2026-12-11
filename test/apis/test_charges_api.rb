@@ -286,7 +286,7 @@ class ChargesApiTest < ApiTestBase
     assert(ComparisonHelper.match_body(expected_body, received_body))
   end
 
-  # Captures a previously authorized charge (where `capture` was set to false during creation).  The capture amount must be less than or equal to the authorized amount, and the currency must match. The request body — and both of its fields — is optional: if omitted entirely, the full outstanding authorized amount (in the originally requested currency) is captured.
+  # Captures a previously authorized charge (where `capture` was set to false during creation).  The capture amount must be less than or equal to the authorized amount, and the currency must match. The request body — and both of its fields — is optional: if omitted entirely, the full outstanding authorized amount (in the originally requested currency) is captured. Partial capture (an amount lower than the authorized amount) is available only where it is enabled; otherwise the request is rejected with `PARTIAL_CAPTURE_NOT_ALLOWED` on the `amount` field. Bank transfer charges always allow it.
   def test_capture_charge
     # Parameters for the API call
     store_id = '0cab399b-5621-425b-993b-f8507eba1e78'

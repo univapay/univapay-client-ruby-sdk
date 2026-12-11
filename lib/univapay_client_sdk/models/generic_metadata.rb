@@ -4,22 +4,32 @@
 # by APIMATIC v3.0 ( https://www.apimatic.io ).
 
 module UnivapayClientSdk
-  # A free-form dictionary for custom metadata.
+  # A free-form dictionary for custom metadata (for example `order_id`).
+  # Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number`
+  # (consumer phone number), passed to payment processors that require them
+  # (e.g., konbini, bank transfer). Values that look like numbers may be
+  # returned as numbers, even when sent as strings, so read every value as
+  # `GenericMetadataValue`.
   class GenericMetadata < BaseModel
     SKIP = Object.new
     private_constant :SKIP
 
-    # Example of a custom metadata key.
-    # @return [String]
+    # Allowed values for metadata properties. Values may be a string, number,
+    # boolean, null, or an array of any of the above — but not a nested object;
+    # the server rejects metadata whose direct property values are JSON objects.
+    # @return [Object]
     attr_accessor :order_id
 
-    # Consumer name passed to payment processors that require it (e.g., konbini,
-    # bank transfer).
-    # @return [String]
+    # Allowed values for metadata properties. Values may be a string, number,
+    # boolean, null, or an array of any of the above — but not a nested object;
+    # the server rejects metadata whose direct property values are JSON objects.
+    # @return [Object]
     attr_accessor :univapay_name
 
-    # Consumer phone number passed to payment processors that require it.
-    # @return [String]
+    # Allowed values for metadata properties. Values may be a string, number,
+    # boolean, null, or an array of any of the above — but not a nested object;
+    # the server rejects metadata whose direct property values are JSON objects.
+    # @return [Object]
     attr_accessor :univapay_phone_number
 
     # A mapping from model property names to API property names.
@@ -61,17 +71,22 @@ module UnivapayClientSdk
       return nil unless hash
 
       # Extract variables from the hash.
-      order_id = hash.key?('order_id') ? hash['order_id'] : SKIP
-      univapay_name = hash.key?('univapay-name') ? hash['univapay-name'] : SKIP
-      univapay_phone_number =
-        hash.key?('univapay-phone-number') ? hash['univapay-phone-number'] : SKIP
+      order_id = hash.key?('order_id') ? APIHelper.deserialize_union_type(
+        UnionTypeLookUp.get(:GenericMetadataValue), hash['order_id']
+      ) : SKIP
+      univapay_name = hash.key?('univapay-name') ? APIHelper.deserialize_union_type(
+        UnionTypeLookUp.get(:GenericMetadataValue), hash['univapay-name']
+      ) : SKIP
+      univapay_phone_number = hash.key?('univapay-phone-number') ? APIHelper.deserialize_union_type(
+        UnionTypeLookUp.get(:GenericMetadataValue), hash['univapay-phone-number']
+      ) : SKIP
 
       # Create a new hash for additional properties, removing known properties.
       new_hash = hash.reject { |k, _| names.value?(k) }
 
       additional_properties = APIHelper.get_additional_properties(
         new_hash, proc { |x|
-                    APIHelper.deserialize_union_type(UnionTypeLookUp.get(:GenericMetadataValue), x)
+                    APIHelper.deserialize_union_type(UnionTypeLookUp.get(:GenericMetadataValue2), x)
                   }
       )
 

@@ -5,16 +5,17 @@ Allowed values for metadata properties. Values may be a string, number, boolean,
 
 ## Data Type
 
-`String | Float | TrueClass | FalseClass | Array[Object]`
+`String | nil | Integer | Float | TrueClass | FalseClass | Array[String | FalseClass]`
 
 ## Cases
 
 | Type |
 |  --- |
 | `String` |
+| `Integer` |
 | `Float` |
 | `TrueClass \| FalseClass` |
-| `Array[Object]` |
+| [`Array[Mixed]`](../../../doc/models/containers/generic-metadata-array-item.md) |
 
 ## String
 
@@ -26,7 +27,7 @@ Allowed values for metadata properties. Values may be a string, number, boolean,
 value = 'sale'
 ```
 
-## Float
+## Integer
 
 ### Initialization Code
 
@@ -34,6 +35,16 @@ value = 'sale'
 
 ```ruby
 value = 10
+```
+
+## Float
+
+### Initialization Code
+
+#### Example
+
+```ruby
+value = 10.5
 ```
 
 ## TrueClass | FalseClass
@@ -46,7 +57,7 @@ value = 10
 value = true
 ```
 
-## Array[Object]
+## Array[Mixed]
 
 ### Initialization Code
 
@@ -54,8 +65,8 @@ value = true
 
 ```ruby
 value = [
-  JSON.parse('"sale"'),
-  JSON.parse('"promo"')
+  'sale',
+  'promo'
 ]
 ```
 

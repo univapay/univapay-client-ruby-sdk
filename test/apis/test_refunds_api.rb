@@ -132,7 +132,7 @@ class RefundsApiTest < ApiTestBase
     assert(ComparisonHelper.match_body(expected_body, received_body))
   end
 
-  # Updates metadata, message, or reason on an existing refund.
+  # Updates metadata, message, or reason on an existing refund. A reason change that is not allowed is rejected with `INVALID_REFUND_REASON`.
   def test_update_refund
     # Parameters for the API call
     store_id = '0cab399b-5621-425b-993b-f8507eba1e78'

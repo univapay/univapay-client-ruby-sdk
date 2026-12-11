@@ -42,9 +42,9 @@ refund_list = RefundList.new(
         }
       ),
       metadata: GenericMetadata.new(
-        order_id: 'order_id0',
-        univapay_name: 'univapay-name8',
-        univapay_phone_number: 'univapay-phone-number2',
+        order_id: 'String1',
+        univapay_name: 'String9',
+        univapay_phone_number: 'String3',
         additional_properties: {
           'exampleAdditionalProperty' => 'String4'
         }
@@ -76,8 +76,8 @@ refund_list = RefundList.new(
       ),
       metadata: GenericMetadata.new(
         order_id: 'ORD-1002',
-        univapay_name: 'univapay-name8',
-        univapay_phone_number: 'univapay-phone-number2',
+        univapay_name: 'String9',
+        univapay_phone_number: 'String3',
         additional_properties: {
           'exampleAdditionalProperty' => 'String4'
         }

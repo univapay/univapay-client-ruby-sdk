@@ -15,6 +15,7 @@ Subscription Period schema.
 | `WEEKLY` |
 | `BIWEEKLY` |
 | `MONTHLY` |
+| `BIMONTHLY` |
 | `QUARTERLY` |
 | `SEMIANNUALLY` |
 | `ANNUALLY` |
@@ -22,6 +23,6 @@ Subscription Period schema.
 ## Example
 
 ```ruby
-subscription_period = SubscriptionPeriod::WEEKLY
+subscription_period = SubscriptionPeriod::DAILY
 ```
 

@@ -34,9 +34,9 @@ transaction_history_list = TransactionHistoryList.new(
       type: TransactionHistoryType::CHARGE,
       status: TransactionHistoryStatus::SUCCESSFUL,
       metadata: GenericMetadata.new(
-        order_id: 'order_id0',
-        univapay_name: 'univapay-name8',
-        univapay_phone_number: 'univapay-phone-number2',
+        order_id: 'String1',
+        univapay_name: 'String9',
+        univapay_phone_number: 'String3',
         additional_properties: {
           'exampleAdditionalProperty' => 'String4'
         }
@@ -89,9 +89,9 @@ transaction_history_list = TransactionHistoryList.new(
       type: TransactionHistoryType::REFUND,
       status: TransactionHistoryStatus::SUCCESSFUL,
       metadata: GenericMetadata.new(
-        order_id: 'order_id0',
-        univapay_name: 'univapay-name8',
-        univapay_phone_number: 'univapay-phone-number2',
+        order_id: 'String1',
+        univapay_name: 'String9',
+        univapay_phone_number: 'String3',
         additional_properties: {
           'exampleAdditionalProperty' => 'String4'
         }

@@ -17,11 +17,10 @@ Transaction Token Create Request Payment Type schema.
 | `BANK_TRANSFER` |
 | `QR_SCAN` |
 | `QR_MERCHANT` |
-| `PAIDY` |
 
 ## Example
 
 ```ruby
-transaction_token_create_request_payment_type = TransactionTokenCreateRequestPaymentType::QR_SCAN
+transaction_token_create_request_payment_type = TransactionTokenCreateRequestPaymentType::CARD
 ```
 

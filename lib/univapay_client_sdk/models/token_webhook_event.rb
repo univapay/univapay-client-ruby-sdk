@@ -7,7 +7,7 @@ require 'date'
 module UnivapayClientSdk
   # Webhook envelope for transaction token lifecycle events. Fired as
   # `token_created` when a token is created, `token_updated` on metadata
-  # changes, `token_three_d_s_updated` on 3-D Secure data changes,
+  # changes, `token_three_ds_updated` on 3-D Secure data changes,
   # `token_cvv_auth_updated` on CVV authorization changes,
   # `token_cvv_auth_check_updated` on CVV auth check changes, `token_replaced`
   # when a token is replaced by a new one (e.g., after a card update), and
@@ -22,7 +22,7 @@ module UnivapayClientSdk
     attr_accessor :id
 
     # Event type discriminator — `token_created`, `token_updated`,
-    # `token_three_d_s_updated`, `token_cvv_auth_updated`,
+    # `token_three_ds_updated`, `token_cvv_auth_updated`,
     # `token_cvv_auth_check_updated`, `token_replaced`, or
     # `recurring_token_deleted`.
     # @return [TokenEvent]
@@ -51,7 +51,9 @@ module UnivapayClientSdk
     # An array for optional fields
     def self.optionals
       %w[
+        id
         data
+        created_on
       ]
     end
 
@@ -60,15 +62,15 @@ module UnivapayClientSdk
       []
     end
 
-    def initialize(id:, event:, created_on:, data: SKIP,
+    def initialize(event:, id: SKIP, data: SKIP, created_on: SKIP,
                    additional_properties: nil)
       # Add additional model properties to the instance
       additional_properties = {} if additional_properties.nil?
 
-      @id = id
+      @id = id unless id == SKIP
       @event = event
       @data = data unless data == SKIP
-      @created_on = created_on
+      @created_on = created_on unless created_on == SKIP
       @additional_properties = additional_properties
     end
 
@@ -77,14 +79,16 @@ module UnivapayClientSdk
       return nil unless hash
 
       # Extract variables from the hash.
-      id = hash.key?('id') ? hash['id'] : nil
       event = hash.key?('event') ? hash['event'] : nil
-      created_on = if hash.key?('created_on')
-                     (DateTimeHelper.from_rfc3339(hash['created_on']) if hash['created_on'])
-                   end
+      id = hash.key?('id') ? hash['id'] : SKIP
       data = hash.key?('data') ? APIHelper.deserialize_union_type(
         UnionTypeLookUp.get(:TransactionToken2), hash['data']
       ) : SKIP
+      created_on = if hash.key?('created_on')
+                     (DateTimeHelper.from_rfc3339(hash['created_on']) if hash['created_on'])
+                   else
+                     SKIP
+                   end
 
       # Create a new hash for additional properties, removing known properties.
       new_hash = hash.reject { |k, _| names.value?(k) }
@@ -94,10 +98,10 @@ module UnivapayClientSdk
       )
 
       # Create object from extracted values.
-      TokenWebhookEvent.new(id: id,
-                            event: event,
-                            created_on: created_on,
+      TokenWebhookEvent.new(event: event,
+                            id: id,
                             data: data,
+                            created_on: created_on,
                             additional_properties: additional_properties)
     end
 
@@ -109,26 +113,14 @@ module UnivapayClientSdk
     # @param [TokenWebhookEvent | Hash] The value against the validation is performed.
     def self.validate(value)
       if value.instance_of? self
-        return (
-          APIHelper.valid_type?(value.id,
-                                ->(val) { val.instance_of? String }) and
-            APIHelper.valid_type?(value.event,
-                                  ->(val) { TokenEvent.validate(val) }) and
-            APIHelper.valid_type?(value.created_on,
-                                  ->(val) { val.instance_of? DateTime })
-        )
+        return APIHelper.valid_type?(value.event,
+                                     ->(val) { TokenEvent.validate(val) })
       end
 
       return false unless value.instance_of? Hash
 
-      (
-        APIHelper.valid_type?(value['id'],
-                              ->(val) { val.instance_of? String }) and
-          APIHelper.valid_type?(value['event'],
-                                ->(val) { TokenEvent.validate(val) }) and
-          APIHelper.valid_type?(value['created_on'],
-                                ->(val) { val.instance_of? String })
-      )
+      APIHelper.valid_type?(value['event'],
+                            ->(val) { TokenEvent.validate(val) })
     end
 
     # Provides a human-readable string representation of the object.

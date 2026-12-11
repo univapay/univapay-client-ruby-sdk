@@ -34,7 +34,10 @@ module UnivapayClientSdk
 
     # An array for optional fields
     def self.optionals
-      []
+      %w[
+        id
+        created_on
+      ]
     end
 
     # An array for nullable fields
@@ -42,13 +45,14 @@ module UnivapayClientSdk
       []
     end
 
-    def initialize(id:, event:, created_on:, additional_properties: nil)
+    def initialize(event:, id: SKIP, created_on: SKIP,
+                   additional_properties: nil)
       # Add additional model properties to the instance
       additional_properties = {} if additional_properties.nil?
 
-      @id = id
+      @id = id unless id == SKIP
       @event = event
-      @created_on = created_on
+      @created_on = created_on unless created_on == SKIP
       @additional_properties = additional_properties
     end
 
@@ -57,10 +61,12 @@ module UnivapayClientSdk
       return nil unless hash
 
       # Extract variables from the hash.
-      id = hash.key?('id') ? hash['id'] : nil
       event = hash.key?('event') ? hash['event'] : nil
+      id = hash.key?('id') ? hash['id'] : SKIP
       created_on = if hash.key?('created_on')
                      (DateTimeHelper.from_rfc3339(hash['created_on']) if hash['created_on'])
+                   else
+                     SKIP
                    end
 
       # Create a new hash for additional properties, removing known properties.
@@ -71,8 +77,8 @@ module UnivapayClientSdk
       )
 
       # Create object from extracted values.
-      WebhookCallbackEnvelope.new(id: id,
-                                  event: event,
+      WebhookCallbackEnvelope.new(event: event,
+                                  id: id,
                                   created_on: created_on,
                                   additional_properties: additional_properties)
     end

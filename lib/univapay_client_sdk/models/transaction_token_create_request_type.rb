@@ -4,7 +4,11 @@
 # by APIMATIC v3.0 ( https://www.apimatic.io ).
 
 module UnivapayClientSdk
-  # Transaction Token Create Request Type schema.
+  # Token type to create. The allowed values depend on `payment_type`: `card`
+  # and `konbini` accept all three types; `bank_transfer` accepts `one_time` and
+  # `recurring` only; `online`, `qr_scan` and `qr_merchant` accept `one_time`
+  # only. Any other combination is rejected with `INVALID_TOKEN_TYPE` on the
+  # `type` field.
   class TransactionTokenCreateRequestType
     TRANSACTION_TOKEN_CREATE_REQUEST_TYPE = [
       # TODO: Write general description for ONE_TIME

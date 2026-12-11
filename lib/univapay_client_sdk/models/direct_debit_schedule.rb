@@ -22,7 +22,7 @@ module UnivapayClientSdk
     # The last date transfers can be registered or edited for this cycle
     # (振替データアップロード期限). After this, transfers lock.
     # @return [Date]
-    attr_accessor :merchant_bank_transfer_upload_deadline
+    attr_accessor :merchant_bank_account_upload_deadline
 
     # The date transfer results are reflected on the platform (振替結果反映日).
     # @return [Date]
@@ -39,8 +39,8 @@ module UnivapayClientSdk
         'merchant_bank_account_transfer_date'
       @_hash['merchant_bank_account_registration_deadline'] =
         'merchant_bank_account_registration_deadline'
-      @_hash['merchant_bank_transfer_upload_deadline'] =
-        'merchant_bank_transfer_upload_deadline'
+      @_hash['merchant_bank_account_upload_deadline'] =
+        'merchant_bank_account_upload_deadline'
       @_hash['platform_result_registration_date'] =
         'platform_result_registration_date'
       @_hash['platform_scheduled_payout'] = 'platform_scheduled_payout'
@@ -52,7 +52,7 @@ module UnivapayClientSdk
       %w[
         merchant_bank_account_transfer_date
         merchant_bank_account_registration_deadline
-        merchant_bank_transfer_upload_deadline
+        merchant_bank_account_upload_deadline
         platform_result_registration_date
         platform_scheduled_payout
       ]
@@ -65,7 +65,7 @@ module UnivapayClientSdk
 
     def initialize(merchant_bank_account_transfer_date: SKIP,
                    merchant_bank_account_registration_deadline: SKIP,
-                   merchant_bank_transfer_upload_deadline: SKIP,
+                   merchant_bank_account_upload_deadline: SKIP,
                    platform_result_registration_date: SKIP,
                    platform_scheduled_payout: SKIP, additional_properties: nil)
       # Add additional model properties to the instance
@@ -79,9 +79,9 @@ module UnivapayClientSdk
         @merchant_bank_account_registration_deadline =
           merchant_bank_account_registration_deadline
       end
-      unless merchant_bank_transfer_upload_deadline == SKIP
-        @merchant_bank_transfer_upload_deadline =
-          merchant_bank_transfer_upload_deadline
+      unless merchant_bank_account_upload_deadline == SKIP
+        @merchant_bank_account_upload_deadline =
+          merchant_bank_account_upload_deadline
       end
       unless platform_result_registration_date == SKIP
         @platform_result_registration_date =
@@ -103,8 +103,8 @@ module UnivapayClientSdk
         hash.key?('merchant_bank_account_transfer_date') ? hash['merchant_bank_account_transfer_date'] : SKIP
       merchant_bank_account_registration_deadline =
         hash.key?('merchant_bank_account_registration_deadline') ? hash['merchant_bank_account_registration_deadline'] : SKIP
-      merchant_bank_transfer_upload_deadline =
-        hash.key?('merchant_bank_transfer_upload_deadline') ? hash['merchant_bank_transfer_upload_deadline'] : SKIP
+      merchant_bank_account_upload_deadline =
+        hash.key?('merchant_bank_account_upload_deadline') ? hash['merchant_bank_account_upload_deadline'] : SKIP
       platform_result_registration_date =
         hash.key?('platform_result_registration_date') ? hash['platform_result_registration_date'] : SKIP
       platform_scheduled_payout =
@@ -120,7 +120,7 @@ module UnivapayClientSdk
       # Create object from extracted values.
       DirectDebitSchedule.new(merchant_bank_account_transfer_date: merchant_bank_account_transfer_date,
                               merchant_bank_account_registration_deadline: merchant_bank_account_registration_deadline,
-                              merchant_bank_transfer_upload_deadline: merchant_bank_transfer_upload_deadline,
+                              merchant_bank_account_upload_deadline: merchant_bank_account_upload_deadline,
                               platform_result_registration_date: platform_result_registration_date,
                               platform_scheduled_payout: platform_scheduled_payout,
                               additional_properties: additional_properties)
@@ -131,8 +131,8 @@ module UnivapayClientSdk
       class_name = self.class.name.split('::').last
       "<#{class_name} merchant_bank_account_transfer_date:"\
       " #{@merchant_bank_account_transfer_date}, merchant_bank_account_registration_deadline:"\
-      " #{@merchant_bank_account_registration_deadline}, merchant_bank_transfer_upload_deadline:"\
-      " #{@merchant_bank_transfer_upload_deadline}, platform_result_registration_date:"\
+      " #{@merchant_bank_account_registration_deadline}, merchant_bank_account_upload_deadline:"\
+      " #{@merchant_bank_account_upload_deadline}, platform_result_registration_date:"\
       " #{@platform_result_registration_date}, platform_scheduled_payout:"\
       " #{@platform_scheduled_payout}, additional_properties: #{@additional_properties}>"
     end
@@ -144,10 +144,10 @@ module UnivapayClientSdk
       " #{@merchant_bank_account_transfer_date.inspect},"\
       ' merchant_bank_account_registration_deadline:'\
       " #{@merchant_bank_account_registration_deadline.inspect},"\
-      ' merchant_bank_transfer_upload_deadline:'\
-      " #{@merchant_bank_transfer_upload_deadline.inspect}, platform_result_registration_date:"\
-      " #{@platform_result_registration_date.inspect}, platform_scheduled_payout:"\
-      " #{@platform_scheduled_payout.inspect}, additional_properties: #{@additional_properties}>"
+      " merchant_bank_account_upload_deadline: #{@merchant_bank_account_upload_deadline.inspect},"\
+      " platform_result_registration_date: #{@platform_result_registration_date.inspect},"\
+      " platform_scheduled_payout: #{@platform_scheduled_payout.inspect}, additional_properties:"\
+      " #{@additional_properties}>"
     end
   end
 end

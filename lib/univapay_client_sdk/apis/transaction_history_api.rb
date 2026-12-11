@@ -135,7 +135,7 @@ module UnivapayClientSdk
                    .query_param(new_parameter(cursor_direction, key: 'cursor_direction'))
                    .header_param(new_parameter('application/json', key: 'accept'))
                    .auth(Single.new('JWT_TOKEN'))
-                   .array_serialization_format(ArraySerializationFormat::UN_INDEXED))
+                   .array_serialization_format(ArraySerializationFormat::PLAIN))
         .response(new_response_handler
                     .deserializer(APIHelper.method(:custom_type_deserializer))
                     .deserialize_into(TransactionHistoryList.method(:from_hash))
@@ -308,7 +308,7 @@ module UnivapayClientSdk
                    .query_param(new_parameter(cursor_direction, key: 'cursor_direction'))
                    .header_param(new_parameter('application/json', key: 'accept'))
                    .auth(Single.new('JWT_TOKEN'))
-                   .array_serialization_format(ArraySerializationFormat::UN_INDEXED))
+                   .array_serialization_format(ArraySerializationFormat::PLAIN))
         .response(new_response_handler
                     .deserializer(APIHelper.method(:custom_type_deserializer))
                     .deserialize_into(TransactionHistoryList.method(:from_hash))

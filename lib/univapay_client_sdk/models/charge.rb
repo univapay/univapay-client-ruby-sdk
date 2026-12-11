@@ -94,7 +94,12 @@ module UnivapayClientSdk
     # @return [PaymentError]
     attr_accessor :error
 
-    # A free-form dictionary for custom metadata.
+    # A free-form dictionary for custom metadata (for example `order_id`).
+    # Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number`
+    # (consumer phone number), passed to payment processors that require them
+    # (e.g., konbini, bank transfer). Values that look like numbers may be
+    # returned as numbers, even when sent as strings, so read every value as
+    # `GenericMetadataValue`.
     # @return [GenericMetadata]
     attr_accessor :metadata
 

@@ -16,14 +16,14 @@ module UnivapayClientSdk
     # resource after which pagination should continue.
     # @param [CursorDirectionQuery] cursor_direction Optional parameter:
     # Pagination direction relative to the supplied cursor.
-    # @param [TrueClass | FalseClass] active Optional parameter: Filter by
-    # active status.
+    # @param [WebhookActiveFilter] active Optional parameter: Filter by active
+    # status.
     # @return [ApiResponse] Complete http response with raw body and status code.
     def list_webhooks(store_id,
                       limit: 10,
                       cursor: nil,
                       cursor_direction: CursorDirectionQuery::DESC,
-                      active: nil)
+                      active: WebhookActiveFilter::ACTIVE)
       @api_call
         .request(new_request_builder(HttpMethodEnum::GET,
                                      '/stores/{storeId}/webhooks',
@@ -358,74 +358,6 @@ module UnivapayClientSdk
         .response(new_response_handler
                     .deserializer(APIHelper.method(:custom_type_deserializer))
                     .deserialize_into(WebhookEventList.method(:from_hash))
-                    .is_api_response(true)
-                    .local_error_template('401',
-                                          'HTTP 401 Unauthorized: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('403',
-                                          'HTTP 403 Forbidden: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('404',
-                                          'HTTP 404 Not Found: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('400',
-                                          'HTTP 400 Bad Request: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('409',
-                                          'HTTP 409 Conflict: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('429',
-                                          'HTTP 429 Rate Limited: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('500',
-                                          'HTTP 500 Server Error: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('503',
-                                          'HTTP 503 Unavailable: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('504',
-                                          'HTTP 504 Timeout: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('default',
-                                          'HTTP {$statusCode}: {$response.body#/code}',
-                                          APIException))
-        .execute
-    end
-
-    # Re-sends the webhook payload for a previously delivered (or failed) event.
-    # Returns 202 Accepted immediately; delivery is asynchronous.
-    # @param [UUID | String] store_id Required parameter: The unique identifier
-    # of the store.
-    # @param [UUID | String] id Required parameter: The unique identifier of the
-    # resource.
-    # @param [UUID | String] event_id Required parameter: The unique identifier
-    # of the webhook event.
-    # @param [String] idempotency_key Optional parameter: An optional
-    # idempotency key to prevent double charges and duplicate operations. We
-    # recommend a randomly generated UUID (v4).
-    # @return [ApiResponse] Complete http response with raw body and status code.
-    def redeliver_webhook_event(store_id,
-                                id,
-                                event_id,
-                                idempotency_key: nil)
-      @api_call
-        .request(new_request_builder(HttpMethodEnum::POST,
-                                     '/stores/{storeId}/webhooks/{id}/events/{eventId}/redeliver',
-                                     Server::DEFAULT)
-                   .template_param(new_parameter(store_id, key: 'storeId')
-                                    .is_required(true)
-                                    .should_encode(true))
-                   .template_param(new_parameter(id, key: 'id')
-                                    .is_required(true)
-                                    .should_encode(true))
-                   .template_param(new_parameter(event_id, key: 'eventId')
-                                    .is_required(true)
-                                    .should_encode(true))
-                   .header_param(new_parameter(idempotency_key, key: 'Idempotency-Key'))
-                   .header_param(new_parameter('application/json', key: 'accept'))
-                   .auth(Single.new('JWT_TOKEN')))
-        .response(new_response_handler
-                    .deserializer(APIHelper.method(:json_deserialize))
                     .is_api_response(true)
                     .local_error_template('401',
                                           'HTTP 401 Unauthorized: {$response.body#/code}',

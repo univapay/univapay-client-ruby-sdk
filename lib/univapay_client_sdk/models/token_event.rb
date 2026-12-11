@@ -5,30 +5,30 @@
 
 module UnivapayClientSdk
   # Event type discriminator — `token_created`, `token_updated`,
-  # `token_three_d_s_updated`, `token_cvv_auth_updated`,
+  # `token_three_ds_updated`, `token_cvv_auth_updated`,
   # `token_cvv_auth_check_updated`, `token_replaced`, or
   # `recurring_token_deleted`.
   class TokenEvent
     TOKEN_EVENT = [
-      # TODO: Write general description for TOKEN_CREATED
+      # `token_created` event.
       TOKEN_CREATED = 'token_created'.freeze,
 
-      # TODO: Write general description for TOKEN_UPDATED
+      # `token_updated` event.
       TOKEN_UPDATED = 'token_updated'.freeze,
 
-      # TODO: Write general description for TOKEN_THREE_D_S_UPDATED
-      TOKEN_THREE_D_S_UPDATED = 'token_three_d_s_updated'.freeze,
+      # `token_three_ds_updated` event.
+      TOKEN_THREE_D_S_UPDATED = 'token_three_ds_updated'.freeze,
 
-      # TODO: Write general description for TOKEN_CVV_AUTH_UPDATED
+      # `token_cvv_auth_updated` event.
       TOKEN_CVV_AUTH_UPDATED = 'token_cvv_auth_updated'.freeze,
 
-      # TODO: Write general description for TOKEN_CVV_AUTH_CHECK_UPDATED
+      # `token_cvv_auth_check_updated` event.
       TOKEN_CVV_AUTH_CHECK_UPDATED = 'token_cvv_auth_check_updated'.freeze,
 
-      # TODO: Write general description for TOKEN_REPLACED
+      # `token_replaced` event.
       TOKEN_REPLACED = 'token_replaced'.freeze,
 
-      # TODO: Write general description for RECURRING_TOKEN_DELETED
+      # `recurring_token_deleted` event.
       RECURRING_TOKEN_DELETED = 'recurring_token_deleted'.freeze
     ].freeze
 

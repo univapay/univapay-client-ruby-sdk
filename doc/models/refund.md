@@ -23,7 +23,7 @@ Represents a refund issued against a charge.
 | `reason` | [`RefundReasonResponse`](../../doc/models/refund-reason-response.md) | Optional | Refund reason returned by the API, or `null` when unset. |
 | `message` | `String` | Optional | Optional free-text note about the refund. |
 | `error` | [`PaymentError`](../../doc/models/payment-error.md) | Optional | Payment error details, or null if successful. |
-| `metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
+| `metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `mode` | [`ChargeMode`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
 | `created_on` | `DateTime` | Optional | Timestamp when the resource was created. |
 | `updated_on` | `DateTime` | Optional | Timestamp when the resource was last updated. |
@@ -52,8 +52,8 @@ refund = Refund.new(
   ),
   metadata: GenericMetadata.new(
     order_id: '12345',
-    univapay_name: 'univapay-name8',
-    univapay_phone_number: 'univapay-phone-number2',
+    univapay_name: 'String9',
+    univapay_phone_number: 'String3',
     additional_properties: {
       'exampleAdditionalProperty' => 'String4'
     }

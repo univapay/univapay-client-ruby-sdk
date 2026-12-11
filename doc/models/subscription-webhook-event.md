@@ -13,19 +13,18 @@ Webhook envelope for subscription lifecycle events. Fired as `subscription_creat
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `id` | `UUID \| String` | Required | Unique ID of this webhook delivery. |
+| `id` | `UUID \| String` | Optional | Unique ID of this webhook delivery. |
 | `event` | [`SubscriptionEvent`](../../doc/models/subscription-event.md) | Required | Event type discriminator — `subscription_created`, `subscription_payment`, `subscription_completed`, `subscription_failure`, `subscription_canceled`, or `subscription_suspended`. |
 | `data` | [`Subscription`](../../doc/models/subscription.md) | Optional | The Subscription object represents a recurring payment schedule. |
-| `created_on` | `DateTime` | Required | Timestamp when the event was fired. |
+| `created_on` | `DateTime` | Optional | Timestamp when the event was fired. |
 | `additional_properties` | `Hash[String, Object]` | Optional | - |
 
 ## Example
 
 ```ruby
 subscription_webhook_event = SubscriptionWebhookEvent.new(
-  id: '11ef0000-0000-4000-8000-000000000001',
   event: SubscriptionEvent::SUBSCRIPTION_CREATED,
-  created_on: DateTimeHelper.from_rfc3339('2026-04-09T07:35:50.000000Z'),
+  id: '11ef0000-0000-4000-8000-000000000001',
   data: Subscription.new(
     id: '11ef335e-9aa5-c54a-8313-7f9847da313a',
     store_id: '11edf541-c42d-653c-8c3d-dfe0a55f95c0',
@@ -49,7 +48,8 @@ subscription_webhook_event = SubscriptionWebhookEvent.new(
     mode: ChargeMode::TEST,
     created_on: DateTimeHelper.from_rfc3339('2024-06-26T01:51:28.627023Z'),
     period: SubscriptionPeriod::MONTHLY
-  )
+  ),
+  created_on: DateTimeHelper.from_rfc3339('2026-04-09T07:35:50.000000Z')
 )
 ```
 

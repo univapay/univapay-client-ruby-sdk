@@ -14,8 +14,8 @@ Webhook envelope whose `data` payload is a CustomsDeclaration resource.
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `event` | [`CustomsDeclarationEvent`](../../doc/models/customs-declaration-event.md) | Optional | Event type discriminator — always `customs_declaration_finished` for this callback. |
-| `id` | `UUID \| String` | Required | Unique ID of this webhook delivery. |
-| `created_on` | `DateTime` | Required | Timestamp when the event was fired. |
+| `id` | `UUID \| String` | Optional | Unique ID of this webhook delivery. |
+| `created_on` | `DateTime` | Optional | Timestamp when the event was fired. |
 | `data` | [`CustomsDeclarationWebhookData`](../../doc/models/customs-declaration-webhook-data.md) | Optional | Customs declaration payload delivered in `customs_declaration_finished` webhooks. Platform-level deliveries may include `platform_id` and `updated_on`. |
 | `additional_properties` | `Hash[String, Object]` | Optional | - |
 
@@ -23,9 +23,9 @@ Webhook envelope whose `data` payload is a CustomsDeclaration resource.
 
 ```ruby
 customs_declaration_webhook_callback = CustomsDeclarationWebhookCallback.new(
+  event: CustomsDeclarationEvent::CUSTOMS_DECLARATION_FINISHED,
   id: '11ef0000-0000-4000-8000-000000000001',
   created_on: DateTimeHelper.from_rfc3339('2026-04-09T07:35:50.000000Z'),
-  event: CustomsDeclarationEvent::CUSTOMS_DECLARATION_FINISHED,
   data: CustomsDeclarationWebhookData.new(
     id: '11ef0000-0000-4000-8000-000000000040',
     charge_id: '11ef0000-0000-4000-8000-000000000001',

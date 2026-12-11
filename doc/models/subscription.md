@@ -27,7 +27,7 @@ The Subscription object represents a recurring payment schedule.
 | `first_charge_capture_after` | `String` | Optional | ISO-8601 Duration (e.g., P3D). |
 | `first_charge_authorization_only` | `TrueClass \| FalseClass` | Optional | Whether the first charge is authorization-only. |
 | `status` | [`SubscriptionStatus`](../../doc/models/subscription-status.md) | Optional | Subscription Status schema. |
-| `metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
+| `metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `mode` | [`ChargeMode`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
 | `created_on` | `DateTime` | Optional | Timestamp when the resource was created. |
 | `three_ds` | [`SubscriptionThreeDs`](../../doc/models/subscription-three-ds.md) | Optional | 3-D Secure configuration and redirect details applied to the subscription's payments. |
@@ -67,8 +67,8 @@ subscription = Subscription.new(
   status: SubscriptionStatus::CURRENT,
   metadata: GenericMetadata.new(
     order_id: '12345',
-    univapay_name: 'univapay-name8',
-    univapay_phone_number: 'univapay-phone-number2',
+    univapay_name: 'String9',
+    univapay_phone_number: 'String3',
     additional_properties: {
       'exampleAdditionalProperty' => 'String4'
     }

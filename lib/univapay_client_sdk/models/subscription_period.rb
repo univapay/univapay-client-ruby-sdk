@@ -19,6 +19,9 @@ module UnivapayClientSdk
       # TODO: Write general description for MONTHLY
       MONTHLY = 'monthly'.freeze,
 
+      # TODO: Write general description for BIMONTHLY
+      BIMONTHLY = 'bimonthly'.freeze,
+
       # TODO: Write general description for QUARTERLY
       QUARTERLY = 'quarterly'.freeze,
 
@@ -45,6 +48,7 @@ module UnivapayClientSdk
       when 'weekly' then WEEKLY
       when 'biweekly' then BIWEEKLY
       when 'monthly' then MONTHLY
+      when 'bimonthly' then BIMONTHLY
       when 'quarterly' then QUARTERLY
       when 'semiannually' then SEMIANNUALLY
       when 'annually' then ANNUALLY

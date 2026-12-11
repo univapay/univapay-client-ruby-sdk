@@ -112,7 +112,7 @@ module UnivapayClientSdk
 
     # Retrieves the key dates for the debit cycle currently in progress, based
     # on the merchant's configured cycle. Compare
-    # `merchant_bank_transfer_upload_deadline` against today to decide whether
+    # `merchant_bank_account_upload_deadline` against today to decide whether
     # transfers can still be registered or edited this month.
     # @param [UUID | String] merchant_id Required parameter: The unique
     # identifier of the merchant.

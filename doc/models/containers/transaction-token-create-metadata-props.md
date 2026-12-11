@@ -1,19 +1,21 @@
 
 # Transaction Token Create Metadata Props
 
-Transaction Token Create Metadata Props schema.
+Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract.
 
 ## Data Type
 
-`String | TrueClass | FalseClass | Float`
+`String | nil | Integer | Float | TrueClass | FalseClass | Array[String | FalseClass]`
 
 ## Cases
 
 | Type |
 |  --- |
 | `String` |
-| `TrueClass \| FalseClass` |
+| `Integer` |
 | `Float` |
+| `TrueClass \| FalseClass` |
+| [`Array[Mixed]`](../../../doc/models/containers/generic-metadata-array-item.md) |
 
 ## String
 
@@ -23,6 +25,26 @@ Transaction Token Create Metadata Props schema.
 
 ```ruby
 value = 'sale'
+```
+
+## Integer
+
+### Initialization Code
+
+#### Example
+
+```ruby
+value = 10
+```
+
+## Float
+
+### Initialization Code
+
+#### Example
+
+```ruby
+value = 10.5
 ```
 
 ## TrueClass | FalseClass
@@ -35,13 +57,16 @@ value = 'sale'
 value = true
 ```
 
-## Float
+## Array[Mixed]
 
 ### Initialization Code
 
 #### Example
 
 ```ruby
-value = 10
+value = [
+  'sale',
+  'promo'
+]
 ```
 

@@ -11,13 +11,14 @@ module UnivapayClientSdk
     private_constant :SKIP
 
     # Amount to refund in the smallest currency unit. Must be greater than 0 and
-    # not exceed the charged amount. Partial refunds are supported for most
-    # payment methods.
+    # not exceed the charge's `charged_amount`. Partial refunds are supported
+    # for most payment methods.
     # @return [Integer]
     attr_accessor :amount
 
-    # ISO-4217 currency code. Must exactly match the currency of the original
-    # charge.
+    # ISO-4217 currency code. Must exactly match the charge's
+    # `charged_currency`. For a currency-converted charge this is the currency
+    # the charge was processed in, not the `requested_currency`.
     # @return [String]
     attr_accessor :currency
 
@@ -31,7 +32,12 @@ module UnivapayClientSdk
     # @return [String]
     attr_accessor :message
 
-    # A free-form dictionary for custom metadata.
+    # A free-form dictionary for custom metadata (for example `order_id`).
+    # Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number`
+    # (consumer phone number), passed to payment processors that require them
+    # (e.g., konbini, bank transfer). Values that look like numbers may be
+    # returned as numbers, even when sent as strings, so read every value as
+    # `GenericMetadataValue`.
     # @return [GenericMetadata]
     attr_accessor :metadata
 

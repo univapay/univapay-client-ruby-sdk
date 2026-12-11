@@ -220,7 +220,8 @@ module UnivapayClientSdk
         .execute
     end
 
-    # Updates metadata, message, or reason on an existing refund.
+    # Updates metadata, message, or reason on an existing refund. A reason
+    # change that is not allowed is rejected with `INVALID_REFUND_REASON`.
     # @param [UUID | String] store_id Required parameter: The unique identifier
     # of the store.
     # @param [UUID | String] charge_id Required parameter: The unique identifier

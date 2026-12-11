@@ -45,14 +45,68 @@ module UnivapayClientSdk
           ]
         ),
 
+        :GenericMetadataArrayItem => AnyOf.new(
+          [
+            LeafType.new(String, UnionTypeContext.new(
+              is_nullable: true
+            )),
+            LeafType.new(Integer),
+            LeafType.new(Float),
+            AnyOf.new([LeafType.new(TrueClass), LeafType.new(FalseClass)])
+          ],
+          UnionTypeContext.new(
+            is_array: true
+          )
+        ),
+
         :GenericMetadataValue => AnyOf.new(
           [
-            LeafType.new(String),
+            LeafType.new(String, UnionTypeContext.new(
+              is_nullable: true
+            )),
+            LeafType.new(Integer),
             LeafType.new(Float),
             AnyOf.new([LeafType.new(TrueClass), LeafType.new(FalseClass)]),
-            LeafType.new(Object, UnionTypeContext.new(
-              is_array: true
-            ))
+            AnyOf.new(
+          [
+            LeafType.new(String, UnionTypeContext.new(
+              is_nullable: true
+            )),
+            LeafType.new(Integer),
+            LeafType.new(Float),
+            AnyOf.new([LeafType.new(TrueClass), LeafType.new(FalseClass)])
+          ],
+          UnionTypeContext.new(
+            is_array: true
+          )
+        )
+          ],
+          UnionTypeContext.new(
+            is_optional: true
+          )
+        ),
+
+        :GenericMetadataValue2 => AnyOf.new(
+          [
+            LeafType.new(String, UnionTypeContext.new(
+              is_nullable: true
+            )),
+            LeafType.new(Integer),
+            LeafType.new(Float),
+            AnyOf.new([LeafType.new(TrueClass), LeafType.new(FalseClass)]),
+            AnyOf.new(
+          [
+            LeafType.new(String, UnionTypeContext.new(
+              is_nullable: true
+            )),
+            LeafType.new(Integer),
+            LeafType.new(Float),
+            AnyOf.new([LeafType.new(TrueClass), LeafType.new(FalseClass)])
+          ],
+          UnionTypeContext.new(
+            is_array: true
+          )
+        )
           ]
         ),
 
@@ -62,25 +116,56 @@ module UnivapayClientSdk
             LeafType.new(TokenCreateKonbiniData),
             LeafType.new(TokenCreateOnlineData),
             LeafType.new(TokenCreateBankTransferData),
-            LeafType.new(TokenCreatePaidyData),
             LeafType.new(TokenCreateQrScanData),
             LeafType.new(TokenCreateQrMerchantData)
           ]
         ),
 
-        :TransactionTokenCreateMetadataProps => OneOf.new(
+        :TransactionTokenCreateMetadataProps => AnyOf.new(
           [
-            LeafType.new(String),
+            LeafType.new(String, UnionTypeContext.new(
+              is_nullable: true
+            )),
+            LeafType.new(Integer),
+            LeafType.new(Float),
             AnyOf.new([LeafType.new(TrueClass), LeafType.new(FalseClass)]),
-            LeafType.new(Float)
+            AnyOf.new(
+          [
+            LeafType.new(String, UnionTypeContext.new(
+              is_nullable: true
+            )),
+            LeafType.new(Integer),
+            LeafType.new(Float),
+            AnyOf.new([LeafType.new(TrueClass), LeafType.new(FalseClass)])
+          ],
+          UnionTypeContext.new(
+            is_array: true
+          )
+        )
           ]
         ),
 
         :TransactionTokenMetadataAdditionalProperties => AnyOf.new(
           [
-            LeafType.new(String),
+            LeafType.new(String, UnionTypeContext.new(
+              is_nullable: true
+            )),
+            LeafType.new(Integer),
+            LeafType.new(Float),
+            AnyOf.new([LeafType.new(TrueClass), LeafType.new(FalseClass)]),
+            AnyOf.new(
+          [
+            LeafType.new(String, UnionTypeContext.new(
+              is_nullable: true
+            )),
+            LeafType.new(Integer),
             LeafType.new(Float),
             AnyOf.new([LeafType.new(TrueClass), LeafType.new(FalseClass)])
+          ],
+          UnionTypeContext.new(
+            is_array: true
+          )
+        )
           ],
           UnionTypeContext.new(
             is_dict: true,
@@ -148,7 +233,7 @@ module UnivapayClientSdk
               discriminator: 'event'
             )),
             LeafType.new(TokenWebhookEvent, UnionTypeContext.new(
-              discriminator_value: 'token_three_d_s_updated',
+              discriminator_value: 'token_three_ds_updated',
               discriminator: 'event'
             )),
             LeafType.new(TokenWebhookEvent, UnionTypeContext.new(

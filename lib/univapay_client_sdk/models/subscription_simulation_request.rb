@@ -29,8 +29,8 @@ module UnivapayClientSdk
     # @return [Integer]
     attr_accessor :initial_amount
 
-    # Billing frequency for the simulated schedule. Includes `bimonthly`, which
-    # is not offered on `SubscriptionPeriod` for live subscription creation.
+    # Billing frequency for the simulated schedule. Same values as
+    # `SubscriptionPeriod`.
     # @return [SubscriptionSimulationPeriod]
     attr_accessor :period
 

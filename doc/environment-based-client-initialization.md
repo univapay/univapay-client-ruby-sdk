@@ -34,12 +34,19 @@ client = Client.from_env
 The same method can accept keyword arguments to override any values read from the environment.
 
 ```ruby
-# To override or fill in values that are not set in the environment, pass them
-# as keyword arguments when calling `from_env`
-client = Client.from_env(environment: 'production', timeout: 30)
+require 'univapay_client_sdk'
+include UnivapayClientSdk
+
+client = Client.from_env(
+  bearer_auth_credentials: BearerAuthCredentials.new(
+    access_token: 'AccessToken'
+  )
+)
 ```
 
 Values provided through arguments take precedence over those defined in environment variables.
+
+Authentication credentials are left out of the example `.env` file below. Keep credentials out of `.env` and configuration files that are committed to source control or shipped with your application, and load them at runtime from a secret manager or your hosting platform's environment instead. Pass them to `from_env` as keyword arguments, as shown above.
 
 ## Example .env File
 
@@ -47,8 +54,6 @@ Values provided through arguments take precedence over those defined in environm
 BASE_URL='https://api.univapay.com'
 DIRECT_DEBIT_BASE_URL='https://direct-debit.gopay-services.com'
 ENVIRONMENT='production'
-
-ACCESS_TOKEN='accessToken'
 
 LOG_LEVEL=Debug
 MASK_SENSITIVE_HEADERS=true
@@ -72,8 +77,6 @@ RETRY_STATUSES=408,413
 RETRY_METHODS=GET,PUT,DELETE
 PROXY_ADDRESS='http://localhost:3000'
 PROXY_PORT=8080
-PROXY_USERNAME='username'
-PROXY_PASSWORD='password'
 ```
 
 ## Note

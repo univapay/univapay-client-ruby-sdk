@@ -23,10 +23,7 @@ module UnivapayClientSdk
       QR_SCAN = 'qr_scan'.freeze,
 
       # TODO: Write general description for QR_MERCHANT
-      QR_MERCHANT = 'qr_merchant'.freeze,
-
-      # TODO: Write general description for PAIDY
-      PAIDY = 'paidy'.freeze
+      QR_MERCHANT = 'qr_merchant'.freeze
     ].freeze
 
     def self.validate(value)
@@ -47,7 +44,6 @@ module UnivapayClientSdk
       when 'bank_transfer' then BANK_TRANSFER
       when 'qr_scan' then QR_SCAN
       when 'qr_merchant' then QR_MERCHANT
-      when 'paidy' then PAIDY
       else
         default_value
       end

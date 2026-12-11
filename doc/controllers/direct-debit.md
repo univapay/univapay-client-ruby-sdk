@@ -155,7 +155,7 @@ end
 
 # Get Direct Debit Current Schedule
 
-Retrieves the key dates for the debit cycle currently in progress, based on the merchant's configured cycle. Compare `merchant_bank_transfer_upload_deadline` against today to decide whether transfers can still be registered or edited this month.
+Retrieves the key dates for the debit cycle currently in progress, based on the merchant's configured cycle. Compare `merchant_bank_account_upload_deadline` against today to decide whether transfers can still be registered or edited this month.
 
 ```ruby
 def get_direct_debit_current_schedule(merchant_id)
@@ -201,7 +201,7 @@ end
 {
   "merchant_bank_account_transfer_date": "2026-03-14",
   "merchant_bank_account_registration_deadline": "2026-02-20",
-  "merchant_bank_transfer_upload_deadline": "2026-03-04",
+  "merchant_bank_account_upload_deadline": "2026-03-04",
   "platform_result_registration_date": "2026-03-24",
   "platform_scheduled_payout": "2026-03-31"
 }
@@ -416,7 +416,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 
 ## Response Type
 
-**200**: Bank Account Registered
+**201**: Bank Account Registered
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `data` property of this instance returns the response data which is of type [`DirectDebitBankAccount`](../../doc/models/direct-debit-bank-account.md).
 
@@ -844,7 +844,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 
 ## Response Type
 
-**200**: Bank Transfer Scheduled
+**201**: Bank Transfer Scheduled
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `data` property of this instance returns the response data which is of type [`DirectDebitBankTransfer`](../../doc/models/direct-debit-bank-transfer.md).
 

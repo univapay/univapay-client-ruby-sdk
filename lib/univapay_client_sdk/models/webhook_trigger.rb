@@ -7,61 +7,61 @@ module UnivapayClientSdk
   # Event type that triggers a webhook notification.
   class WebhookTrigger
     WEBHOOK_TRIGGER = [
-      # TODO: Write general description for TOKEN_CREATED
+      # `token_created` event.
       TOKEN_CREATED = 'token_created'.freeze,
 
-      # TODO: Write general description for TOKEN_UPDATED
+      # `token_updated` event.
       TOKEN_UPDATED = 'token_updated'.freeze,
 
-      # TODO: Write general description for TOKEN_THREE_D_S_UPDATED
-      TOKEN_THREE_D_S_UPDATED = 'token_three_d_s_updated'.freeze,
+      # `token_three_ds_updated` event.
+      TOKEN_THREE_D_S_UPDATED = 'token_three_ds_updated'.freeze,
 
-      # TODO: Write general description for TOKEN_CVV_AUTH_UPDATED
+      # `token_cvv_auth_updated` event.
       TOKEN_CVV_AUTH_UPDATED = 'token_cvv_auth_updated'.freeze,
 
-      # TODO: Write general description for TOKEN_CVV_AUTH_CHECK_UPDATED
+      # `token_cvv_auth_check_updated` event.
       TOKEN_CVV_AUTH_CHECK_UPDATED = 'token_cvv_auth_check_updated'.freeze,
 
-      # TODO: Write general description for TOKEN_REPLACED
+      # `token_replaced` event.
       TOKEN_REPLACED = 'token_replaced'.freeze,
 
-      # TODO: Write general description for CHARGE_UPDATED
+      # `charge_updated` event.
       CHARGE_UPDATED = 'charge_updated'.freeze,
 
-      # TODO: Write general description for CHARGE_FINISHED
+      # `charge_finished` event.
       CHARGE_FINISHED = 'charge_finished'.freeze,
 
-      # TODO: Write general description for REFUND_FINISHED
+      # `refund_finished` event.
       REFUND_FINISHED = 'refund_finished'.freeze,
 
-      # TODO: Write general description for CANCEL_FINISHED
+      # `cancel_finished` event.
       CANCEL_FINISHED = 'cancel_finished'.freeze,
 
-      # TODO: Write general description for CUSTOMS_DECLARATION_FINISHED
+      # `customs_declaration_finished` event.
       CUSTOMS_DECLARATION_FINISHED = 'customs_declaration_finished'.freeze,
 
-      # TODO: Write general description for RECURRING_TOKEN_DELETED
+      # `recurring_token_deleted` event.
       RECURRING_TOKEN_DELETED = 'recurring_token_deleted'.freeze,
 
-      # TODO: Write general description for BANK_TRANSFER_STATUS_UPDATED
+      # `bank_transfer_status_updated` event.
       BANK_TRANSFER_STATUS_UPDATED = 'bank_transfer_status_updated'.freeze,
 
-      # TODO: Write general description for SUBSCRIPTION_CREATED
+      # `subscription_created` event.
       SUBSCRIPTION_CREATED = 'subscription_created'.freeze,
 
-      # TODO: Write general description for SUBSCRIPTION_PAYMENT
+      # `subscription_payment` event.
       SUBSCRIPTION_PAYMENT = 'subscription_payment'.freeze,
 
-      # TODO: Write general description for SUBSCRIPTION_COMPLETED
+      # `subscription_completed` event.
       SUBSCRIPTION_COMPLETED = 'subscription_completed'.freeze,
 
-      # TODO: Write general description for SUBSCRIPTION_FAILURE
+      # `subscription_failure` event.
       SUBSCRIPTION_FAILURE = 'subscription_failure'.freeze,
 
-      # TODO: Write general description for SUBSCRIPTION_CANCELED
+      # `subscription_canceled` event.
       SUBSCRIPTION_CANCELED = 'subscription_canceled'.freeze,
 
-      # TODO: Write general description for SUBSCRIPTION_SUSPENDED
+      # `subscription_suspended` event.
       SUBSCRIPTION_SUSPENDED = 'subscription_suspended'.freeze
     ].freeze
 

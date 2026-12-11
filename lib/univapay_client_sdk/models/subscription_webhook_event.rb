@@ -48,7 +48,9 @@ module UnivapayClientSdk
     # An array for optional fields
     def self.optionals
       %w[
+        id
         data
+        created_on
       ]
     end
 
@@ -57,15 +59,15 @@ module UnivapayClientSdk
       []
     end
 
-    def initialize(id:, event:, created_on:, data: SKIP,
+    def initialize(event:, id: SKIP, data: SKIP, created_on: SKIP,
                    additional_properties: nil)
       # Add additional model properties to the instance
       additional_properties = {} if additional_properties.nil?
 
-      @id = id
+      @id = id unless id == SKIP
       @event = event
       @data = data unless data == SKIP
-      @created_on = created_on
+      @created_on = created_on unless created_on == SKIP
       @additional_properties = additional_properties
     end
 
@@ -74,12 +76,14 @@ module UnivapayClientSdk
       return nil unless hash
 
       # Extract variables from the hash.
-      id = hash.key?('id') ? hash['id'] : nil
       event = hash.key?('event') ? hash['event'] : nil
+      id = hash.key?('id') ? hash['id'] : SKIP
+      data = Subscription.from_hash(hash['data']) if hash['data']
       created_on = if hash.key?('created_on')
                      (DateTimeHelper.from_rfc3339(hash['created_on']) if hash['created_on'])
+                   else
+                     SKIP
                    end
-      data = Subscription.from_hash(hash['data']) if hash['data']
 
       # Create a new hash for additional properties, removing known properties.
       new_hash = hash.reject { |k, _| names.value?(k) }
@@ -89,10 +93,10 @@ module UnivapayClientSdk
       )
 
       # Create object from extracted values.
-      SubscriptionWebhookEvent.new(id: id,
-                                   event: event,
-                                   created_on: created_on,
+      SubscriptionWebhookEvent.new(event: event,
+                                   id: id,
                                    data: data,
+                                   created_on: created_on,
                                    additional_properties: additional_properties)
     end
 
@@ -104,26 +108,14 @@ module UnivapayClientSdk
     # @param [SubscriptionWebhookEvent | Hash] The value against the validation is performed.
     def self.validate(value)
       if value.instance_of? self
-        return (
-          APIHelper.valid_type?(value.id,
-                                ->(val) { val.instance_of? String }) and
-            APIHelper.valid_type?(value.event,
-                                  ->(val) { SubscriptionEvent.validate(val) }) and
-            APIHelper.valid_type?(value.created_on,
-                                  ->(val) { val.instance_of? DateTime })
-        )
+        return APIHelper.valid_type?(value.event,
+                                     ->(val) { SubscriptionEvent.validate(val) })
       end
 
       return false unless value.instance_of? Hash
 
-      (
-        APIHelper.valid_type?(value['id'],
-                              ->(val) { val.instance_of? String }) and
-          APIHelper.valid_type?(value['event'],
-                                ->(val) { SubscriptionEvent.validate(val) }) and
-          APIHelper.valid_type?(value['created_on'],
-                                ->(val) { val.instance_of? String })
-      )
+      APIHelper.valid_type?(value['event'],
+                            ->(val) { SubscriptionEvent.validate(val) })
     end
 
     # Provides a human-readable string representation of the object.

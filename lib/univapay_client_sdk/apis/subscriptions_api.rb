@@ -6,7 +6,13 @@
 module UnivapayClientSdk
   # SubscriptionsApi
   class SubscriptionsApi < BaseApi
-    # Creates a new subscription.
+    # Creates a new subscription. The token's payment method must be allowed for
+    # the subscription: with a `subscription_plan` or `installment_plan`, it
+    # must be one the plan allows (otherwise
+    # `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
+    # `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only
+    # card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer
+    # tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
     # @param [String] idempotency_key Optional parameter: An optional
     # idempotency key to prevent double charges and duplicate operations. We
     # recommend a randomly generated UUID (v4).
@@ -31,21 +37,21 @@ module UnivapayClientSdk
                     .is_api_response(true)
                     .local_error_template('400',
                                           'HTTP 400 Bad Request: {$response.body#/code}',
-                                          APIException)
+                                          ApiErrorException)
                     .local_error_template('401',
                                           'HTTP 401 Unauthorized: {$response.body#/code}',
-                                          APIException)
+                                          ApiErrorException)
                     .local_error_template('403',
                                           'HTTP 403 Forbidden: {$response.body#/code}',
+                                          ApiErrorException)
+                    .local_error_template('429',
+                                          'HTTP 429 Rate Limited: {$response.body#/code}',
                                           APIException)
                     .local_error_template('404',
                                           'HTTP 404 Not Found: {$response.body#/code}',
                                           APIException)
                     .local_error_template('409',
                                           'HTTP 409 Conflict: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('429',
-                                          'HTTP 429 Rate Limited: {$response.body#/code}',
                                           APIException)
                     .local_error_template('500',
                                           'HTTP 500 Server Error: {$response.body#/code}',
@@ -99,21 +105,21 @@ module UnivapayClientSdk
                     .is_api_response(true)
                     .local_error_template('400',
                                           'HTTP 400 Bad Request: {$response.body#/code}',
-                                          APIException)
+                                          ApiErrorException)
                     .local_error_template('401',
                                           'HTTP 401 Unauthorized: {$response.body#/code}',
-                                          APIException)
+                                          ApiErrorException)
                     .local_error_template('403',
                                           'HTTP 403 Forbidden: {$response.body#/code}',
+                                          ApiErrorException)
+                    .local_error_template('429',
+                                          'HTTP 429 Rate Limited: {$response.body#/code}',
                                           APIException)
                     .local_error_template('404',
                                           'HTTP 404 Not Found: {$response.body#/code}',
                                           APIException)
                     .local_error_template('409',
                                           'HTTP 409 Conflict: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('429',
-                                          'HTTP 429 Rate Limited: {$response.body#/code}',
                                           APIException)
                     .local_error_template('500',
                                           'HTTP 500 Server Error: {$response.body#/code}',
@@ -233,21 +239,21 @@ module UnivapayClientSdk
                     .is_api_response(true)
                     .local_error_template('400',
                                           'HTTP 400 Bad Request: {$response.body#/code}',
-                                          APIException)
+                                          ApiErrorException)
                     .local_error_template('401',
                                           'HTTP 401 Unauthorized: {$response.body#/code}',
-                                          APIException)
+                                          ApiErrorException)
                     .local_error_template('403',
                                           'HTTP 403 Forbidden: {$response.body#/code}',
+                                          ApiErrorException)
+                    .local_error_template('429',
+                                          'HTTP 429 Rate Limited: {$response.body#/code}',
                                           APIException)
                     .local_error_template('404',
                                           'HTTP 404 Not Found: {$response.body#/code}',
                                           APIException)
                     .local_error_template('409',
                                           'HTTP 409 Conflict: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('429',
-                                          'HTTP 429 Rate Limited: {$response.body#/code}',
                                           APIException)
                     .local_error_template('500',
                                           'HTTP 500 Server Error: {$response.body#/code}',
@@ -1080,7 +1086,13 @@ module UnivapayClientSdk
     # Useful when a card expires or a customer wants to switch payment methods.
     # The new token must belong to the same store, be active, and match the
     # subscription's processing mode (live/test). One-time tokens are not
-    # accepted; use a recurring or subscription token.
+    # accepted; use a recurring or subscription token. The token's payment
+    # method must be allowed for the subscription: with a `subscription_plan` or
+    # `installment_plan`, it must be one the plan allows (otherwise
+    # `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
+    # `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only
+    # card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer
+    # tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
     # @param [UUID | String] store_id Required parameter: The unique identifier
     # of the store.
     # @param [UUID | String] subscription_id Required parameter: The unique

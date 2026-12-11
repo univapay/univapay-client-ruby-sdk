@@ -67,7 +67,7 @@ class DirectDebitApiTest < ApiTestBase
     assert(ComparisonHelper.match_body(expected_body, received_body))
   end
 
-  # Retrieves the key dates for the debit cycle currently in progress, based on the merchant's configured cycle. Compare `merchant_bank_transfer_upload_deadline` against today to decide whether transfers can still be registered or edited this month.
+  # Retrieves the key dates for the debit cycle currently in progress, based on the merchant's configured cycle. Compare `merchant_bank_account_upload_deadline` against today to decide whether transfers can still be registered or edited this month.
   def test_get_direct_debit_current_schedule
     # Parameters for the API call
     merchant_id = '01234567-89ab-cdef-0123-456789abcdef'
@@ -87,9 +87,9 @@ class DirectDebitApiTest < ApiTestBase
     refute_nil(result)
     expected_body = JSON.parse(
       '{"merchant_bank_account_transfer_date":"2026-03-14","merchant_bank_acco'\
-      'unt_registration_deadline":"2026-02-20","merchant_bank_transfer_upload_'\
-      'deadline":"2026-03-04","platform_result_registration_date":"2026-03-24"'\
-      ',"platform_scheduled_payout":"2026-03-31"}'
+      'unt_registration_deadline":"2026-02-20","merchant_bank_account_upload_d'\
+      'eadline":"2026-03-04","platform_result_registration_date":"2026-03-24",'\
+      '"platform_scheduled_payout":"2026-03-31"}'
     )
     received_body = JSON.parse(@response_catcher.response.raw_body)
     assert(ComparisonHelper.match_body(expected_body, received_body))
@@ -173,7 +173,7 @@ class DirectDebitApiTest < ApiTestBase
     )
 
     # Test response code
-    assert_equal(200, @response_catcher.response.status_code)
+    assert_equal(201, @response_catcher.response.status_code)
     # Test headers
     expected_headers = {}
     expected_headers['content-type'] = 'application/json; charset=utf-8'
@@ -343,7 +343,7 @@ class DirectDebitApiTest < ApiTestBase
     )
 
     # Test response code
-    assert_equal(200, @response_catcher.response.status_code)
+    assert_equal(201, @response_catcher.response.status_code)
     # Test headers
     expected_headers = {}
     expected_headers['content-type'] = 'application/json; charset=utf-8'

@@ -14,12 +14,12 @@ Request payload for creating a transaction token, which represents a payment met
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `payment_type` | [`TransactionTokenCreateRequestPaymentType`](../../doc/models/transaction-token-create-request-payment-type.md) | Required | Transaction Token Create Request Payment Type schema. |
-| `type` | [`TransactionTokenCreateRequestType`](../../doc/models/transaction-token-create-request-type.md) | Required | Transaction Token Create Request Type schema. |
+| `type` | [`TransactionTokenCreateRequestType`](../../doc/models/transaction-token-create-request-type.md) | Required | Token type to create. The allowed values depend on `payment_type`: `card` and `konbini` accept all three types; `bank_transfer` accepts `one_time` and `recurring` only; `online`, `qr_scan` and `qr_merchant` accept `one_time` only. Any other combination is rejected with `INVALID_TOKEN_TYPE` on the `type` field. |
 | `email` | `String` | Optional | Customer email address. |
 | `usage_limit` | `String` | Optional | Usage limit applied to the token. |
 | `ip_address` | `String` | Optional | Consumer's IPv4 address. **Required** when `data.brand` is `we_chat_online` and `data.call_method` is `web` or `http_get`. |
 | `metadata` | [`TransactionTokenCreateRequestMetadata`](../../doc/models/transaction-token-create-request-metadata.md) | Optional | A free-form dictionary for custom metadata. |
-| `data` | [TokenCreateCardData](../../doc/models/token-create-card-data.md) \| [TokenCreateKonbiniData](../../doc/models/token-create-konbini-data.md) \| [TokenCreateOnlineData](../../doc/models/token-create-online-data.md) \| [TokenCreateBankTransferData](../../doc/models/token-create-bank-transfer-data.md) \| [TokenCreatePaidyData](../../doc/models/token-create-paidy-data.md) \| [TokenCreateQrScanData](../../doc/models/token-create-qr-scan-data.md) \| [TokenCreateQrMerchantData](../../doc/models/token-create-qr-merchant-data.md) | Required | Transaction Token Create Request Data schema. |
+| `data` | [TokenCreateCardData](../../doc/models/token-create-card-data.md) \| [TokenCreateKonbiniData](../../doc/models/token-create-konbini-data.md) \| [TokenCreateOnlineData](../../doc/models/token-create-online-data.md) \| [TokenCreateBankTransferData](../../doc/models/token-create-bank-transfer-data.md) \| [TokenCreateQrScanData](../../doc/models/token-create-qr-scan-data.md) \| [TokenCreateQrMerchantData](../../doc/models/token-create-qr-merchant-data.md) | Required | Transaction Token Create Request Data schema. |
 | `additional_properties` | `Hash[String, Object]` | Optional | - |
 
 ## Example

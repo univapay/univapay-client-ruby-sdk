@@ -30,13 +30,23 @@ module UnivapayClientSdk
     # @return [PaymentError]
     attr_accessor :error
 
-    # A free-form dictionary for custom metadata.
+    # A free-form dictionary for custom metadata (for example `order_id`).
+    # Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number`
+    # (consumer phone number), passed to payment processors that require them
+    # (e.g., konbini, bank transfer). Values that look like numbers may be
+    # returned as numbers, even when sent as strings, so read every value as
+    # `GenericMetadataValue`.
     # @return [GenericMetadata]
     attr_accessor :metadata
 
     # Charge Mode schema.
     # @return [ChargeMode]
     attr_accessor :mode
+
+    # Reason for the cancel, or `null` when none is recorded. Cancels created
+    # through the API have no reason.
+    # @return [CancelReason]
+    attr_accessor :reason
 
     # Timestamp when the cancel was created.
     # @return [DateTime]
@@ -56,6 +66,7 @@ module UnivapayClientSdk
       @_hash['error'] = 'error'
       @_hash['metadata'] = 'metadata'
       @_hash['mode'] = 'mode'
+      @_hash['reason'] = 'reason'
       @_hash['created_on'] = 'created_on'
       @_hash['updated_on'] = 'updated_on'
       @_hash
@@ -71,6 +82,7 @@ module UnivapayClientSdk
         error
         metadata
         mode
+        reason
         created_on
         updated_on
       ]
@@ -80,12 +92,14 @@ module UnivapayClientSdk
     def self.nullables
       %w[
         error
+        reason
       ]
     end
 
     def initialize(id: SKIP, charge_id: SKIP, store_id: SKIP, status: SKIP,
-                   error: SKIP, metadata: SKIP, mode: SKIP, created_on: SKIP,
-                   updated_on: SKIP, additional_properties: nil)
+                   error: SKIP, metadata: SKIP, mode: SKIP, reason: SKIP,
+                   created_on: SKIP, updated_on: SKIP,
+                   additional_properties: nil)
       # Add additional model properties to the instance
       additional_properties = {} if additional_properties.nil?
 
@@ -96,6 +110,7 @@ module UnivapayClientSdk
       @error = error unless error == SKIP
       @metadata = metadata unless metadata == SKIP
       @mode = mode unless mode == SKIP
+      @reason = reason unless reason == SKIP
       @created_on = created_on unless created_on == SKIP
       @updated_on = updated_on unless updated_on == SKIP
       @additional_properties = additional_properties
@@ -113,6 +128,7 @@ module UnivapayClientSdk
       error = PaymentError.from_hash(hash['error']) if hash['error']
       metadata = GenericMetadata.from_hash(hash['metadata']) if hash['metadata']
       mode = hash.key?('mode') ? hash['mode'] : SKIP
+      reason = hash.key?('reason') ? hash['reason'] : SKIP
       created_on = if hash.key?('created_on')
                      (DateTimeHelper.from_rfc3339(hash['created_on']) if hash['created_on'])
                    else
@@ -139,6 +155,7 @@ module UnivapayClientSdk
                  error: error,
                  metadata: metadata,
                  mode: mode,
+                 reason: reason,
                  created_on: created_on,
                  updated_on: updated_on,
                  additional_properties: additional_properties)
@@ -166,8 +183,8 @@ module UnivapayClientSdk
     def to_s
       class_name = self.class.name.split('::').last
       "<#{class_name} id: #{@id}, charge_id: #{@charge_id}, store_id: #{@store_id}, status:"\
-      " #{@status}, error: #{@error}, metadata: #{@metadata}, mode: #{@mode}, created_on:"\
-      " #{@created_on}, updated_on: #{@updated_on}, additional_properties:"\
+      " #{@status}, error: #{@error}, metadata: #{@metadata}, mode: #{@mode}, reason: #{@reason},"\
+      " created_on: #{@created_on}, updated_on: #{@updated_on}, additional_properties:"\
       " #{@additional_properties}>"
     end
 
@@ -176,8 +193,9 @@ module UnivapayClientSdk
       class_name = self.class.name.split('::').last
       "<#{class_name} id: #{@id.inspect}, charge_id: #{@charge_id.inspect}, store_id:"\
       " #{@store_id.inspect}, status: #{@status.inspect}, error: #{@error.inspect}, metadata:"\
-      " #{@metadata.inspect}, mode: #{@mode.inspect}, created_on: #{@created_on.inspect},"\
-      " updated_on: #{@updated_on.inspect}, additional_properties: #{@additional_properties}>"
+      " #{@metadata.inspect}, mode: #{@mode.inspect}, reason: #{@reason.inspect}, created_on:"\
+      " #{@created_on.inspect}, updated_on: #{@updated_on.inspect}, additional_properties:"\
+      " #{@additional_properties}>"
     end
   end
 end

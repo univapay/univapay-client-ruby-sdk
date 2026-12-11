@@ -5,7 +5,8 @@
 
 require 'date'
 module UnivapayClientSdk
-  # Stored transaction token resource for a `paidy` payment type.
+  # Stored transaction token resource for a `paidy` payment type. Created
+  # through the hosted widget only; it cannot be created via `POST /tokens`.
   class PaidyTransactionToken < BaseModel
     SKIP = Object.new
     private_constant :SKIP

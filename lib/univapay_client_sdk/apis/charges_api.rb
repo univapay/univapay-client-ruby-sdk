@@ -430,7 +430,10 @@ module UnivapayClientSdk
     # authorized amount, and the currency must match. The request body — and
     # both of its fields — is optional: if omitted entirely, the full
     # outstanding authorized amount (in the originally requested currency) is
-    # captured.
+    # captured. Partial capture (an amount lower than the authorized amount) is
+    # available only where it is enabled; otherwise the request is rejected with
+    # `PARTIAL_CAPTURE_NOT_ALLOWED` on the `amount` field. Bank transfer charges
+    # always allow it.
     # @param [UUID | String] store_id Required parameter: The unique identifier
     # of the store.
     # @param [UUID | String] id Required parameter: The unique identifier of the

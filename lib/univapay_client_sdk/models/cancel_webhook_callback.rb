@@ -40,6 +40,8 @@ module UnivapayClientSdk
     def self.optionals
       %w[
         event
+        id
+        created_on
         data
       ]
     end
@@ -49,14 +51,14 @@ module UnivapayClientSdk
       []
     end
 
-    def initialize(id:, created_on:, event: SKIP, data: SKIP,
+    def initialize(event: SKIP, id: SKIP, created_on: SKIP, data: SKIP,
                    additional_properties: nil)
       # Add additional model properties to the instance
       additional_properties = {} if additional_properties.nil?
 
       @event = event unless event == SKIP
-      @id = id
-      @created_on = created_on
+      @id = id unless id == SKIP
+      @created_on = created_on unless created_on == SKIP
       @data = data unless data == SKIP
       @additional_properties = additional_properties
     end
@@ -66,11 +68,13 @@ module UnivapayClientSdk
       return nil unless hash
 
       # Extract variables from the hash.
-      id = hash.key?('id') ? hash['id'] : nil
+      event = hash.key?('event') ? hash['event'] : SKIP
+      id = hash.key?('id') ? hash['id'] : SKIP
       created_on = if hash.key?('created_on')
                      (DateTimeHelper.from_rfc3339(hash['created_on']) if hash['created_on'])
+                   else
+                     SKIP
                    end
-      event = hash.key?('event') ? hash['event'] : SKIP
       data = Cancel.from_hash(hash['data']) if hash['data']
 
       # Create a new hash for additional properties, removing known properties.
@@ -81,9 +85,9 @@ module UnivapayClientSdk
       )
 
       # Create object from extracted values.
-      CancelWebhookCallback.new(id: id,
+      CancelWebhookCallback.new(event: event,
+                                id: id,
                                 created_on: created_on,
-                                event: event,
                                 data: data,
                                 additional_properties: additional_properties)
     end
@@ -95,23 +99,11 @@ module UnivapayClientSdk
     # Validates an instance of the object from a given value.
     # @param [CancelWebhookCallback | Hash] The value against the validation is performed.
     def self.validate(value)
-      if value.instance_of? self
-        return (
-          APIHelper.valid_type?(value.id,
-                                ->(val) { val.instance_of? String }) and
-            APIHelper.valid_type?(value.created_on,
-                                  ->(val) { val.instance_of? DateTime })
-        )
-      end
+      return true if value.instance_of? self
 
       return false unless value.instance_of? Hash
 
-      (
-        APIHelper.valid_type?(value['id'],
-                              ->(val) { val.instance_of? String }) and
-          APIHelper.valid_type?(value['created_on'],
-                                ->(val) { val.instance_of? String })
-      )
+      true
     end
 
     # Provides a human-readable string representation of the object.

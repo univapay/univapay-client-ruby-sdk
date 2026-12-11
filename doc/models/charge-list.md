@@ -47,8 +47,8 @@ charge_list = ChargeList.new(
       ),
       metadata: GenericMetadata.new(
         order_id: 'ORD-2001',
-        univapay_name: 'univapay-name8',
-        univapay_phone_number: 'univapay-phone-number2',
+        univapay_name: 'String9',
+        univapay_phone_number: 'String3',
         additional_properties: {
           'exampleAdditionalProperty' => 'String4'
         }
@@ -83,8 +83,8 @@ charge_list = ChargeList.new(
       ),
       metadata: GenericMetadata.new(
         order_id: 'ORD-2002',
-        univapay_name: 'univapay-name8',
-        univapay_phone_number: 'univapay-phone-number2',
+        univapay_name: 'String9',
+        univapay_phone_number: 'String3',
         additional_properties: {
           'exampleAdditionalProperty' => 'String4'
         }

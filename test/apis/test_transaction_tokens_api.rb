@@ -47,18 +47,20 @@ class TransactionTokensApiTest < ApiTestBase
       'active":true,"mode":"live","type":"recurring","usage_limit":null,"confi'\
       'rmed":null,"metadata":{"univapay-link-id":"11f11e85-1b45-dace-bf3d-cbca'\
       'e52f65fc","univapay-name":"test","univapay-phone-number":"+81 080123412'\
-      '34"},"created_on":"2026-03-13T02:39:52.908468Z","updated_on":"2026-03-1'\
-      '3T02:39:52.908468Z","last_used_on":null,"data":{"card":{"cardholder":"T'\
-      'EST TEST","exp_month":9,"exp_year":2026,"card_bin":"424242","last_four"'\
-      ':"424242","brand":"visa","card_type":"credit","country":"JP","category"'\
-      ':"standard","issuer":"issuer","sub_brand":"none"},"billing":{"line1":nu'\
-      'll,"line2":null,"state":null,"city":null,"country":null,"zip":null,"pho'\
-      'ne_number":{"country_code":81,"local_number":"08012341234"}},"cvv_autho'\
-      'rize":{"enabled":false,"status":null,"charge_id":null,"credentials_id":'\
-      'null,"currency":null},"cvv_authorize_check":{"status":null,"charge_id":'\
-      'null,"date":null},"three_ds":{"enabled":true,"status":"pending","redire'\
-      'ct_endpoint":"https://univapay.com/redirect/index.html","error":null,"e'\
-      'xempted":false}}}'
+      '34","items":["productName: Cherry Ice Sandwich, price: 3080, quantity: '\
+      '1","productName: Shipping, price: 200, quantity: 1"],"order_no":1,"note'\
+      '":null},"created_on":"2026-03-13T02:39:52.908468Z","updated_on":"2026-0'\
+      '3-13T02:39:52.908468Z","last_used_on":null,"data":{"card":{"cardholder"'\
+      ':"TEST TEST","exp_month":9,"exp_year":2026,"card_bin":"424242","last_fo'\
+      'ur":"424242","brand":"visa","card_type":"credit","country":"JP","catego'\
+      'ry":"standard","issuer":"issuer","sub_brand":"none"},"billing":{"line1"'\
+      ':null,"line2":null,"state":null,"city":null,"country":null,"zip":null,"'\
+      'phone_number":{"country_code":81,"local_number":"08012341234"}},"cvv_au'\
+      'thorize":{"enabled":false,"status":null,"charge_id":null,"credentials_i'\
+      'd":null,"currency":null},"cvv_authorize_check":{"status":null,"charge_i'\
+      'd":null,"date":null},"three_ds":{"enabled":true,"status":"pending","red'\
+      'irect_endpoint":"https://univapay.com/redirect/index.html","error":null'\
+      ',"exempted":false}}}'
     )
     received_body = JSON.parse(@response_catcher.response.raw_body)
     assert(ComparisonHelper.match_body(expected_body, received_body))
@@ -197,18 +199,20 @@ class TransactionTokensApiTest < ApiTestBase
       'active":true,"mode":"live","type":"recurring","usage_limit":null,"confi'\
       'rmed":null,"metadata":{"univapay-link-id":"11f11e85-1b45-dace-bf3d-cbca'\
       'e52f65fc","univapay-name":"test","univapay-phone-number":"+81 080123412'\
-      '34"},"created_on":"2026-03-13T02:39:52.908468Z","updated_on":"2026-03-1'\
-      '3T02:39:52.908468Z","last_used_on":null,"data":{"card":{"cardholder":"T'\
-      'EST TEST","exp_month":9,"exp_year":2026,"card_bin":"424242","last_four"'\
-      ':"424242","brand":"visa","card_type":"credit","country":"JP","category"'\
-      ':"standard","issuer":"issuer","sub_brand":"none"},"billing":{"line1":nu'\
-      'll,"line2":null,"state":null,"city":null,"country":null,"zip":null,"pho'\
-      'ne_number":{"country_code":81,"local_number":"08012341234"}},"cvv_autho'\
-      'rize":{"enabled":false,"status":null,"charge_id":null,"credentials_id":'\
-      'null,"currency":null},"cvv_authorize_check":{"status":null,"charge_id":'\
-      'null,"date":null},"three_ds":{"enabled":true,"status":"pending","redire'\
-      'ct_endpoint":"https://univapay.com/redirect/index.html","error":null,"e'\
-      'xempted":false}}}'
+      '34","items":["productName: Cherry Ice Sandwich, price: 3080, quantity: '\
+      '1","productName: Shipping, price: 200, quantity: 1"],"order_no":1,"note'\
+      '":null},"created_on":"2026-03-13T02:39:52.908468Z","updated_on":"2026-0'\
+      '3-13T02:39:52.908468Z","last_used_on":null,"data":{"card":{"cardholder"'\
+      ':"TEST TEST","exp_month":9,"exp_year":2026,"card_bin":"424242","last_fo'\
+      'ur":"424242","brand":"visa","card_type":"credit","country":"JP","catego'\
+      'ry":"standard","issuer":"issuer","sub_brand":"none"},"billing":{"line1"'\
+      ':null,"line2":null,"state":null,"city":null,"country":null,"zip":null,"'\
+      'phone_number":{"country_code":81,"local_number":"08012341234"}},"cvv_au'\
+      'thorize":{"enabled":false,"status":null,"charge_id":null,"credentials_i'\
+      'd":null,"currency":null},"cvv_authorize_check":{"status":null,"charge_i'\
+      'd":null,"date":null},"three_ds":{"enabled":true,"status":"pending","red'\
+      'irect_endpoint":"https://univapay.com/redirect/index.html","error":null'\
+      ',"exempted":false}}}'
     )
     received_body = JSON.parse(@response_catcher.response.raw_body)
     assert(ComparisonHelper.match_body(expected_body, received_body))
@@ -252,18 +256,20 @@ class TransactionTokensApiTest < ApiTestBase
       'active":true,"mode":"live","type":"recurring","usage_limit":null,"confi'\
       'rmed":null,"metadata":{"univapay-link-id":"11f11e85-1b45-dace-bf3d-cbca'\
       'e52f65fc","univapay-name":"test","univapay-phone-number":"+81 080123412'\
-      '34"},"created_on":"2026-03-13T02:39:52.908468Z","updated_on":"2026-03-1'\
-      '3T02:39:52.908468Z","last_used_on":null,"data":{"card":{"cardholder":"T'\
-      'EST TEST","exp_month":9,"exp_year":2026,"card_bin":"424242","last_four"'\
-      ':"424242","brand":"visa","card_type":"credit","country":"JP","category"'\
-      ':"standard","issuer":"issuer","sub_brand":"none"},"billing":{"line1":nu'\
-      'll,"line2":null,"state":null,"city":null,"country":null,"zip":null,"pho'\
-      'ne_number":{"country_code":81,"local_number":"08012341234"}},"cvv_autho'\
-      'rize":{"enabled":false,"status":null,"charge_id":null,"credentials_id":'\
-      'null,"currency":null},"cvv_authorize_check":{"status":null,"charge_id":'\
-      'null,"date":null},"three_ds":{"enabled":true,"status":"pending","redire'\
-      'ct_endpoint":"https://univapay.com/redirect/index.html","error":null,"e'\
-      'xempted":false}}}'
+      '34","items":["productName: Cherry Ice Sandwich, price: 3080, quantity: '\
+      '1","productName: Shipping, price: 200, quantity: 1"],"order_no":1,"note'\
+      '":null},"created_on":"2026-03-13T02:39:52.908468Z","updated_on":"2026-0'\
+      '3-13T02:39:52.908468Z","last_used_on":null,"data":{"card":{"cardholder"'\
+      ':"TEST TEST","exp_month":9,"exp_year":2026,"card_bin":"424242","last_fo'\
+      'ur":"424242","brand":"visa","card_type":"credit","country":"JP","catego'\
+      'ry":"standard","issuer":"issuer","sub_brand":"none"},"billing":{"line1"'\
+      ':null,"line2":null,"state":null,"city":null,"country":null,"zip":null,"'\
+      'phone_number":{"country_code":81,"local_number":"08012341234"}},"cvv_au'\
+      'thorize":{"enabled":false,"status":null,"charge_id":null,"credentials_i'\
+      'd":null,"currency":null},"cvv_authorize_check":{"status":null,"charge_i'\
+      'd":null,"date":null},"three_ds":{"enabled":true,"status":"pending","red'\
+      'irect_endpoint":"https://univapay.com/redirect/index.html","error":null'\
+      ',"exempted":false}}}'
     )
     received_body = JSON.parse(@response_catcher.response.raw_body)
     assert(ComparisonHelper.match_body(expected_body, received_body))
@@ -314,18 +320,20 @@ class TransactionTokensApiTest < ApiTestBase
       'active":true,"mode":"live","type":"recurring","usage_limit":null,"confi'\
       'rmed":null,"metadata":{"univapay-link-id":"11f11e85-1b45-dace-bf3d-cbca'\
       'e52f65fc","univapay-name":"test","univapay-phone-number":"+81 080123412'\
-      '34"},"created_on":"2026-03-13T02:39:52.908468Z","updated_on":"2026-03-1'\
-      '3T02:39:52.908468Z","last_used_on":null,"data":{"card":{"cardholder":"T'\
-      'EST TEST","exp_month":9,"exp_year":2026,"card_bin":"424242","last_four"'\
-      ':"424242","brand":"visa","card_type":"credit","country":"JP","category"'\
-      ':"standard","issuer":"issuer","sub_brand":"none"},"billing":{"line1":nu'\
-      'll,"line2":null,"state":null,"city":null,"country":null,"zip":null,"pho'\
-      'ne_number":{"country_code":81,"local_number":"08012341234"}},"cvv_autho'\
-      'rize":{"enabled":false,"status":null,"charge_id":null,"credentials_id":'\
-      'null,"currency":null},"cvv_authorize_check":{"status":null,"charge_id":'\
-      'null,"date":null},"three_ds":{"enabled":true,"status":"pending","redire'\
-      'ct_endpoint":"https://univapay.com/redirect/index.html","error":null,"e'\
-      'xempted":false}}}'
+      '34","items":["productName: Cherry Ice Sandwich, price: 3080, quantity: '\
+      '1","productName: Shipping, price: 200, quantity: 1"],"order_no":1,"note'\
+      '":null},"created_on":"2026-03-13T02:39:52.908468Z","updated_on":"2026-0'\
+      '3-13T02:39:52.908468Z","last_used_on":null,"data":{"card":{"cardholder"'\
+      ':"TEST TEST","exp_month":9,"exp_year":2026,"card_bin":"424242","last_fo'\
+      'ur":"424242","brand":"visa","card_type":"credit","country":"JP","catego'\
+      'ry":"standard","issuer":"issuer","sub_brand":"none"},"billing":{"line1"'\
+      ':null,"line2":null,"state":null,"city":null,"country":null,"zip":null,"'\
+      'phone_number":{"country_code":81,"local_number":"08012341234"}},"cvv_au'\
+      'thorize":{"enabled":false,"status":null,"charge_id":null,"credentials_i'\
+      'd":null,"currency":null},"cvv_authorize_check":{"status":null,"charge_i'\
+      'd":null,"date":null},"three_ds":{"enabled":true,"status":"pending","red'\
+      'irect_endpoint":"https://univapay.com/redirect/index.html","error":null'\
+      ',"exempted":false}}}'
     )
     received_body = JSON.parse(@response_catcher.response.raw_body)
     assert(ComparisonHelper.match_body(expected_body, received_body))
@@ -356,18 +364,20 @@ class TransactionTokensApiTest < ApiTestBase
       'active":true,"mode":"live","type":"recurring","usage_limit":null,"confi'\
       'rmed":null,"metadata":{"univapay-link-id":"11f11e85-1b45-dace-bf3d-cbca'\
       'e52f65fc","univapay-name":"test","univapay-phone-number":"+81 080123412'\
-      '34"},"created_on":"2026-03-13T02:39:52.908468Z","updated_on":"2026-03-1'\
-      '3T02:39:52.908468Z","last_used_on":null,"data":{"card":{"cardholder":"T'\
-      'EST TEST","exp_month":9,"exp_year":2026,"card_bin":"424242","last_four"'\
-      ':"424242","brand":"visa","card_type":"credit","country":"JP","category"'\
-      ':"standard","issuer":"issuer","sub_brand":"none"},"billing":{"line1":nu'\
-      'll,"line2":null,"state":null,"city":null,"country":null,"zip":null,"pho'\
-      'ne_number":{"country_code":81,"local_number":"08012341234"}},"cvv_autho'\
-      'rize":{"enabled":false,"status":null,"charge_id":null,"credentials_id":'\
-      'null,"currency":null},"cvv_authorize_check":{"status":null,"charge_id":'\
-      'null,"date":null},"three_ds":{"enabled":true,"status":"pending","redire'\
-      'ct_endpoint":"https://univapay.com/redirect/index.html","error":null,"e'\
-      'xempted":false}}}'
+      '34","items":["productName: Cherry Ice Sandwich, price: 3080, quantity: '\
+      '1","productName: Shipping, price: 200, quantity: 1"],"order_no":1,"note'\
+      '":null},"created_on":"2026-03-13T02:39:52.908468Z","updated_on":"2026-0'\
+      '3-13T02:39:52.908468Z","last_used_on":null,"data":{"card":{"cardholder"'\
+      ':"TEST TEST","exp_month":9,"exp_year":2026,"card_bin":"424242","last_fo'\
+      'ur":"424242","brand":"visa","card_type":"credit","country":"JP","catego'\
+      'ry":"standard","issuer":"issuer","sub_brand":"none"},"billing":{"line1"'\
+      ':null,"line2":null,"state":null,"city":null,"country":null,"zip":null,"'\
+      'phone_number":{"country_code":81,"local_number":"08012341234"}},"cvv_au'\
+      'thorize":{"enabled":false,"status":null,"charge_id":null,"credentials_i'\
+      'd":null,"currency":null},"cvv_authorize_check":{"status":null,"charge_i'\
+      'd":null,"date":null},"three_ds":{"enabled":true,"status":"pending","red'\
+      'irect_endpoint":"https://univapay.com/redirect/index.html","error":null'\
+      ',"exempted":false}}}'
     )
     received_body = JSON.parse(@response_catcher.response.raw_body)
     assert(ComparisonHelper.match_body(expected_body, received_body))
