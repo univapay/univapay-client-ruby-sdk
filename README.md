@@ -36,16 +36,16 @@ We will assume that all requests are going to originate from a backend server th
 Install the gem from the command line:
 
 ```bash
-gem install univapay-client-sdk -v 1.2.4
+gem install univapay-client-sdk -v 1.2.5
 ```
 
 Or add the gem to your Gemfile and run `bundle`:
 
 ```ruby
-gem 'univapay-client-sdk', '1.2.4'
+gem 'univapay-client-sdk', '1.2.5'
 ```
 
-For additional gem details, see the [RubyGems page for the univapay-client-sdk gem](https://rubygems.org/gems/univapay-client-sdk/versions/1.2.4).
+For additional gem details, see the [RubyGems page for the univapay-client-sdk gem](https://rubygems.org/gems/univapay-client-sdk/versions/1.2.5).
 
 ## IRB Console Usage
 
@@ -191,7 +191,6 @@ This API uses the following authentication schemes.
 * [Cancel](doc/events/webhooks/cancel-handler.md)
 * [Subscription](doc/events/webhooks/subscription-handler.md)
 * [Bank-Transfer](doc/events/webhooks/bank-transfer-handler.md)
-* [Customs](doc/events/webhooks/customs-handler.md)
 
 ## SDK Infrastructure
 

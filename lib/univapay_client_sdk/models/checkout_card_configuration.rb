@@ -50,8 +50,8 @@ module UnivapayClientSdk
     # @return [TrueClass | FalseClass]
     attr_accessor :foreign_cards_allowed
 
-    # Whether to reject card charges from previously unseen customer email
-    # addresses. `null` when not configured.
+    # Whether to reject a card charge when the same card was previously used
+    # with a different email address. `null` when not configured.
     # @return [TrueClass | FalseClass]
     attr_accessor :fail_on_new_email
 

@@ -15,7 +15,7 @@ Configuration for limited-cycle subscriptions (Univapay side).
 |  --- | --- | --- | --- |
 | `plan_type` | [`PlanSettingsType`](../../doc/models/plan-settings-type.md) | Optional | Plan type selector. |
 | `fixed_cycles` | `Integer` | Optional | Number of cycles for fixed_cycles plan. |
-| `fixed_cycle_amount` | `Integer` | Optional | Total target amount for fixed_cycle_amount plan. |
+| `fixed_cycle_amount` | `Integer` | Optional | Amount charged in each cycle for the fixed_cycle_amount plan. The subscription `amount` is the plan total. |
 | `additional_properties` | `Hash[String, Object]` | Optional | - |
 
 ## Example

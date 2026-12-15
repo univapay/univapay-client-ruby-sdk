@@ -13,11 +13,11 @@ Token Create Card Data schema.
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `cardholder` | `String` | Optional | Cardholder name. |
+| `cardholder` | `String` | Required | Cardholder name. |
 | `card_number` | `String` | Required | Card number. |
 | `exp_month` | `String` | Required | Card expiration month. |
 | `exp_year` | `String` | Required | Card expiration year. |
-| `cvv` | `String` | Optional | Card security code. |
+| `cvv` | `String` | Required | Card security code. Required unless the store's `allow_empty_cvv` setting is enabled. |
 | `line_1` | `String` | Optional | Primary street address line. |
 | `line_2` | `String` | Optional | Secondary street address line. |
 | `state` | `String` | Optional | State or prefecture. |
@@ -33,9 +33,11 @@ Token Create Card Data schema.
 
 ```ruby
 token_create_card_data = TokenCreateCardData.new(
+  cardholder: 'TARO YAMADA',
   card_number: '4242424242424242',
   exp_month: '12',
-  exp_year: '2026'
+  exp_year: '2026',
+  cvv: '123'
 )
 ```
 

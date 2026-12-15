@@ -15,14 +15,14 @@ module UnivapayClientSdk
     attr_accessor :payment_type
 
     # Token type to create. The allowed values depend on `payment_type`: `card`
-    # and `konbini` accept all three types; `bank_transfer` accepts `one_time`
-    # and `recurring` only; `online`, `qr_scan` and `qr_merchant` accept
-    # `one_time` only. Any other combination is rejected with
-    # `INVALID_TOKEN_TYPE` on the `type` field.
+    # accepts all three types; `bank_transfer` accepts `one_time` and
+    # `recurring`; `konbini` and `online` accept `one_time`. Other combinations
+    # are rejected with `INVALID_TOKEN_TYPE` on the `type` field.
     # @return [TransactionTokenCreateRequestType]
     attr_accessor :type
 
-    # Customer email address.
+    # Customer email address. Required when `payment_type` is `card`, `konbini`
+    # or `bank_transfer`.
     # @return [String]
     attr_accessor :email
 

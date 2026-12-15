@@ -13,7 +13,7 @@ class SubscriptionsApiTest < ApiTestBase
     @response_catcher = @controller.http_call_back
   end
 
-  # Creates a new subscription. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
+  # Creates a new subscription. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
   def test_create_subscription
     # Parameters for the API call
     idempotency_key = 'f64be872-353d-4c3c-84cb-3dc617fe89f7'
@@ -93,34 +93,34 @@ class SubscriptionsApiTest < ApiTestBase
       '4-07-26","user_data":{"type":"charge","cardholder_name":"taro yamada","'\
       'email":"taro@test.com","brand":"visa"}},{"id":"11ef3411-bbbb-4cde-9f20-'\
       '2b3c4d5e6f71","store_id":"22af6520-d53e-764d-9d4e-ef01b66fa6d1","transa'\
-      'ction_token_id":"11ef3414-eeee-4f01-c253-5e6f80919204","amount":3000,"c'\
-      'urrency":"JPY","amount_formatted":3000,"status":"current","mode":"live"'\
-      ',"created_on":"2024-07-11T09:20:00.627023Z","three_ds":{"mode":"normal"'\
-      ',"redirect_endpoint":null,"redirect_id":null},"schedule_settings":{"zon'\
-      'e_id":"Asia/Tokyo","retry_interval":"P7D","termination_mode":"immediate'\
-      '"},"installment_plan":{"plan_type":"fixed_cycle_amount","fixed_cycles":'\
-      'null,"fixed_cycles_amount":30000},"merchant_name":"管理画面ガイド","store_name'\
-      '":"管理画面ガイド_Online店舗","payment_type":"card","next_payment_date":"2024-08'\
-      '-10","user_data":{"type":"charge","cardholder_name":"hanako suzuki","em'\
-      'ail":"hanako@test.com","brand":"mastercard"}},{"id":"11ef3412-cccc-4def'\
-      '-a031-3c4d5e6f8082","store_id":"33af7631-e64f-875e-ae5f-f012c77fb7e2","'\
-      'transaction_token_id":"11ef3415-ffff-4012-d364-6f8091920315","amount":9'\
-      '800,"currency":"JPY","amount_formatted":9800,"status":"suspended","mode'\
-      '":"live","created_on":"2024-08-15T13:05:22.627023Z","three_ds":{"mode":'\
-      '"normal","redirect_endpoint":null,"redirect_id":null},"schedule_setting'\
-      's":{"zone_id":"Asia/Tokyo","retry_interval":"P7D","termination_mode":"o'\
-      'n_next_payment"},"installment_plan":{"plan_type":"revolving","fixed_cyc'\
-      'les":null,"fixed_cycles_amount":null},"merchant_name":"管理画面ガイド","store_'\
-      'name":"管理画面ガイド_Osaka店舗","payment_type":"card","next_payment_date":"2024'\
-      '-09-15","user_data":{"type":"charge","cardholder_name":"jiro tanaka","e'\
-      'mail":"jiro@test.com","brand":"jcb"}}],"has_more":false,"total_hits":3}'\
-      ''
+      'ction_token_id":"11ef3414-eeee-4f01-c253-5e6f80919204","amount":30000,"'\
+      'currency":"JPY","amount_formatted":30000,"status":"current","mode":"liv'\
+      'e","created_on":"2024-07-11T09:20:00.627023Z","three_ds":{"mode":"norma'\
+      'l","redirect_endpoint":null,"redirect_id":null},"schedule_settings":{"z'\
+      'one_id":"Asia/Tokyo","retry_interval":"P7D","termination_mode":"immedia'\
+      'te"},"installment_plan":{"plan_type":"fixed_cycle_amount","fixed_cycles'\
+      '":null,"fixed_cycles_amount":3000},"merchant_name":"管理画面ガイド","store_nam'\
+      'e":"管理画面ガイド_Online店舗","payment_type":"card","next_payment_date":"2024-0'\
+      '8-10","user_data":{"type":"charge","cardholder_name":"hanako suzuki","e'\
+      'mail":"hanako@test.com","brand":"mastercard"}},{"id":"11ef3412-cccc-4de'\
+      'f-a031-3c4d5e6f8082","store_id":"33af7631-e64f-875e-ae5f-f012c77fb7e2",'\
+      '"transaction_token_id":"11ef3415-ffff-4012-d364-6f8091920315","amount":'\
+      '9800,"currency":"JPY","amount_formatted":9800,"status":"suspended","mod'\
+      'e":"live","created_on":"2024-08-15T13:05:22.627023Z","three_ds":{"mode"'\
+      ':"normal","redirect_endpoint":null,"redirect_id":null},"schedule_settin'\
+      'gs":{"zone_id":"Asia/Tokyo","retry_interval":"P7D","termination_mode":"'\
+      'on_next_payment"},"installment_plan":{"plan_type":"revolving","fixed_cy'\
+      'cles":null,"fixed_cycles_amount":null},"merchant_name":"管理画面ガイド","store'\
+      '_name":"管理画面ガイド_Osaka店舗","payment_type":"card","next_payment_date":"202'\
+      '4-09-15","user_data":{"type":"charge","cardholder_name":"jiro tanaka","'\
+      'email":"jiro@test.com","brand":"jcb"}}],"has_more":false,"total_hits":3'\
+      '}'
     )
     received_body = JSON.parse(@response_catcher.response.raw_body)
     assert(ComparisonHelper.match_body(expected_body, received_body))
   end
 
-  # Simulates the payment schedule that a subscription would follow, without creating a live subscription or a transaction token. Returns a bare array of the scheduled payments that would result from the given amount, currency, period (or cyclical period), and plan settings.
+  # Simulates the payment schedule that a subscription would follow, without creating a live subscription or a transaction token. Returns a bare array of the scheduled payments that would result from the given amount, currency, period (or cyclical period), and plan settings. Requires a store application token: the store is taken from the token, not the URL. Merchant application tokens are rejected with `403 INVALID_PERMISSIONS`; use the store-scoped Simulate Subscription Plan endpoint (`POST /stores/{storeId}/subscriptions/simulate_plan`) instead.
   def test_simulate_subscription_plan
     # Parameters for the API call
     idempotency_key = 'f64be872-353d-4c3c-84cb-3dc617fe89f7'
@@ -430,14 +430,14 @@ class SubscriptionsApiTest < ApiTestBase
     assert(ComparisonHelper.match_body(expected_body, received_body))
   end
 
-  # Updates properties of a specific scheduled payment for a subscription. Can be used to change the due date when permitted, mark the payment as paid, schedule a termination status, or set a retry interval.
+  # Updates properties of a specific scheduled payment for a subscription. Can be used to mark the payment as paid, schedule a termination status, or set a retry interval.
   def test_update_subscription_payment
     # Parameters for the API call
     store_id = '0cab399b-5621-425b-993b-f8507eba1e78'
     subscription_id = '25d0fb2c-18ef-11e7-9dd3-db8fb7b820e7'
     payment_id = '11e89a0a-8cee-d660-b984-3fcaaed46e7c'
     body = SubscriptionPatchPaymentRequest.from_hash(APIHelper.json_deserialize(
-      '{"due_date":"2026-09-01","is_paid":false}', false))
+      '{"is_paid":false,"retry_interval":"P3D"}', false))
     idempotency_key = 'f64be872-353d-4c3c-84cb-3dc617fe89f7'
 
     # Perform the API call through the SDK function
@@ -656,7 +656,7 @@ class SubscriptionsApiTest < ApiTestBase
     assert(ComparisonHelper.match_body(expected_body, received_body))
   end
 
-  # Replaces the payment method (transaction token) used for a subscription. Useful when a card expires or a customer wants to switch payment methods. The new token must belong to the same store, be active, and match the subscription's processing mode (live/test). One-time tokens are not accepted; use a recurring or subscription token. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
+  # Replaces the payment method (transaction token) used for a subscription. Useful when a card expires or a customer wants to switch payment methods. The new token must belong to the same store, be active, and match the subscription's processing mode (live/test). One-time tokens are not accepted; use a recurring or subscription token. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
   def test_update_subscription_token
     # Parameters for the API call
     store_id = '0cab399b-5621-425b-993b-f8507eba1e78'

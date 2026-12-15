@@ -33,7 +33,7 @@ subscriptions_api = client.subscriptions
 
 # Create Subscription
 
-Creates a new subscription. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
+Creates a new subscription. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
 
 ```ruby
 def create_subscription(idempotency_key: nil,
@@ -241,9 +241,9 @@ end
       "id": "11ef3411-bbbb-4cde-9f20-2b3c4d5e6f71",
       "store_id": "22af6520-d53e-764d-9d4e-ef01b66fa6d1",
       "transaction_token_id": "11ef3414-eeee-4f01-c253-5e6f80919204",
-      "amount": 3000,
+      "amount": 30000,
       "currency": "JPY",
-      "amount_formatted": 3000,
+      "amount_formatted": 30000,
       "status": "current",
       "mode": "live",
       "created_on": "2024-07-11T09:20:00.627023Z",
@@ -260,7 +260,7 @@ end
       "installment_plan": {
         "plan_type": "fixed_cycle_amount",
         "fixed_cycles": null,
-        "fixed_cycles_amount": 30000
+        "fixed_cycles_amount": 3000
       },
       "merchant_name": "管理画面ガイド",
       "store_name": "管理画面ガイド_Online店舗",
@@ -327,7 +327,7 @@ end
 
 # Simulate Subscription Plan
 
-Simulates the payment schedule that a subscription would follow, without creating a live subscription or a transaction token. Returns a bare array of the scheduled payments that would result from the given amount, currency, period (or cyclical period), and plan settings.
+Simulates the payment schedule that a subscription would follow, without creating a live subscription or a transaction token. Returns a bare array of the scheduled payments that would result from the given amount, currency, period (or cyclical period), and plan settings. Requires a store application token: the store is taken from the token, not the URL. Merchant application tokens are rejected with `403 INVALID_PERMISSIONS`; use the store-scoped Simulate Subscription Plan endpoint (`POST /stores/{storeId}/subscriptions/simulate_plan`) instead.
 
 ```ruby
 def simulate_subscription_plan(idempotency_key: nil,
@@ -1174,7 +1174,7 @@ end
 
 # Update Subscription Payment
 
-Updates properties of a specific scheduled payment for a subscription. Can be used to change the due date when permitted, mark the payment as paid, schedule a termination status, or set a retry interval.
+Updates properties of a specific scheduled payment for a subscription. Can be used to mark the payment as paid, schedule a termination status, or set a retry interval.
 
 ```ruby
 def update_subscription_payment(store_id,
@@ -1214,8 +1214,8 @@ subscription_id = '25d0fb2c-18ef-11e7-9dd3-db8fb7b820e7'
 payment_id = '11e89a0a-8cee-d660-b984-3fcaaed46e7c'
 
 body = SubscriptionPatchPaymentRequest.new(
-  due_date: Date.iso8601('2026-09-01'),
-  is_paid: false
+  is_paid: false,
+  retry_interval: 'P3D'
 )
 
 idempotency_key = 'f64be872-353d-4c3c-84cb-3dc617fe89f7'
@@ -1736,7 +1736,7 @@ end
 
 # Update Subscription Token
 
-Replaces the payment method (transaction token) used for a subscription. Useful when a card expires or a customer wants to switch payment methods. The new token must belong to the same store, be active, and match the subscription's processing mode (live/test). One-time tokens are not accepted; use a recurring or subscription token. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
+Replaces the payment method (transaction token) used for a subscription. Useful when a card expires or a customer wants to switch payment methods. The new token must belong to the same store, be active, and match the subscription's processing mode (live/test). One-time tokens are not accepted; use a recurring or subscription token. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
 
 ```ruby
 def update_subscription_token(store_id,

@@ -13,7 +13,7 @@ module UnivapayClientSdk
     # @return [String]
     attr_accessor :recurring_type
 
-    # ISO-8601 duration to wait before first recurring charge.
+    # ISO-8601 interval after which a recurring token can be used again.
     # @return [String]
     attr_accessor :charge_wait_period
 

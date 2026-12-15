@@ -7,9 +7,6 @@ class HttpResponseCatcher < UnivapayClientSdk::HttpCallBack
   attr_reader :response
 
   def on_before_request(request)
-    if caller.any? { |line| line.include?('test_create_customs_declaration1') }
-      request.headers['Prefer'] = 'code=201'
-    end
     if caller.any? { |line| line.include?('test_dynamic_error_message') }
       request.headers['Prefer'] = 'code=400'
     end

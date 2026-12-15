@@ -13,7 +13,6 @@ Request body for updating a scheduled payment. All fields are optional. Omitted 
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `due_date` | `Date` | Optional | New due date for this payment (YYYY-MM-DD).  Only available to merchants with permission to edit payment dates. |
 | `is_paid` | `TrueClass \| FalseClass` | Optional | Mark this payment as paid. Setting to `true` will trigger scheduling  of the next payment in the cycle. |
 | `terminate_with_status` | [`SubscriptionTerminateWithStatus`](../../doc/models/subscription-terminate-with-status.md) | Optional | Schedule a status transition on a payment's due date. Set to `suspended` or `canceled` to schedule termination. Send `null` to cancel a previously scheduled transition. |
 | `retry_interval` | `String` | Optional | ISO-8601 Duration override for the retry interval on a scheduled payment (for example `P3D`). Send `null` to clear. |
@@ -23,7 +22,6 @@ Request body for updating a scheduled payment. All fields are optional. Omitted 
 
 ```ruby
 subscription_patch_payment_request = SubscriptionPatchPaymentRequest.new(
-  due_date: Date.iso8601('2026-09-01'),
   is_paid: false,
   terminate_with_status: nil,
   retry_interval: 'P3D'

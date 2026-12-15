@@ -54,7 +54,7 @@ transaction_history_list = TransactionHistoryList.new(
         customer_name: 'customer_name8',
         brand: 'visa',
         gateway: 'test',
-        service_provider: TransactionHistoryServiceProvider::CREDIT,
+        service_provider: 'credit',
         refunds: [
           TransactionHistoryRefund.new(
             refund_id: '11ef0000-0000-4000-8000-000000000010',

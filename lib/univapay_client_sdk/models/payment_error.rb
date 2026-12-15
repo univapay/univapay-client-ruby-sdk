@@ -76,13 +76,6 @@ module UnivapayClientSdk
     # | 500 | A pre-processing error occurred during the request execution. |
     # | 501 | An internal error occurred. Please contact support. |
     # | 502 | The request timed out waiting for a response. |
-    # | 601 | A system-released error occurred in this service. Check details. |
-    # | 602 | The payment processor rejected the submitted request. Check
-    # details. |
-    # | 603 | The submitted customer identity verification was rejected by
-    # customs. |
-    # | 604 | The required customer ID information was not submitted by the
-    # merchant. |
     # @return [Integer]
     attr_accessor :code
 

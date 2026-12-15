@@ -53,20 +53,14 @@ module UnivapayClientSdk
     attr_accessor :amount_difference
 
     # A free-form dictionary for custom metadata (for example `order_id`).
-    # Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number`
-    # (consumer phone number), passed to payment processors that require them
-    # (e.g., konbini, bank transfer). Values that look like numbers may be
-    # returned as numbers, even when sent as strings, so read every value as
-    # `GenericMetadataValue`.
+    # Values that look like numbers may be returned as numbers, even when sent
+    # as strings, so read every value as `GenericMetadataValue`.
     # @return [GenericMetadata]
     attr_accessor :token_metadata
 
     # A free-form dictionary for custom metadata (for example `order_id`).
-    # Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number`
-    # (consumer phone number), passed to payment processors that require them
-    # (e.g., konbini, bank transfer). Values that look like numbers may be
-    # returned as numbers, even when sent as strings, so read every value as
-    # `GenericMetadataValue`.
+    # Values that look like numbers may be returned as numbers, even when sent
+    # as strings, so read every value as `GenericMetadataValue`.
     # @return [GenericMetadata]
     attr_accessor :charge_metadata
 

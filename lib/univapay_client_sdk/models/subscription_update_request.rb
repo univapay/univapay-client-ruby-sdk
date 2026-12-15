@@ -21,16 +21,6 @@ module UnivapayClientSdk
     # @return [Integer]
     attr_accessor :amount
 
-    # Subscription Period schema.
-    # @return [SubscriptionPeriod]
-    attr_accessor :period
-
-    # ISO-8601 Duration for custom frequency (e.g., P3D, P2M). Cannot be used
-    # together with `period`. Only allowed before the subscription's first
-    # payment has been paid.
-    # @return [String]
-    attr_accessor :cyclical_period
-
     # Different amount for the first charge. Only allowed while the subscription
     # status is still editable (before it has started) and requires the App
     # Token Secret.
@@ -46,11 +36,8 @@ module UnivapayClientSdk
     attr_accessor :installment_plan
 
     # A free-form dictionary for custom metadata (for example `order_id`).
-    # Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number`
-    # (consumer phone number), passed to payment processors that require them
-    # (e.g., konbini, bank transfer). Values that look like numbers may be
-    # returned as numbers, even when sent as strings, so read every value as
-    # `GenericMetadataValue`.
+    # Values that look like numbers may be returned as numbers, even when sent
+    # as strings, so read every value as `GenericMetadataValue`.
     # @return [GenericMetadata]
     attr_accessor :metadata
 
@@ -72,8 +59,6 @@ module UnivapayClientSdk
       @_hash = {} if @_hash.nil?
       @_hash['transaction_token_id'] = 'transaction_token_id'
       @_hash['amount'] = 'amount'
-      @_hash['period'] = 'period'
-      @_hash['cyclical_period'] = 'cyclical_period'
       @_hash['initial_amount'] = 'initial_amount'
       @_hash['subscription_plan'] = 'subscription_plan'
       @_hash['installment_plan'] = 'installment_plan'
@@ -89,8 +74,6 @@ module UnivapayClientSdk
       %w[
         transaction_token_id
         amount
-        period
-        cyclical_period
         initial_amount
         subscription_plan
         installment_plan
@@ -106,18 +89,16 @@ module UnivapayClientSdk
       []
     end
 
-    def initialize(transaction_token_id: SKIP, amount: SKIP, period: SKIP,
-                   cyclical_period: SKIP, initial_amount: SKIP,
-                   subscription_plan: SKIP, installment_plan: SKIP,
-                   metadata: SKIP, status: SKIP, schedule_settings: SKIP,
-                   next_payment: SKIP, additional_properties: nil)
+    def initialize(transaction_token_id: SKIP, amount: SKIP,
+                   initial_amount: SKIP, subscription_plan: SKIP,
+                   installment_plan: SKIP, metadata: SKIP, status: SKIP,
+                   schedule_settings: SKIP, next_payment: SKIP,
+                   additional_properties: nil)
       # Add additional model properties to the instance
       additional_properties = {} if additional_properties.nil?
 
       @transaction_token_id = transaction_token_id unless transaction_token_id == SKIP
       @amount = amount unless amount == SKIP
-      @period = period unless period == SKIP
-      @cyclical_period = cyclical_period unless cyclical_period == SKIP
       @initial_amount = initial_amount unless initial_amount == SKIP
       @subscription_plan = subscription_plan unless subscription_plan == SKIP
       @installment_plan = installment_plan unless installment_plan == SKIP
@@ -136,9 +117,6 @@ module UnivapayClientSdk
       transaction_token_id =
         hash.key?('transaction_token_id') ? hash['transaction_token_id'] : SKIP
       amount = hash.key?('amount') ? hash['amount'] : SKIP
-      period = hash.key?('period') ? hash['period'] : SKIP
-      cyclical_period =
-        hash.key?('cyclical_period') ? hash['cyclical_period'] : SKIP
       initial_amount =
         hash.key?('initial_amount') ? hash['initial_amount'] : SKIP
       subscription_plan = SubscriptionPlanSettings.from_hash(hash['subscription_plan']) if
@@ -162,8 +140,6 @@ module UnivapayClientSdk
       # Create object from extracted values.
       SubscriptionUpdateRequest.new(transaction_token_id: transaction_token_id,
                                     amount: amount,
-                                    period: period,
-                                    cyclical_period: cyclical_period,
                                     initial_amount: initial_amount,
                                     subscription_plan: subscription_plan,
                                     installment_plan: installment_plan,
@@ -177,22 +153,21 @@ module UnivapayClientSdk
     # Provides a human-readable string representation of the object.
     def to_s
       class_name = self.class.name.split('::').last
-      "<#{class_name} transaction_token_id: #{@transaction_token_id}, amount: #{@amount}, period:"\
-      " #{@period}, cyclical_period: #{@cyclical_period}, initial_amount: #{@initial_amount},"\
-      " subscription_plan: #{@subscription_plan}, installment_plan: #{@installment_plan},"\
-      " metadata: #{@metadata}, status: #{@status}, schedule_settings: #{@schedule_settings},"\
-      " next_payment: #{@next_payment}, additional_properties: #{@additional_properties}>"
+      "<#{class_name} transaction_token_id: #{@transaction_token_id}, amount: #{@amount},"\
+      " initial_amount: #{@initial_amount}, subscription_plan: #{@subscription_plan},"\
+      " installment_plan: #{@installment_plan}, metadata: #{@metadata}, status: #{@status},"\
+      " schedule_settings: #{@schedule_settings}, next_payment: #{@next_payment},"\
+      " additional_properties: #{@additional_properties}>"
     end
 
     # Provides a debugging-friendly string with detailed object information.
     def inspect
       class_name = self.class.name.split('::').last
       "<#{class_name} transaction_token_id: #{@transaction_token_id.inspect}, amount:"\
-      " #{@amount.inspect}, period: #{@period.inspect}, cyclical_period:"\
-      " #{@cyclical_period.inspect}, initial_amount: #{@initial_amount.inspect},"\
-      " subscription_plan: #{@subscription_plan.inspect}, installment_plan:"\
-      " #{@installment_plan.inspect}, metadata: #{@metadata.inspect}, status: #{@status.inspect},"\
-      " schedule_settings: #{@schedule_settings.inspect}, next_payment: #{@next_payment.inspect},"\
+      " #{@amount.inspect}, initial_amount: #{@initial_amount.inspect}, subscription_plan:"\
+      " #{@subscription_plan.inspect}, installment_plan: #{@installment_plan.inspect}, metadata:"\
+      " #{@metadata.inspect}, status: #{@status.inspect}, schedule_settings:"\
+      " #{@schedule_settings.inspect}, next_payment: #{@next_payment.inspect},"\
       " additional_properties: #{@additional_properties}>"
     end
   end

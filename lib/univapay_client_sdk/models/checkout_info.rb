@@ -20,8 +20,8 @@ module UnivapayClientSdk
 
     # Level of recurring-charge privilege granted to transaction tokens created
     # under this store: `none` disallows recurring use, `bounded` allows a
-    # limited number of recurring charges, and `infinite` allows unlimited
-    # recurring charges.
+    # recurring token to be charged once per period (the token's `usage_limit`),
+    # and `infinite` allows unlimited recurring charges.
     # @return [CheckoutRecurringTokenPrivilege]
     attr_accessor :recurring_token_privilege
 

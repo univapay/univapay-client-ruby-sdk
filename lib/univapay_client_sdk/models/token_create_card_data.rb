@@ -25,7 +25,8 @@ module UnivapayClientSdk
     # @return [String]
     attr_accessor :exp_year
 
-    # Card security code.
+    # Card security code. Required unless the store's `allow_empty_cvv` setting
+    # is enabled.
     # @return [String]
     attr_accessor :cvv
 
@@ -88,8 +89,6 @@ module UnivapayClientSdk
     # An array for optional fields
     def self.optionals
       %w[
-        cardholder
-        cvv
         line1
         line2
         state
@@ -109,19 +108,19 @@ module UnivapayClientSdk
       ]
     end
 
-    def initialize(card_number:, exp_month:, exp_year:, cardholder: SKIP,
-                   cvv: SKIP, line1: SKIP, line2: SKIP, state: SKIP, city: SKIP,
+    def initialize(cardholder:, card_number:, exp_month:, exp_year:, cvv:,
+                   line1: SKIP, line2: SKIP, state: SKIP, city: SKIP,
                    country: SKIP, zip: SKIP, phone_number: SKIP,
                    cvv_authorize: SKIP, three_ds: SKIP,
                    additional_properties: nil)
       # Add additional model properties to the instance
       additional_properties = {} if additional_properties.nil?
 
-      @cardholder = cardholder unless cardholder == SKIP
+      @cardholder = cardholder
       @card_number = card_number
       @exp_month = exp_month
       @exp_year = exp_year
-      @cvv = cvv unless cvv == SKIP
+      @cvv = cvv
       @line1 = line1 unless line1 == SKIP
       @line2 = line2 unless line2 == SKIP
       @state = state unless state == SKIP
@@ -139,11 +138,11 @@ module UnivapayClientSdk
       return nil unless hash
 
       # Extract variables from the hash.
+      cardholder = hash.key?('cardholder') ? hash['cardholder'] : nil
       card_number = hash.key?('card_number') ? hash['card_number'] : nil
       exp_month = hash.key?('exp_month') ? hash['exp_month'] : nil
       exp_year = hash.key?('exp_year') ? hash['exp_year'] : nil
-      cardholder = hash.key?('cardholder') ? hash['cardholder'] : SKIP
-      cvv = hash.key?('cvv') ? hash['cvv'] : SKIP
+      cvv = hash.key?('cvv') ? hash['cvv'] : nil
       line1 = hash.key?('line1') ? hash['line1'] : SKIP
       line2 = hash.key?('line2') ? hash['line2'] : SKIP
       state = hash.key?('state') ? hash['state'] : SKIP
@@ -163,10 +162,10 @@ module UnivapayClientSdk
       )
 
       # Create object from extracted values.
-      TokenCreateCardData.new(card_number: card_number,
+      TokenCreateCardData.new(cardholder: cardholder,
+                              card_number: card_number,
                               exp_month: exp_month,
                               exp_year: exp_year,
-                              cardholder: cardholder,
                               cvv: cvv,
                               line1: line1,
                               line2: line2,
@@ -185,11 +184,15 @@ module UnivapayClientSdk
     def self.validate(value)
       if value.instance_of? self
         return (
-          APIHelper.valid_type?(value.card_number,
+          APIHelper.valid_type?(value.cardholder,
                                 ->(val) { val.instance_of? String }) and
+            APIHelper.valid_type?(value.card_number,
+                                  ->(val) { val.instance_of? String }) and
             APIHelper.valid_type?(value.exp_month,
                                   ->(val) { val.instance_of? String }) and
             APIHelper.valid_type?(value.exp_year,
+                                  ->(val) { val.instance_of? String }) and
+            APIHelper.valid_type?(value.cvv,
                                   ->(val) { val.instance_of? String })
         )
       end
@@ -197,11 +200,15 @@ module UnivapayClientSdk
       return false unless value.instance_of? Hash
 
       (
-        APIHelper.valid_type?(value['card_number'],
+        APIHelper.valid_type?(value['cardholder'],
                               ->(val) { val.instance_of? String }) and
+          APIHelper.valid_type?(value['card_number'],
+                                ->(val) { val.instance_of? String }) and
           APIHelper.valid_type?(value['exp_month'],
                                 ->(val) { val.instance_of? String }) and
           APIHelper.valid_type?(value['exp_year'],
+                                ->(val) { val.instance_of? String }) and
+          APIHelper.valid_type?(value['cvv'],
                                 ->(val) { val.instance_of? String })
       )
     end

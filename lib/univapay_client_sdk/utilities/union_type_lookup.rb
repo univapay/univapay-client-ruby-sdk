@@ -115,9 +115,7 @@ module UnivapayClientSdk
             LeafType.new(TokenCreateCardData),
             LeafType.new(TokenCreateKonbiniData),
             LeafType.new(TokenCreateOnlineData),
-            LeafType.new(TokenCreateBankTransferData),
-            LeafType.new(TokenCreateQrScanData),
-            LeafType.new(TokenCreateQrMerchantData)
+            LeafType.new(TokenCreateBankTransferData)
           ]
         ),
 
@@ -241,10 +239,6 @@ module UnivapayClientSdk
               discriminator: 'event'
             )),
             LeafType.new(TokenWebhookEvent, UnionTypeContext.new(
-              discriminator_value: 'token_cvv_auth_check_updated',
-              discriminator: 'event'
-            )),
-            LeafType.new(TokenWebhookEvent, UnionTypeContext.new(
               discriminator_value: 'token_replaced',
               discriminator: 'event'
             )),
@@ -306,15 +300,6 @@ module UnivapayClientSdk
           [
             LeafType.new(BankTransferStatusWebhookCallback, UnionTypeContext.new(
               discriminator_value: 'bank_transfer_status_updated',
-              discriminator: 'event'
-            ))
-          ]
-        ),
-
-        :Customs => OneOf.new(
-          [
-            LeafType.new(CustomsDeclarationWebhookCallback, UnionTypeContext.new(
-              discriminator_value: 'customs_declaration_finished',
               discriminator: 'event'
             ))
           ]

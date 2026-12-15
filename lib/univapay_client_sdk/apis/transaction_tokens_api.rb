@@ -75,7 +75,7 @@ module UnivapayClientSdk
     # ID.
     # @param [TransactionTokenListType] type Optional parameter: Filter by token
     # type. `one_time` tokens are excluded from listings and cannot be filtered
-    # on; filtering to `recurring` requires the App Token Secret.
+    # on.
     # @param [ModeQuery] mode Optional parameter: Filter by environment mode.
     # @param [TransactionTokenActiveFilter] active Optional parameter: Filter
     # recurring tokens by whether they are still active.
@@ -154,7 +154,7 @@ module UnivapayClientSdk
     # ID.
     # @param [TransactionTokenListType] type Optional parameter: Filter by token
     # type. `one_time` tokens are excluded from listings and cannot be filtered
-    # on; filtering to `recurring` requires the App Token Secret.
+    # on.
     # @param [ModeQuery] mode Optional parameter: Filter by environment mode.
     # @param [TransactionTokenActiveFilter] active Optional parameter: Filter
     # recurring tokens by whether they are still active.
@@ -306,10 +306,10 @@ module UnivapayClientSdk
     # frontend integrations (**Link Form**, **Widget**, or **Inline Form**).
     # This allows Univapay to securely handle the customer's payment data
     # without it ever touching your servers.
-    # --- **Legacy Usage:** Updates CVV, Address, Email, or Card Details.
-    # *Note: If updating only the CVV to resolve a
-    # `RECURRING_USAGE_REQUIRES_CVV` error, the application token secret is not
-    # required.*
+    # --- **Legacy Usage:** Updates the CVV, cardholder name, billing address,
+    # phone number, email, or metadata.  *Note: If updating only the CVV to
+    # resolve a `RECURRING_USAGE_REQUIRES_CVV` error, the application token
+    # secret is not required.*
     # @param [UUID | String] store_id Required parameter: The unique identifier
     # of the store.
     # @param [UUID | String] id Required parameter: The unique identifier of the
@@ -406,145 +406,6 @@ module UnivapayClientSdk
                    .auth(Single.new('JWT_TOKEN')))
         .response(new_response_handler
                     .is_response_void(true)
-                    .is_api_response(true)
-                    .local_error_template('400',
-                                          'HTTP 400 Bad Request: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('401',
-                                          'HTTP 401 Unauthorized: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('403',
-                                          'HTTP 403 Forbidden: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('404',
-                                          'HTTP 404 Not Found: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('429',
-                                          'HTTP 429 Rate Limited: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('409',
-                                          'HTTP 409 Conflict: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('500',
-                                          'HTTP 500 Server Error: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('503',
-                                          'HTTP 503 Unavailable: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('504',
-                                          'HTTP 504 Timeout: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('default',
-                                          'HTTP {$statusCode}: {$response.body#/code}',
-                                          APIException))
-        .execute
-    end
-
-    # Enables 3-D Secure on an existing `recurring` transaction token that was
-    # created without it. Only applies to `recurring` tokens; returns an error
-    # if 3DS is already enabled. After calling this endpoint, poll the token
-    # until `data.three_ds.status` becomes `awaiting`, then use the token 3DS
-    # issuer token endpoint to complete authentication.
-    # @param [UUID | String] store_id Required parameter: The unique identifier
-    # of the store.
-    # @param [UUID | String] id Required parameter: The unique identifier of the
-    # resource.
-    # @param [String] idempotency_key Optional parameter: An optional
-    # idempotency key to prevent double charges and duplicate operations. We
-    # recommend a randomly generated UUID (v4).
-    # @param [EnableTokenThreeDsRequest] body Optional parameter: Optional
-    # request payload. Omit entirely, or omit `redirect_endpoint`, if no
-    # redirect is needed.
-    # @return [ApiResponse] Complete http response with raw body and status code.
-    def enable_token_three_ds(store_id,
-                              id,
-                              idempotency_key: nil,
-                              body: nil)
-      @api_call
-        .request(new_request_builder(HttpMethodEnum::POST,
-                                     '/stores/{storeId}/tokens/{id}/three_ds',
-                                     Server::DEFAULT)
-                   .template_param(new_parameter(store_id, key: 'storeId')
-                                    .is_required(true)
-                                    .should_encode(true))
-                   .template_param(new_parameter(id, key: 'id')
-                                    .is_required(true)
-                                    .should_encode(true))
-                   .header_param(new_parameter('application/json', key: 'Content-Type'))
-                   .header_param(new_parameter(idempotency_key, key: 'Idempotency-Key'))
-                   .body_param(new_parameter(body))
-                   .header_param(new_parameter('application/json', key: 'accept'))
-                   .body_serializer(proc do |param| param.to_json unless param.nil? end)
-                   .auth(Single.new('JWT_TOKEN')))
-        .response(new_response_handler
-                    .deserializer(proc do |response, should_symbolize|
-                      APIHelper.deserialize_union_type(
-                        UnionTypeLookUp.get(:TransactionToken),
-                        response, should_symbolize, true
-                      )
-                    end)
-                    .is_api_response(true)
-                    .local_error_template('400',
-                                          'HTTP 400 Bad Request: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('401',
-                                          'HTTP 401 Unauthorized: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('403',
-                                          'HTTP 403 Forbidden: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('404',
-                                          'HTTP 404 Not Found: {$response.body#/code}',
-                                          ApiErrorException)
-                    .local_error_template('429',
-                                          'HTTP 429 Rate Limited: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('409',
-                                          'HTTP 409 Conflict: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('500',
-                                          'HTTP 500 Server Error: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('503',
-                                          'HTTP 503 Unavailable: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('504',
-                                          'HTTP 504 Timeout: {$response.body#/code}',
-                                          APIException)
-                    .local_error_template('default',
-                                          'HTTP {$statusCode}: {$response.body#/code}',
-                                          APIException))
-        .execute
-    end
-
-    # Disables 3-D Secure on an existing `recurring` transaction token. Only
-    # applies to `recurring` tokens.
-    # @param [UUID | String] store_id Required parameter: The unique identifier
-    # of the store.
-    # @param [UUID | String] id Required parameter: The unique identifier of the
-    # resource.
-    # @return [ApiResponse] Complete http response with raw body and status code.
-    def disable_token_three_ds(store_id,
-                               id)
-      @api_call
-        .request(new_request_builder(HttpMethodEnum::DELETE,
-                                     '/stores/{storeId}/tokens/{id}/three_ds',
-                                     Server::DEFAULT)
-                   .template_param(new_parameter(store_id, key: 'storeId')
-                                    .is_required(true)
-                                    .should_encode(true))
-                   .template_param(new_parameter(id, key: 'id')
-                                    .is_required(true)
-                                    .should_encode(true))
-                   .header_param(new_parameter('application/json', key: 'accept'))
-                   .auth(Single.new('JWT_TOKEN')))
-        .response(new_response_handler
-                    .deserializer(proc do |response, should_symbolize|
-                      APIHelper.deserialize_union_type(
-                        UnionTypeLookUp.get(:TransactionToken),
-                        response, should_symbolize, true
-                      )
-                    end)
                     .is_api_response(true)
                     .local_error_template('400',
                                           'HTTP 400 Bad Request: {$response.body#/code}',

@@ -8,9 +8,8 @@ module UnivapayClientSdk
   # Webhook envelope for transaction token lifecycle events. Fired as
   # `token_created` when a token is created, `token_updated` on metadata
   # changes, `token_three_ds_updated` on 3-D Secure data changes,
-  # `token_cvv_auth_updated` on CVV authorization changes,
-  # `token_cvv_auth_check_updated` on CVV auth check changes, `token_replaced`
-  # when a token is replaced by a new one (e.g., after a card update), and
+  # `token_cvv_auth_updated` on CVV authorization changes, `token_replaced` when
+  # a token is replaced by a new one (e.g., after a card update), and
   # `recurring_token_deleted` when a recurring token is deleted. The `data`
   # field contains the full TransactionToken object at the time of the event.
   class TokenWebhookEvent < BaseModel
@@ -22,8 +21,7 @@ module UnivapayClientSdk
     attr_accessor :id
 
     # Event type discriminator — `token_created`, `token_updated`,
-    # `token_three_ds_updated`, `token_cvv_auth_updated`,
-    # `token_cvv_auth_check_updated`, `token_replaced`, or
+    # `token_three_ds_updated`, `token_cvv_auth_updated`, `token_replaced`, or
     # `recurring_token_deleted`.
     # @return [TokenEvent]
     attr_accessor :event

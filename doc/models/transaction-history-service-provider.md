@@ -19,19 +19,11 @@ The processor or service provider that handled the payment.
 | `ALIPAY` |
 | `WE_CHAT` |
 | `DOCOMO` |
-| `MERCARI` |
-| `AU` |
-| `RAKUTEN` |
-| `BARTONG` |
-| `JKOPAY` |
-| `GINKO_PAY` |
-| `AEON_PAY` |
-| `EROMNET` |
 | `TEST` |
 
 ## Example
 
 ```ruby
-transaction_history_service_provider = TransactionHistoryServiceProvider::CONVENIENCE
+transaction_history_service_provider = TransactionHistoryServiceProvider::ALIPAY
 ```
 

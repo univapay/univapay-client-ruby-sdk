@@ -44,7 +44,8 @@ module UnivapayClientSdk
     # @return [String]
     attr_accessor :online_brand
 
-    # Whether the brand's supported feature set is resolved dynamically.
+    # Whether the brand's payment-screen display information must be fetched
+    # separately.
     # @return [TrueClass | FalseClass]
     attr_accessor :dynamic_info
 

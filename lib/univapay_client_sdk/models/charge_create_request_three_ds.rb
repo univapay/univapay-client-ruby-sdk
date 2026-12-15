@@ -8,7 +8,8 @@ module UnivapayClientSdk
   # `redirect_endpoint`) to have Univapay run 3DS, or supply all six
   # external-MPI fields (`authentication_value` through `transaction_status`)
   # when 3DS authentication was already completed outside of Univapay — in that
-  # case `mode` is set to `provided` automatically and must not be sent.
+  # case `mode` is set to `provided` automatically, overriding any `mode` sent
+  # with them.
   class ChargeCreateRequestThreeDs < BaseModel
     SKIP = Object.new
     private_constant :SKIP
@@ -17,13 +18,11 @@ module UnivapayClientSdk
     # @return [String]
     attr_accessor :redirect_endpoint
 
-    # 3D-Secure authentication type. App Token Secret is required to use 'skip'.
-    # `if_available` enforces 3DS only if credentials are available for the
-    # recurring token and it has not already completed 3DS. `provided` is set
-    # automatically by the server when external MPI authentication data
-    # (`authentication_value`, `eci`, etc.) is submitted on the request and
-    # cannot be set manually. When omitted, the store's default 3DS policy
-    # applies — do not assume 'normal'.
+    # 3D-Secure authentication type. `provided` is set automatically by the
+    # server when external MPI authentication data (`authentication_value`,
+    # `eci`, etc.) is submitted on the request and cannot be set manually. When
+    # omitted, `normal` is applied, which follows the store's 3-D Secure
+    # settings.
     # @return [ChargeCreateRequestThreeDsMode]
     attr_accessor :mode
 
@@ -55,9 +54,9 @@ module UnivapayClientSdk
     # @return [String]
     attr_accessor :message_version
 
-    # External MPI: the 3-D Secure directory server transaction status. Only a
-    # successful authentication status is accepted. Submit together with the
-    # other external MPI fields.
+    # External MPI: the 3-D Secure directory server transaction status. `Y`
+    # (authenticated) and `A` (attempted) are accepted; any other value is
+    # rejected. Submit together with the other external MPI fields.
     # @return [String]
     attr_accessor :transaction_status
 

@@ -69,9 +69,9 @@ subscription_list = SubscriptionList.new(
       id: '11ef3411-bbbb-4cde-9f20-2b3c4d5e6f71',
       store_id: '22af6520-d53e-764d-9d4e-ef01b66fa6d1',
       transaction_token_id: '11ef3414-eeee-4f01-c253-5e6f80919204',
-      amount: 3000,
+      amount: 30000,
       currency: 'JPY',
-      amount_formatted: 3000,
+      amount_formatted: 30000,
       status: SubscriptionStatus::CURRENT,
       three_ds: SubscriptionThreeDs.new(
         mode: SubscriptionThreeDsMode::NORMAL,
@@ -84,7 +84,7 @@ subscription_list = SubscriptionList.new(
       installment_plan: SubscriptionInstallmentPlanResponse.new(
         plan_type: CombinedPlanType::FIXED_CYCLE_AMOUNT,
         fixed_cycles: nil,
-        fixed_cycles_amount: 30000,
+        fixed_cycles_amount: 3000,
         additional_properties: {
           'exampleAdditionalProperty' => JSON.parse('{"key1":"val1","key2":"val2"}')
         }

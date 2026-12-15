@@ -1077,71 +1077,6 @@ module UnivapayClientSdk
       charges.list_bank_transfer_ledgers(store_id, id)
     end
 
-    # Files a customs declaration for a charge without being given a store id.
-    #
-    # The endpoint is scoped to a store, which callers would otherwise have to
-    # persist -- but a store-level app token already carries one, so this reads
-    # it from the configured token and then behaves exactly like
-    # `charges.create_customs_declaration`.
-    #
-    # @return The controller's response, untouched.
-    # @raise [RuntimeError] When the configured token carries no usable
-    #   `store_id` claim. Raised before any request is built.
-    def create_customs_declaration(charge_id, body, idempotency_key: nil)
-      store_id = require_store(
-        'create_customs_declaration(charge_id, body)',
-        'create_customs_declaration(store_id, charge_id, body) on charges'
-      )
-      charges.create_customs_declaration(
-        store_id,
-        charge_id,
-        body,
-        idempotency_key: idempotency_key
-      )
-    end
-
-    # Retrieves a customs declaration without being given a store id.
-    #
-    # The endpoint is scoped to a store, which callers would otherwise have to
-    # persist -- but a store-level app token already carries one, so this reads
-    # it from the configured token and then behaves exactly like
-    # `charges.get_customs_declaration`.
-    #
-    # @return The controller's response, untouched.
-    # @raise [RuntimeError] When the configured token carries no usable
-    #   `store_id` claim. Raised before any request is built.
-    def get_customs_declaration(charge_id, id, polling: false)
-      store_id = require_store(
-        'get_customs_declaration(charge_id, id)',
-        'get_customs_declaration(store_id, charge_id, id) on charges'
-      )
-      charges.get_customs_declaration(store_id, charge_id, id, polling: polling)
-    end
-
-    # Updates a customs declaration without being given a store id.
-    #
-    # The endpoint is scoped to a store, which callers would otherwise have to
-    # persist -- but a store-level app token already carries one, so this reads
-    # it from the configured token and then behaves exactly like
-    # `charges.patch_customs_declaration`.
-    #
-    # @return The controller's response, untouched.
-    # @raise [RuntimeError] When the configured token carries no usable
-    #   `store_id` claim. Raised before any request is built.
-    def patch_customs_declaration(charge_id, id, body, idempotency_key: nil)
-      store_id = require_store(
-        'patch_customs_declaration(charge_id, id, body)',
-        'patch_customs_declaration(store_id, charge_id, id, body) on charges'
-      )
-      charges.patch_customs_declaration(
-        store_id,
-        charge_id,
-        id,
-        body,
-        idempotency_key: idempotency_key
-      )
-    end
-
 
     # Lists the store's transaction tokens without being given a store id.
     #
@@ -1216,41 +1151,6 @@ module UnivapayClientSdk
         'delete_transaction_token(store_id, ...) on transaction_tokens'
       )
       transaction_tokens.delete_transaction_token(store_id, id)
-    end
-
-    # Enables 3-D Secure on a transaction token without being given a store id.
-    #
-    # Reads the store from the configured app token and then behaves exactly
-    # like `transaction_tokens.enable_token_three_ds`.
-    #
-    # @return The controller's response, untouched.
-    # @raise [RuntimeError] When the token carries no usable `store_id` claim.
-    def enable_token_three_ds(id, idempotency_key: nil, body: nil)
-      store_id = require_store(
-        'enable_token_three_ds(id)',
-        'enable_token_three_ds(store_id, ...) on transaction_tokens'
-      )
-      transaction_tokens.enable_token_three_ds(
-        store_id,
-        id,
-        idempotency_key: idempotency_key,
-        body: body
-      )
-    end
-
-    # Disables 3-D Secure on a transaction token without being given a store id.
-    #
-    # Reads the store from the configured app token and then behaves exactly
-    # like `transaction_tokens.disable_token_three_ds`.
-    #
-    # @return The controller's response, untouched.
-    # @raise [RuntimeError] When the token carries no usable `store_id` claim.
-    def disable_token_three_ds(id)
-      store_id = require_store(
-        'disable_token_three_ds(id)',
-        'disable_token_three_ds(store_id, ...) on transaction_tokens'
-      )
-      transaction_tokens.disable_token_three_ds(store_id, id)
     end
 
     # Retrieves a token's 3-D Secure issuer token without being given a store id.

@@ -15,9 +15,6 @@ Transaction Token Update Request Data schema.
 |  --- | --- | --- | --- |
 | `cvv` | `String` | Optional | Update if RECURRING_USAGE_REQUIRES_CVV error occurs. |
 | `cardholder` | `String` | Optional | Cardholder name. |
-| `card_number` | `String` | Optional | Card number. |
-| `exp_month` | `Integer` | Optional | Card expiration month. |
-| `exp_year` | `Integer` | Optional | Card expiration year. |
 | `line_1` | `String` | Optional | Primary street address line. |
 | `line_2` | `String` | Optional | Secondary street address line. |
 | `state` | `String` | Optional | State or prefecture. |
@@ -33,9 +30,6 @@ Transaction Token Update Request Data schema.
 transaction_token_update_request_data = TransactionTokenUpdateRequestData.new(
   cvv: '123',
   cardholder: 'TARO YAMADA',
-  card_number: '4242424242424242',
-  exp_month: 12,
-  exp_year: 2026,
   line1: '1-1-1',
   line2: 'Shibakoen',
   state: 'Tokyo',

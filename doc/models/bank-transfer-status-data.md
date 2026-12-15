@@ -23,8 +23,8 @@ Data payload for `bank_transfer_status_updated` webhook events. Contains the ban
 | `currency` | `String` | Optional | ISO 4217 currency code. |
 | `amount` | `Integer` | Optional | Total charge amount in minor currency units. |
 | `amount_difference` | `Integer` | Optional | Difference between paid and expected amount (positive = over, negative = under). |
-| `token_metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
-| `charge_metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
+| `token_metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
+| `charge_metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `additional_properties` | `Hash[String, Object]` | Optional | - |
 
 ## Example
@@ -33,14 +33,14 @@ Data payload for `bank_transfer_status_updated` webhook events. Contains the ban
 bank_transfer_status_data = BankTransferStatusData.new(
   id: '11ef0000-0000-4000-8000-000000000002',
   charge_id: '11ef0000-0000-4000-8000-000000000001',
-  payment_status: BankTransferPaymentStatus::EXACT,
+  payment_status: BankTransferPaymentStatus::INSUFFICIENT,
   latest_deposit_date: DateTimeHelper.from_rfc3339('2026-04-09T07:35:50.000000Z'),
   created_on: DateTimeHelper.from_rfc3339('2026-04-09T07:35:50.000000Z'),
-  latest_deposit_amount: 1000,
-  balance: 0,
+  latest_deposit_amount: 600,
+  balance: 400,
   currency: 'JPY',
   amount: 1000,
-  amount_difference: 0,
+  amount_difference: -400,
   token_metadata: GenericMetadata.new(
     order_id: '12345'
   ),

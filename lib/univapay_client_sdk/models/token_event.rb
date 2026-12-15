@@ -5,8 +5,7 @@
 
 module UnivapayClientSdk
   # Event type discriminator — `token_created`, `token_updated`,
-  # `token_three_ds_updated`, `token_cvv_auth_updated`,
-  # `token_cvv_auth_check_updated`, `token_replaced`, or
+  # `token_three_ds_updated`, `token_cvv_auth_updated`, `token_replaced`, or
   # `recurring_token_deleted`.
   class TokenEvent
     TOKEN_EVENT = [
@@ -21,9 +20,6 @@ module UnivapayClientSdk
 
       # `token_cvv_auth_updated` event.
       TOKEN_CVV_AUTH_UPDATED = 'token_cvv_auth_updated'.freeze,
-
-      # `token_cvv_auth_check_updated` event.
-      TOKEN_CVV_AUTH_CHECK_UPDATED = 'token_cvv_auth_check_updated'.freeze,
 
       # `token_replaced` event.
       TOKEN_REPLACED = 'token_replaced'.freeze,
@@ -48,7 +44,6 @@ module UnivapayClientSdk
       when 'token_updated' then TOKEN_UPDATED
       when 'token_three_d_s_updated' then TOKEN_THREE_D_S_UPDATED
       when 'token_cvv_auth_updated' then TOKEN_CVV_AUTH_UPDATED
-      when 'token_cvv_auth_check_updated' then TOKEN_CVV_AUTH_CHECK_UPDATED
       when 'token_replaced' then TOKEN_REPLACED
       when 'recurring_token_deleted' then RECURRING_TOKEN_DELETED
       else

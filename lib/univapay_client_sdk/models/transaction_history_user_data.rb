@@ -53,8 +53,9 @@ module UnivapayClientSdk
     # @return [String]
     attr_accessor :gateway
 
-    # Service provider, or `null` when not reported.
-    # @return [TransactionHistoryServiceProvider]
+    # The processor or service provider that handled the payment (for example
+    # `credit`), or `null` when not reported.
+    # @return [String]
     attr_accessor :service_provider
 
     # Refunds issued against this charge. Present for charge rows only (`type:

@@ -17,12 +17,11 @@ module UnivapayClientSdk
     # @return [UUID | String]
     attr_accessor :univapay_customer_id
 
-    # Consumer name passed to payment processors that require it (e.g., konbini,
-    # bank transfer).
+    # Consumer name.
     # @return [String]
     attr_accessor :univapay_name
 
-    # Consumer phone number passed to payment processors that require it.
+    # Consumer phone number.
     # @return [String]
     attr_accessor :univapay_phone_number
 

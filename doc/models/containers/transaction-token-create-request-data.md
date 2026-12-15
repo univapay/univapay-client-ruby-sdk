@@ -5,7 +5,7 @@ Transaction Token Create Request Data schema.
 
 ## Data Type
 
-`TokenCreateCardData | TokenCreateKonbiniData | TokenCreateOnlineData | TokenCreateBankTransferData | TokenCreateQrScanData | TokenCreateQrMerchantData`
+`TokenCreateCardData | TokenCreateKonbiniData | TokenCreateOnlineData | TokenCreateBankTransferData`
 
 ## Cases
 
@@ -15,8 +15,6 @@ Transaction Token Create Request Data schema.
 | [`TokenCreateKonbiniData`](../../../doc/models/token-create-konbini-data.md) |
 | [`TokenCreateOnlineData`](../../../doc/models/token-create-online-data.md) |
 | [`TokenCreateBankTransferData`](../../../doc/models/token-create-bank-transfer-data.md) |
-| [`TokenCreateQrScanData`](../../../doc/models/token-create-qr-scan-data.md) |
-| [`TokenCreateQrMerchantData`](../../../doc/models/token-create-qr-merchant-data.md) |
 
 ## TokenCreateCardData
 
@@ -26,9 +24,11 @@ Transaction Token Create Request Data schema.
 
 ```ruby
 value = TokenCreateCardData.new(
+  cardholder: 'TARO YAMADA',
   card_number: '4242424242424242',
   exp_month: '12',
-  exp_year: '2026'
+  exp_year: '2026',
+  cvv: '123'
 )
 ```
 
@@ -75,32 +75,7 @@ value = TokenCreateOnlineData.new(
 value = TokenCreateBankTransferData.new(
   brand: 'aozora_bank',
   expiration_period: 'PT168H',
-  expiration_time_shift: '23:59:59+09:00',
-  name: 'Taro Yamada'
-)
-```
-
-## TokenCreateQrScanData
-
-### Initialization Code
-
-#### Example
-
-```ruby
-value = TokenCreateQrScanData.new(
-  scanned_qr: '091234567890123456789012345'
-)
-```
-
-## TokenCreateQrMerchantData
-
-### Initialization Code
-
-#### Example
-
-```ruby
-value = TokenCreateQrMerchantData.new(
-  brand: 'pay_pay_merchant'
+  expiration_time_shift: '23:59:59+09:00'
 )
 ```
 

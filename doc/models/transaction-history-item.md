@@ -21,7 +21,7 @@ A single charge or refund row in the merchant's transaction history.
 | `amount_formatted` | `Float` | Optional | Amount, formatted per the currency's display scale. |
 | `type` | [`TransactionHistoryType`](../../doc/models/transaction-history-type.md) | Optional | Whether this row represents a charge or a refund. |
 | `status` | [`TransactionHistoryStatus`](../../doc/models/transaction-history-status.md) | Optional | Status of the underlying resource. Charge rows use the full set of values; refund rows only ever report `pending`, `successful`, `failed`, or `error`. |
-| `metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
+| `metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `created_on` | `DateTime` | Optional | Timestamp when the underlying resource was created. |
 | `mode` | [`TransactionHistoryMode`](../../doc/models/transaction-history-mode.md) | Optional | Environment mode: `live` and `test` reflect the credential used to authenticate, while `live_test` is reserved for privileged callers testing against live-mode data. |
 | `merchant_name` | `String` | Optional | Merchant display name. |
@@ -67,7 +67,7 @@ transaction_history_item = TransactionHistoryItem.new(
     customer_name: 'customer_name8',
     brand: 'visa',
     gateway: 'test',
-    service_provider: TransactionHistoryServiceProvider::CREDIT,
+    service_provider: 'credit',
     refunds: [
       TransactionHistoryRefund.new(
         refund_id: '11ef0000-0000-4000-8000-000000000010',

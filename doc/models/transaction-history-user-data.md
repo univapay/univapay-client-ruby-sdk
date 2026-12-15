@@ -21,7 +21,7 @@ Payment-type-specific details for this row. This is a single flat object coverin
 | `convenience_store` | `String` | Optional | Legacy duplicate of `brand`. Present for `konbini` rows only. |
 | `brand` | `String` | Optional | Raw brand identifier for the payment method. Present for every payment type; the value set is payment-type-specific (e.g. card brands for `card`/`apple_pay`, QR brands for `qr_scan`/`qr_merchant`, online-wallet brands for `online`, convenience-store brands for `konbini`, `paidy` for `paidy` rows). Nullable for `qr_scan`, `qr_merchant`, and `online`; always non-null for the other types. |
 | `gateway` | `String` | Optional | Raw gateway identifier that processed the payment. Present for every payment type. |
-| `service_provider` | [`TransactionHistoryServiceProvider`](../../doc/models/transaction-history-service-provider.md) | Optional | Service provider, or `null` when not reported. |
+| `service_provider` | `String` | Optional | The processor or service provider that handled the payment (for example `credit`), or `null` when not reported. |
 | `refunds` | [`Array[TransactionHistoryRefund]`](../../doc/models/transaction-history-refund.md) | Optional | Refunds issued against this charge. Present for charge rows only (`type: charge`); absent for refund rows. |
 | `reason` | [`TransactionHistoryRefundReason`](../../doc/models/transaction-history-refund-reason.md) | Optional | Refund reason, or `null` when unset. |
 | `additional_properties` | `Hash[String, Object]` | Optional | - |
@@ -35,7 +35,7 @@ transaction_history_user_data = TransactionHistoryUserData.new(
   cardholder_email_address: 'test4@univapay.com',
   brand: 'visa',
   gateway: 'test',
-  service_provider: TransactionHistoryServiceProvider::CREDIT,
+  service_provider: 'credit',
   refunds: [
     TransactionHistoryRefund.new(
       refund_id: '11ef0000-0000-4000-8000-000000000010',

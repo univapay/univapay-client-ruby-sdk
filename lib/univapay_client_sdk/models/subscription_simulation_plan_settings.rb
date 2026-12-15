@@ -18,8 +18,8 @@ module UnivapayClientSdk
     # @return [Integer]
     attr_accessor :fixed_cycles
 
-    # Total target amount for the fixed_cycle_amount plan. Must not exceed the
-    # requested amount.
+    # Amount charged in each cycle for the fixed_cycle_amount plan. Must not
+    # exceed `amount`, the plan total.
     # @return [Integer]
     attr_accessor :fixed_cycle_amount
 

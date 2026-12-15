@@ -51,7 +51,6 @@ class ClientStoreShortcutsTest < Minitest::Test
   CANCEL_ID = '11ec8e24-e2b1-8c40-9d32-3f605e8c1b33'
   SUBSCRIPTION_ID = '11ec8e24-f3c2-9d51-ae43-406f1f9d2c44'
   PAYMENT_ID = '11ec8e24-04d3-ae62-bf54-5170209e3d55'
-  CUSTOMS_ID = '11ec8e24-15e4-bf73-c065-628131af4e66'
 
   # Distinct sentinel values per parameter, so a shortcut that forwards its
   # arguments in the wrong order fails instead of coincidentally matching.
@@ -78,8 +77,6 @@ class ClientStoreShortcutsTest < Minitest::Test
   SUSPEND_BODY = Object.new
   CHARGE_PATCH = Object.new
   CAPTURE_BODY = Object.new
-  CUSTOMS_BODY = Object.new
-  CUSTOMS_PATCH = Object.new
   LAST_FOUR = '4242'
   TOKEN_ID = '11ec8e24-3706-d195-e287-84a353c16088'
   WEBHOOK_ID = '11ec8e24-4817-e2a6-f398-95b464d27199'
@@ -369,26 +366,6 @@ class ClientStoreShortcutsTest < Minitest::Test
         [STORE_ID, CHARGE_ID],
         {}
       ],
-      'create_customs_declaration' => [
-        :charges, :create_customs_declaration,
-        ->(c) { c.create_customs_declaration(CHARGE_ID, CUSTOMS_BODY,
-                                             idempotency_key: IDEMPOTENCY_KEY) },
-        [STORE_ID, CHARGE_ID, CUSTOMS_BODY],
-        { idempotency_key: IDEMPOTENCY_KEY }
-      ],
-      'get_customs_declaration' => [
-        :charges, :get_customs_declaration,
-        ->(c) { c.get_customs_declaration(CHARGE_ID, CUSTOMS_ID, polling: true) },
-        [STORE_ID, CHARGE_ID, CUSTOMS_ID],
-        { polling: true }
-      ],
-      'patch_customs_declaration' => [
-        :charges, :patch_customs_declaration,
-        ->(c) { c.patch_customs_declaration(CHARGE_ID, CUSTOMS_ID, CUSTOMS_PATCH,
-                                            idempotency_key: IDEMPOTENCY_KEY) },
-        [STORE_ID, CHARGE_ID, CUSTOMS_ID, CUSTOMS_PATCH],
-        { idempotency_key: IDEMPOTENCY_KEY }
-      ],
       'list_store_transaction_tokens' => [
         :transaction_tokens, :list_store_transaction_tokens,
         ->(c) { c.list_store_transaction_tokens(search: SEARCH, customer_id: CUSTOMER_ID, type: nil, mode: nil, active: true, limit: LIMIT, cursor: CURSOR, cursor_direction: DIRECTION) },
@@ -410,18 +387,6 @@ class ClientStoreShortcutsTest < Minitest::Test
       'delete_transaction_token' => [
         :transaction_tokens, :delete_transaction_token,
         ->(c) { c.delete_transaction_token(TOKEN_ID) },
-        [STORE_ID, TOKEN_ID],
-        {}
-      ],
-      'enable_token_three_ds' => [
-        :transaction_tokens, :enable_token_three_ds,
-        ->(c) { c.enable_token_three_ds(TOKEN_ID, idempotency_key: IDEMPOTENCY_KEY, body: BODY_OBJ) },
-        [STORE_ID, TOKEN_ID],
-        { idempotency_key: IDEMPOTENCY_KEY, body: BODY_OBJ }
-      ],
-      'disable_token_three_ds' => [
-        :transaction_tokens, :disable_token_three_ds,
-        ->(c) { c.disable_token_three_ds(TOKEN_ID) },
         [STORE_ID, TOKEN_ID],
         {}
       ],
@@ -491,7 +456,7 @@ class ClientStoreShortcutsTest < Minitest::Test
   def test_covers_every_shortcut_exactly_once
     # Keyed by label, so a duplicated row would collapse rather than silently
     # halve another shortcut's coverage.
-    assert_equal 50, shortcuts.length
+    assert_equal 45, shortcuts.length
   end
 
   # -- The delegation: ids taken from the token -------------------------------

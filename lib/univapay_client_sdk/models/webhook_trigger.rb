@@ -19,9 +19,6 @@ module UnivapayClientSdk
       # `token_cvv_auth_updated` event.
       TOKEN_CVV_AUTH_UPDATED = 'token_cvv_auth_updated'.freeze,
 
-      # `token_cvv_auth_check_updated` event.
-      TOKEN_CVV_AUTH_CHECK_UPDATED = 'token_cvv_auth_check_updated'.freeze,
-
       # `token_replaced` event.
       TOKEN_REPLACED = 'token_replaced'.freeze,
 
@@ -36,9 +33,6 @@ module UnivapayClientSdk
 
       # `cancel_finished` event.
       CANCEL_FINISHED = 'cancel_finished'.freeze,
-
-      # `customs_declaration_finished` event.
-      CUSTOMS_DECLARATION_FINISHED = 'customs_declaration_finished'.freeze,
 
       # `recurring_token_deleted` event.
       RECURRING_TOKEN_DELETED = 'recurring_token_deleted'.freeze,
@@ -81,13 +75,11 @@ module UnivapayClientSdk
       when 'token_updated' then TOKEN_UPDATED
       when 'token_three_d_s_updated' then TOKEN_THREE_D_S_UPDATED
       when 'token_cvv_auth_updated' then TOKEN_CVV_AUTH_UPDATED
-      when 'token_cvv_auth_check_updated' then TOKEN_CVV_AUTH_CHECK_UPDATED
       when 'token_replaced' then TOKEN_REPLACED
       when 'charge_updated' then CHARGE_UPDATED
       when 'charge_finished' then CHARGE_FINISHED
       when 'refund_finished' then REFUND_FINISHED
       when 'cancel_finished' then CANCEL_FINISHED
-      when 'customs_declaration_finished' then CUSTOMS_DECLARATION_FINISHED
       when 'recurring_token_deleted' then RECURRING_TOKEN_DELETED
       when 'bank_transfer_status_updated' then BANK_TRANSFER_STATUS_UPDATED
       when 'subscription_created' then SUBSCRIPTION_CREATED

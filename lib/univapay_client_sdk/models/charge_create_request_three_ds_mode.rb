@@ -4,13 +4,10 @@
 # by APIMATIC v3.0 ( https://www.apimatic.io ).
 
 module UnivapayClientSdk
-  # 3D-Secure authentication type. App Token Secret is required to use 'skip'.
-  # `if_available` enforces 3DS only if credentials are available for the
-  # recurring token and it has not already completed 3DS. `provided` is set
-  # automatically by the server when external MPI authentication data
-  # (`authentication_value`, `eci`, etc.) is submitted on the request and cannot
-  # be set manually. When omitted, the store's default 3DS policy applies — do
-  # not assume 'normal'.
+  # 3D-Secure authentication type. `provided` is set automatically by the server
+  # when external MPI authentication data (`authentication_value`, `eci`, etc.)
+  # is submitted on the request and cannot be set manually. When omitted,
+  # `normal` is applied, which follows the store's 3-D Secure settings.
   class ChargeCreateRequestThreeDsMode
     CHARGE_CREATE_REQUEST_THREE_DS_MODE = [
       # TODO: Write general description for NORMAL
@@ -21,12 +18,6 @@ module UnivapayClientSdk
 
       # TODO: Write general description for FORCE
       FORCE = 'force'.freeze,
-
-      # TODO: Write general description for SKIP
-      SKIP = 'skip'.freeze,
-
-      # TODO: Write general description for IF_AVAILABLE
-      IF_AVAILABLE = 'if_available'.freeze,
 
       # TODO: Write general description for PROVIDED
       PROVIDED = 'provided'.freeze
@@ -47,8 +38,6 @@ module UnivapayClientSdk
       when 'normal' then NORMAL
       when 'require' then REQUIRE
       when 'force' then FORCE
-      when 'skip' then SKIP
-      when 'if_available' then IF_AVAILABLE
       when 'provided' then PROVIDED
       else
         default_value

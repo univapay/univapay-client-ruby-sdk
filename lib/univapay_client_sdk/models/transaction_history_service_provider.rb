@@ -31,30 +31,6 @@ module UnivapayClientSdk
       # TODO: Write general description for DOCOMO
       DOCOMO = 'docomo'.freeze,
 
-      # TODO: Write general description for MERCARI
-      MERCARI = 'mercari'.freeze,
-
-      # TODO: Write general description for AU
-      AU = 'au'.freeze,
-
-      # TODO: Write general description for RAKUTEN
-      RAKUTEN = 'rakuten'.freeze,
-
-      # TODO: Write general description for BARTONG
-      BARTONG = 'bartong'.freeze,
-
-      # TODO: Write general description for JKOPAY
-      JKOPAY = 'jkopay'.freeze,
-
-      # TODO: Write general description for GINKO_PAY
-      GINKO_PAY = 'ginko_pay'.freeze,
-
-      # TODO: Write general description for AEON_PAY
-      AEON_PAY = 'aeon_pay'.freeze,
-
-      # TODO: Write general description for EROMNET
-      EROMNET = 'eromnet'.freeze,
-
       # TODO: Write general description for TEST
       TEST = 'test'.freeze
     ].freeze
@@ -79,14 +55,6 @@ module UnivapayClientSdk
       when 'alipay' then ALIPAY
       when 'we_chat' then WE_CHAT
       when 'docomo' then DOCOMO
-      when 'mercari' then MERCARI
-      when 'au' then AU
-      when 'rakuten' then RAKUTEN
-      when 'bartong' then BARTONG
-      when 'jkopay' then JKOPAY
-      when 'ginko_pay' then GINKO_PAY
-      when 'aeon_pay' then AEON_PAY
-      when 'eromnet' then EROMNET
       when 'test' then TEST
       else
         default_value

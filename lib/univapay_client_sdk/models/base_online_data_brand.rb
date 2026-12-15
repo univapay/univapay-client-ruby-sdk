@@ -4,10 +4,8 @@
 # by APIMATIC v3.0 ( https://www.apimatic.io ).
 
 module UnivapayClientSdk
-  # Base Online Data Brand schema. `alipay_china`, `alipay_hk`, `gcash`, `dana`,
-  # `truemoney`, `kakaopay`, `tng`, `rabbit_line_pay`, `bpi`, `boost`, `tinaba`,
-  # `naver_pay`, `toss_pay`, `maya`, `grab_sg`, `kredivo_id`, `k_plus`, and
-  # `kaspi_kz` are Alipay+ regional wallets routed through the
+  # Base Online Data Brand schema. `data.brand` also accepts Alipay+ regional
+  # wallets such as `gcash`, `dana` and `kakaopay`, routed through the
   # `alipay_plus_online` gateway family.
   class BaseOnlineDataBrand
     BASE_ONLINE_DATA_BRAND = [

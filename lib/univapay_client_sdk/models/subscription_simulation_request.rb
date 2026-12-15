@@ -13,7 +13,8 @@ module UnivapayClientSdk
     SKIP = Object.new
     private_constant :SKIP
 
-    # Amount to be charged in each cycle. Must be a positive integer.
+    # Amount to be charged in each cycle. With a `subscription_plan` or
+    # `installment_plan`, the plan's total amount. Must be a positive integer.
     # @return [Integer]
     attr_accessor :amount
 

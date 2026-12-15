@@ -46,14 +46,14 @@ end
       :data => {
         :id => "11ef0000-0000-4000-8000-000000000002",
         :charge_id => "11ef0000-0000-4000-8000-000000000001",
-        :payment_status => "exact",
+        :payment_status => "insufficient",
         :latest_deposit_date => "2026-04-09T07:35:50.000000Z",
         :created_on => "2026-04-09T07:35:50.000000Z",
-        :latest_deposit_amount => 1000,
-        :balance => 0,
+        :latest_deposit_amount => 600,
+        :balance => 400,
         :currency => "JPY",
         :amount => 1000,
-        :amount_difference => 0,
+        :amount_difference => -400,
         :token_metadata => {
           :order_id => "12345"
         },

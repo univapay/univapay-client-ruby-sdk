@@ -15,8 +15,8 @@ A free-form dictionary for custom metadata.
 |  --- | --- | --- | --- |
 | `univapay_reference_id` | `String` | Optional | Any arbitrary value (Free format). |
 | `univapay_customer_id` | `UUID \| String` | Optional | Customer ID. |
-| `univapay_name` | `String` | Optional | Consumer name passed to payment processors that require it (e.g., konbini, bank transfer). |
-| `univapay_phone_number` | `String` | Optional | Consumer phone number passed to payment processors that require it. |
+| `univapay_name` | `String` | Optional | Consumer name. |
+| `univapay_phone_number` | `String` | Optional | Consumer phone number. |
 | `additional_properties` | Hash[String, String \| nil \| Integer \| Float \| TrueClass \| FalseClass \| Array[String \| FalseClass]] | Optional | Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract. |
 
 ## Example

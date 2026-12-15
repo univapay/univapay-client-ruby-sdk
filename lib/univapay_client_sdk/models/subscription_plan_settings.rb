@@ -17,7 +17,8 @@ module UnivapayClientSdk
     # @return [Integer]
     attr_accessor :fixed_cycles
 
-    # Total target amount for fixed_cycle_amount plan.
+    # Amount charged in each cycle for the fixed_cycle_amount plan. The
+    # subscription `amount` is the plan total.
     # @return [Integer]
     attr_accessor :fixed_cycle_amount
 

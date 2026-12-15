@@ -10,11 +10,6 @@ module UnivapayClientSdk
     SKIP = Object.new
     private_constant :SKIP
 
-    # New due date for this payment (YYYY-MM-DD).  Only available to merchants
-    # with permission to edit payment dates.
-    # @return [Date]
-    attr_accessor :due_date
-
     # Mark this payment as paid. Setting to `true` will trigger scheduling  of
     # the next payment in the cycle.
     # @return [TrueClass | FalseClass]
@@ -34,7 +29,6 @@ module UnivapayClientSdk
     # A mapping from model property names to API property names.
     def self.names
       @_hash = {} if @_hash.nil?
-      @_hash['due_date'] = 'due_date'
       @_hash['is_paid'] = 'is_paid'
       @_hash['terminate_with_status'] = 'terminate_with_status'
       @_hash['retry_interval'] = 'retry_interval'
@@ -44,7 +38,6 @@ module UnivapayClientSdk
     # An array for optional fields
     def self.optionals
       %w[
-        due_date
         is_paid
         terminate_with_status
         retry_interval
@@ -59,12 +52,11 @@ module UnivapayClientSdk
       ]
     end
 
-    def initialize(due_date: SKIP, is_paid: SKIP, terminate_with_status: SKIP,
+    def initialize(is_paid: SKIP, terminate_with_status: SKIP,
                    retry_interval: SKIP, additional_properties: nil)
       # Add additional model properties to the instance
       additional_properties = {} if additional_properties.nil?
 
-      @due_date = due_date unless due_date == SKIP
       @is_paid = is_paid unless is_paid == SKIP
       @terminate_with_status = terminate_with_status unless terminate_with_status == SKIP
       @retry_interval = retry_interval unless retry_interval == SKIP
@@ -76,7 +68,6 @@ module UnivapayClientSdk
       return nil unless hash
 
       # Extract variables from the hash.
-      due_date = hash.key?('due_date') ? hash['due_date'] : SKIP
       is_paid = hash.key?('is_paid') ? hash['is_paid'] : SKIP
       terminate_with_status =
         hash.key?('terminate_with_status') ? hash['terminate_with_status'] : SKIP
@@ -91,8 +82,7 @@ module UnivapayClientSdk
       )
 
       # Create object from extracted values.
-      SubscriptionPatchPaymentRequest.new(due_date: due_date,
-                                          is_paid: is_paid,
+      SubscriptionPatchPaymentRequest.new(is_paid: is_paid,
                                           terminate_with_status: terminate_with_status,
                                           retry_interval: retry_interval,
                                           additional_properties: additional_properties)
@@ -101,17 +91,16 @@ module UnivapayClientSdk
     # Provides a human-readable string representation of the object.
     def to_s
       class_name = self.class.name.split('::').last
-      "<#{class_name} due_date: #{@due_date}, is_paid: #{@is_paid}, terminate_with_status:"\
-      " #{@terminate_with_status}, retry_interval: #{@retry_interval}, additional_properties:"\
-      " #{@additional_properties}>"
+      "<#{class_name} is_paid: #{@is_paid}, terminate_with_status: #{@terminate_with_status},"\
+      " retry_interval: #{@retry_interval}, additional_properties: #{@additional_properties}>"
     end
 
     # Provides a debugging-friendly string with detailed object information.
     def inspect
       class_name = self.class.name.split('::').last
-      "<#{class_name} due_date: #{@due_date.inspect}, is_paid: #{@is_paid.inspect},"\
-      " terminate_with_status: #{@terminate_with_status.inspect}, retry_interval:"\
-      " #{@retry_interval.inspect}, additional_properties: #{@additional_properties}>"
+      "<#{class_name} is_paid: #{@is_paid.inspect}, terminate_with_status:"\
+      " #{@terminate_with_status.inspect}, retry_interval: #{@retry_interval.inspect},"\
+      " additional_properties: #{@additional_properties}>"
     end
   end
 end

@@ -22,17 +22,12 @@ module UnivapayClientSdk
     # @return [String]
     attr_accessor :expiration_time_shift
 
-    # The name of the customer initiating the transfer.
-    # @return [String]
-    attr_accessor :name
-
     # A mapping from model property names to API property names.
     def self.names
       @_hash = {} if @_hash.nil?
       @_hash['brand'] = 'brand'
       @_hash['expiration_period'] = 'expiration_period'
       @_hash['expiration_time_shift'] = 'expiration_time_shift'
-      @_hash['name'] = 'name'
       @_hash
     end
 
@@ -41,7 +36,6 @@ module UnivapayClientSdk
       %w[
         expiration_period
         expiration_time_shift
-        name
       ]
     end
 
@@ -51,14 +45,13 @@ module UnivapayClientSdk
     end
 
     def initialize(brand:, expiration_period: SKIP, expiration_time_shift: SKIP,
-                   name: SKIP, additional_properties: nil)
+                   additional_properties: nil)
       # Add additional model properties to the instance
       additional_properties = {} if additional_properties.nil?
 
       @brand = brand
       @expiration_period = expiration_period unless expiration_period == SKIP
       @expiration_time_shift = expiration_time_shift unless expiration_time_shift == SKIP
-      @name = name unless name == SKIP
       @additional_properties = additional_properties
     end
 
@@ -72,7 +65,6 @@ module UnivapayClientSdk
         hash.key?('expiration_period') ? hash['expiration_period'] : SKIP
       expiration_time_shift =
         hash.key?('expiration_time_shift') ? hash['expiration_time_shift'] : SKIP
-      name = hash.key?('name') ? hash['name'] : SKIP
 
       # Create a new hash for additional properties, removing known properties.
       new_hash = hash.reject { |k, _| names.value?(k) }
@@ -85,7 +77,6 @@ module UnivapayClientSdk
       TokenCreateBankTransferData.new(brand: brand,
                                       expiration_period: expiration_period,
                                       expiration_time_shift: expiration_time_shift,
-                                      name: name,
                                       additional_properties: additional_properties)
     end
 
@@ -107,7 +98,7 @@ module UnivapayClientSdk
     def to_s
       class_name = self.class.name.split('::').last
       "<#{class_name} brand: #{@brand}, expiration_period: #{@expiration_period},"\
-      " expiration_time_shift: #{@expiration_time_shift}, name: #{@name}, additional_properties:"\
+      " expiration_time_shift: #{@expiration_time_shift}, additional_properties:"\
       " #{@additional_properties}>"
     end
 
@@ -115,8 +106,8 @@ module UnivapayClientSdk
     def inspect
       class_name = self.class.name.split('::').last
       "<#{class_name} brand: #{@brand.inspect}, expiration_period: #{@expiration_period.inspect},"\
-      " expiration_time_shift: #{@expiration_time_shift.inspect}, name: #{@name.inspect},"\
-      " additional_properties: #{@additional_properties}>"
+      " expiration_time_shift: #{@expiration_time_shift.inspect}, additional_properties:"\
+      " #{@additional_properties}>"
     end
   end
 end
