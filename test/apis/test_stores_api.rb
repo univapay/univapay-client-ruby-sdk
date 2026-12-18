@@ -77,21 +77,20 @@ class StoresApiTest < ApiTestBase
       'ustomer":true,"notify_on_webhook_failure":true},"card_configuration":{"'\
       'enabled":true,"debit_enabled":true,"prepaid_enabled":false,"three_ds_re'\
       'quired":true},"online_configuration":{"enabled":true},"bank_transfer_co'\
-      'nfiguration":{"enabled":true,"match_amount":true,"expiration":"P7D"},"q'\
-      'r_scan_configuration":{"enabled":true,"forbidden_qr_scan_gateways":["we'\
-      'chat"]},"convenience_configuration":{"enabled":true,"expiration":"P3D"}'\
-      ',"paidy_configuration":{"enabled":false},"recurring_token_configuration'\
-      '":{"recurring_type":"infinite","charge_wait_period":"P7D","card_charge_'\
-      'cvv_confirmation":{"enabled":false}},"security_configuration":{"card_ch'\
-      'arge_cooldown":"PT5M","subscription_cooldown":"PT10M","restrict_ip_afte'\
-      'r_failed_charge":{"enabled":true,"count":5,"cooldown":"PT1H"},"refund_p'\
-      'ercent_limit":100,"confirmation_required":false,"min_refund_threshold":'\
-      '100,"limit_refund_by_sales":{"enabled":true,"period":"monthly","rolling'\
-      '_window":true}},"installments_configuration":{"enabled":true,"card_proc'\
-      'essor":{"revolving":true,"fixed_cycle":true},"supported_payment_types":'\
-      '["card"],"min_charge_amount":{"amount":3000,"currency":"JPY"},"max_payo'\
-      'ut_period":"P12M","only_with_processor":true},"card_brand_percent_fees"'\
-      ':{"visa":3.6,"mastercard":3.6,"jcb":3.8}}}'
+      'nfiguration":{"enabled":true,"match_amount":true,"expiration":"P7D"},"c'\
+      'onvenience_configuration":{"enabled":true,"expiration":"P3D"},"paidy_co'\
+      'nfiguration":{"enabled":false},"recurring_token_configuration":{"recurr'\
+      'ing_type":"infinite","charge_wait_period":"P7D","card_charge_cvv_confir'\
+      'mation":{"enabled":false}},"security_configuration":{"card_charge_coold'\
+      'own":"PT5M","subscription_cooldown":"PT10M","restrict_ip_after_failed_c'\
+      'harge":{"enabled":true,"count":5,"cooldown":"PT1H"},"refund_percent_lim'\
+      'it":100,"confirmation_required":false,"min_refund_threshold":100,"limit'\
+      '_refund_by_sales":{"enabled":true,"period":"monthly","rolling_window":t'\
+      'rue}},"installments_configuration":{"enabled":true,"card_processor":{"r'\
+      'evolving":true,"fixed_cycle":true},"supported_payment_types":["card"],"'\
+      'min_charge_amount":{"amount":3000,"currency":"JPY"},"max_payout_period"'\
+      ':"P12M","only_with_processor":true},"card_brand_percent_fees":{"visa":3'\
+      '.6,"mastercard":3.6,"jcb":3.8}}}'
     )
     received_body = JSON.parse(@response_catcher.response.raw_body)
     assert(ComparisonHelper.match_body(expected_body, received_body))

@@ -10,12 +10,6 @@ module UnivapayClientSdk
       # TODO: Write general description for CARD
       CARD = 'card'.freeze,
 
-      # TODO: Write general description for QR_SCAN
-      QR_SCAN = 'qr_scan'.freeze,
-
-      # TODO: Write general description for QR_MERCHANT
-      QR_MERCHANT = 'qr_merchant'.freeze,
-
       # TODO: Write general description for KONBINI
       KONBINI = 'konbini'.freeze,
 
@@ -45,8 +39,6 @@ module UnivapayClientSdk
 
       case str.downcase
       when 'card' then CARD
-      when 'qr_scan' then QR_SCAN
-      when 'qr_merchant' then QR_MERCHANT
       when 'konbini' then KONBINI
       when 'apple_pay' then APPLE_PAY
       when 'paidy' then PAIDY

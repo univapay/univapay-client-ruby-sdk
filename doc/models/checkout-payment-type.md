@@ -12,8 +12,6 @@ Payment type identifier used throughout the checkout configuration.
 | Name |
 |  --- |
 | `CARD` |
-| `QR_SCAN` |
-| `QR_MERCHANT` |
 | `KONBINI` |
 | `APPLE_PAY` |
 | `PAIDY` |

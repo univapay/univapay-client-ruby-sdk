@@ -65,8 +65,6 @@ require_relative 'univapay_client_sdk/models/token_response_card_data'
 require_relative 'univapay_client_sdk/models/token_response_konbini_data'
 require_relative 'univapay_client_sdk/models/token_response_online_data'
 require_relative 'univapay_client_sdk/models/token_response_bank_transfer_data'
-require_relative 'univapay_client_sdk/models/token_response_qr_scan_data'
-require_relative 'univapay_client_sdk/models/token_response_qr_merchant_data'
 require_relative 'univapay_client_sdk/models/' \
                  'token_response_paidy_data_shipping_address'
 require_relative 'univapay_client_sdk/models/token_response_paidy_data'
@@ -79,8 +77,6 @@ require_relative 'univapay_client_sdk/models/konbini_transaction_token'
 require_relative 'univapay_client_sdk/models/online_transaction_token'
 require_relative 'univapay_client_sdk/models/bank_transfer_transaction_token'
 require_relative 'univapay_client_sdk/models/paidy_transaction_token'
-require_relative 'univapay_client_sdk/models/qr_scan_transaction_token'
-require_relative 'univapay_client_sdk/models/qr_merchant_transaction_token'
 require_relative 'univapay_client_sdk/models/transaction_token_update_request'
 require_relative 'univapay_client_sdk/models/transaction_token_list_item'
 require_relative 'univapay_client_sdk/models/transaction_token_list'
@@ -177,13 +173,9 @@ require_relative 'univapay_client_sdk/models/' \
 require_relative 'univapay_client_sdk/models/' \
                  'merchant_webhook_card_configuration'
 require_relative 'univapay_client_sdk/models/' \
-                 'merchant_webhook_qr_scan_configuration'
-require_relative 'univapay_client_sdk/models/' \
                  'merchant_webhook_convenience_configuration'
 require_relative 'univapay_client_sdk/models/' \
                  'merchant_webhook_paidy_configuration'
-require_relative 'univapay_client_sdk/models/' \
-                 'merchant_webhook_qr_merchant_configuration'
 require_relative 'univapay_client_sdk/models/' \
                  'merchant_webhook_online_configuration'
 require_relative 'univapay_client_sdk/models/' \
@@ -236,7 +228,6 @@ require_relative 'univapay_client_sdk/models/' \
 require_relative 'univapay_client_sdk/models/' \
                  'checkout_subscription_plan_configuration'
 require_relative 'univapay_client_sdk/models/checkout_ec_configuration'
-require_relative 'univapay_client_sdk/models/checkout_qr_scan_configuration'
 require_relative 'univapay_client_sdk/models/expiration_time_shift'
 require_relative 'univapay_client_sdk/models/checkout_convenience_configuration'
 require_relative 'univapay_client_sdk/models/checkout_theme_colors'

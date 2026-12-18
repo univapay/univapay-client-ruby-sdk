@@ -76,10 +76,6 @@ module UnivapayClientSdk
     # @return [TrueClass | FalseClass]
     attr_accessor :three_ds_address_required
 
-    # Whether privileged callers may request a 3-D Secure skip.
-    # @return [TrueClass | FalseClass]
-    attr_accessor :three_ds_skip_enabled
-
     # Whether a phone number is required when running 3-D Secure.
     # @return [TrueClass | FalseClass]
     attr_accessor :three_ds_phone_number_required
@@ -103,7 +99,6 @@ module UnivapayClientSdk
       @_hash['allow_direct_token_creation'] = 'allow_direct_token_creation'
       @_hash['three_ds_required'] = 'three_ds_required'
       @_hash['three_ds_address_required'] = 'three_ds_address_required'
-      @_hash['three_ds_skip_enabled'] = 'three_ds_skip_enabled'
       @_hash['three_ds_phone_number_required'] =
         'three_ds_phone_number_required'
       @_hash
@@ -127,7 +122,6 @@ module UnivapayClientSdk
         allow_direct_token_creation
         three_ds_required
         three_ds_address_required
-        three_ds_skip_enabled
         three_ds_phone_number_required
       ]
     end
@@ -151,7 +145,6 @@ module UnivapayClientSdk
                    fail_on_new_email: SKIP, card_limit: SKIP,
                    allow_empty_cvv: SKIP, allow_direct_token_creation: SKIP,
                    three_ds_required: SKIP, three_ds_address_required: SKIP,
-                   three_ds_skip_enabled: SKIP,
                    three_ds_phone_number_required: SKIP,
                    additional_properties: nil)
       # Add additional model properties to the instance
@@ -184,7 +177,6 @@ module UnivapayClientSdk
         @three_ds_address_required =
           three_ds_address_required
       end
-      @three_ds_skip_enabled = three_ds_skip_enabled unless three_ds_skip_enabled == SKIP
       unless three_ds_phone_number_required == SKIP
         @three_ds_phone_number_required =
           three_ds_phone_number_required
@@ -224,8 +216,6 @@ module UnivapayClientSdk
         hash.key?('three_ds_required') ? hash['three_ds_required'] : SKIP
       three_ds_address_required =
         hash.key?('three_ds_address_required') ? hash['three_ds_address_required'] : SKIP
-      three_ds_skip_enabled =
-        hash.key?('three_ds_skip_enabled') ? hash['three_ds_skip_enabled'] : SKIP
       three_ds_phone_number_required =
         hash.key?('three_ds_phone_number_required') ? hash['three_ds_phone_number_required'] : SKIP
 
@@ -252,7 +242,6 @@ module UnivapayClientSdk
                                     allow_direct_token_creation: allow_direct_token_creation,
                                     three_ds_required: three_ds_required,
                                     three_ds_address_required: three_ds_address_required,
-                                    three_ds_skip_enabled: three_ds_skip_enabled,
                                     three_ds_phone_number_required: three_ds_phone_number_required,
                                     additional_properties: additional_properties)
     end
@@ -268,8 +257,7 @@ module UnivapayClientSdk
       " #{@foreign_cards_allowed}, fail_on_new_email: #{@fail_on_new_email}, card_limit:"\
       " #{@card_limit}, allow_empty_cvv: #{@allow_empty_cvv}, allow_direct_token_creation:"\
       " #{@allow_direct_token_creation}, three_ds_required: #{@three_ds_required},"\
-      " three_ds_address_required: #{@three_ds_address_required}, three_ds_skip_enabled:"\
-      " #{@three_ds_skip_enabled}, three_ds_phone_number_required:"\
+      " three_ds_address_required: #{@three_ds_address_required}, three_ds_phone_number_required:"\
       " #{@three_ds_phone_number_required}, additional_properties: #{@additional_properties}>"
     end
 
@@ -287,8 +275,7 @@ module UnivapayClientSdk
       " card_limit: #{@card_limit.inspect}, allow_empty_cvv: #{@allow_empty_cvv.inspect},"\
       " allow_direct_token_creation: #{@allow_direct_token_creation.inspect}, three_ds_required:"\
       " #{@three_ds_required.inspect}, three_ds_address_required:"\
-      " #{@three_ds_address_required.inspect}, three_ds_skip_enabled:"\
-      " #{@three_ds_skip_enabled.inspect}, three_ds_phone_number_required:"\
+      " #{@three_ds_address_required.inspect}, three_ds_phone_number_required:"\
       " #{@three_ds_phone_number_required.inspect}, additional_properties:"\
       " #{@additional_properties}>"
     end

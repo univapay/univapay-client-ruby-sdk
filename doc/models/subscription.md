@@ -76,7 +76,7 @@ subscription = Subscription.new(
   mode: ChargeMode::LIVE,
   created_on: DateTimeHelper.from_rfc3339('2024-06-26T01:51:28.627023Z'),
   three_ds: SubscriptionThreeDs.new(
-    mode: SubscriptionThreeDsMode::NORMAL,
+    mode: SubscriptionThreeDsMode::FORCE,
     redirect_endpoint: 'redirect_endpoint8',
     redirect_id: '000023a4-0000-0000-0000-000000000000',
     additional_properties: {

@@ -98,12 +98,6 @@ store = Store.new(
       prepaid_enabled: false,
       three_ds_required: true
     ),
-    qr_scan_configuration: MerchantWebhookQrScanConfiguration.new(
-      enabled: true,
-      forbidden_qr_scan_gateways: [
-        'wechat'
-      ]
-    ),
     convenience_configuration: MerchantWebhookConvenienceConfiguration.new(
       enabled: true,
       expiration: 'P3D'

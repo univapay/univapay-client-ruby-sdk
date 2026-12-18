@@ -50,10 +50,6 @@ module UnivapayClientSdk
     # @return [CheckoutEcConfiguration]
     attr_accessor :checkout_configuration
 
-    # QR-scan (CPM) payment settings applied to checkout.
-    # @return [CheckoutQrScanConfiguration]
-    attr_accessor :qr_scan_configuration
-
     # Convenience-store (konbini) payment settings applied to checkout.
     # @return [CheckoutConvenienceConfiguration]
     attr_accessor :convenience_configuration
@@ -108,7 +104,6 @@ module UnivapayClientSdk
       @_hash['subscription_plan_configuration'] =
         'subscription_plan_configuration'
       @_hash['checkout_configuration'] = 'checkout_configuration'
-      @_hash['qr_scan_configuration'] = 'qr_scan_configuration'
       @_hash['convenience_configuration'] = 'convenience_configuration'
       @_hash['paidy_configuration'] = 'paidy_configuration'
       @_hash['paidy_public_key'] = 'paidy_public_key'
@@ -133,7 +128,6 @@ module UnivapayClientSdk
         installments_configuration
         subscription_plan_configuration
         checkout_configuration
-        qr_scan_configuration
         convenience_configuration
         paidy_configuration
         paidy_public_key
@@ -158,7 +152,7 @@ module UnivapayClientSdk
                    card_configuration: SKIP, subscription_configuration: SKIP,
                    installments_configuration: SKIP,
                    subscription_plan_configuration: SKIP,
-                   checkout_configuration: SKIP, qr_scan_configuration: SKIP,
+                   checkout_configuration: SKIP,
                    convenience_configuration: SKIP, paidy_configuration: SKIP,
                    paidy_public_key: SKIP, logo_image: SKIP, theme: SKIP,
                    recurring_card_charge_cvv_confirmation: SKIP,
@@ -188,7 +182,6 @@ module UnivapayClientSdk
           subscription_plan_configuration
       end
       @checkout_configuration = checkout_configuration unless checkout_configuration == SKIP
-      @qr_scan_configuration = qr_scan_configuration unless qr_scan_configuration == SKIP
       unless convenience_configuration == SKIP
         @convenience_configuration =
           convenience_configuration
@@ -232,9 +225,6 @@ module UnivapayClientSdk
       end
       checkout_configuration = CheckoutEcConfiguration.from_hash(hash['checkout_configuration']) if
         hash['checkout_configuration']
-      if hash['qr_scan_configuration']
-        qr_scan_configuration = CheckoutQrScanConfiguration.from_hash(hash['qr_scan_configuration'])
-      end
       if hash['convenience_configuration']
         convenience_configuration = CheckoutConvenienceConfiguration.from_hash(hash['convenience_configuration'])
       end
@@ -279,7 +269,6 @@ module UnivapayClientSdk
                        installments_configuration: installments_configuration,
                        subscription_plan_configuration: subscription_plan_configuration,
                        checkout_configuration: checkout_configuration,
-                       qr_scan_configuration: qr_scan_configuration,
                        convenience_configuration: convenience_configuration,
                        paidy_configuration: paidy_configuration,
                        paidy_public_key: paidy_public_key,
@@ -300,13 +289,12 @@ module UnivapayClientSdk
       " #{@subscription_configuration}, installments_configuration:"\
       " #{@installments_configuration}, subscription_plan_configuration:"\
       " #{@subscription_plan_configuration}, checkout_configuration: #{@checkout_configuration},"\
-      " qr_scan_configuration: #{@qr_scan_configuration}, convenience_configuration:"\
-      " #{@convenience_configuration}, paidy_configuration: #{@paidy_configuration},"\
-      " paidy_public_key: #{@paidy_public_key}, logo_image: #{@logo_image}, theme: #{@theme},"\
-      " recurring_card_charge_cvv_confirmation: #{@recurring_card_charge_cvv_confirmation},"\
-      " online_configuration: #{@online_configuration}, bank_transfer_configuration:"\
-      " #{@bank_transfer_configuration}, supported_brands: #{@supported_brands},"\
-      " additional_properties: #{@additional_properties}>"
+      " convenience_configuration: #{@convenience_configuration}, paidy_configuration:"\
+      " #{@paidy_configuration}, paidy_public_key: #{@paidy_public_key}, logo_image:"\
+      " #{@logo_image}, theme: #{@theme}, recurring_card_charge_cvv_confirmation:"\
+      " #{@recurring_card_charge_cvv_confirmation}, online_configuration:"\
+      " #{@online_configuration}, bank_transfer_configuration: #{@bank_transfer_configuration},"\
+      " supported_brands: #{@supported_brands}, additional_properties: #{@additional_properties}>"
     end
 
     # Provides a debugging-friendly string with detailed object information.
@@ -318,8 +306,7 @@ module UnivapayClientSdk
       " #{@subscription_configuration.inspect}, installments_configuration:"\
       " #{@installments_configuration.inspect}, subscription_plan_configuration:"\
       " #{@subscription_plan_configuration.inspect}, checkout_configuration:"\
-      " #{@checkout_configuration.inspect}, qr_scan_configuration:"\
-      " #{@qr_scan_configuration.inspect}, convenience_configuration:"\
+      " #{@checkout_configuration.inspect}, convenience_configuration:"\
       " #{@convenience_configuration.inspect}, paidy_configuration:"\
       " #{@paidy_configuration.inspect}, paidy_public_key: #{@paidy_public_key.inspect},"\
       " logo_image: #{@logo_image.inspect}, theme: #{@theme.inspect},"\

@@ -34,10 +34,8 @@ Merchant configuration object as serialized by the backend.
 | `customer_management_configuration` | [`MerchantWebhookCustomerManagementConfiguration`](../../doc/models/merchant-webhook-customer-management-configuration.md) | Optional | Customer-management defaults. |
 | `descriptor_provided_configuration` | `TrueClass \| FalseClass` | Optional | Whether statement descriptors can be provided by merchants. |
 | `card_configuration` | [`MerchantWebhookCardConfiguration`](../../doc/models/merchant-webhook-card-configuration.md) | Optional | Card payment settings. |
-| `qr_scan_configuration` | [`MerchantWebhookQrScanConfiguration`](../../doc/models/merchant-webhook-qr-scan-configuration.md) | Optional | QR scan payment settings. |
 | `convenience_configuration` | [`MerchantWebhookConvenienceConfiguration`](../../doc/models/merchant-webhook-convenience-configuration.md) | Optional | Convenience-store payment settings. |
 | `paidy_configuration` | [`MerchantWebhookPaidyConfiguration`](../../doc/models/merchant-webhook-paidy-configuration.md) | Optional | Paidy payment settings. |
-| `qr_merchant_configuration` | [`MerchantWebhookQrMerchantConfiguration`](../../doc/models/merchant-webhook-qr-merchant-configuration.md) | Optional | QR merchant payment settings. |
 | `online_configuration` | [`MerchantWebhookOnlineConfiguration`](../../doc/models/merchant-webhook-online-configuration.md) | Optional | Online payment settings. |
 | `bank_transfer_configuration` | [`MerchantWebhookBankTransferConfiguration`](../../doc/models/merchant-webhook-bank-transfer-configuration.md) | Optional | Bank transfer payment settings. |
 | `platform_credentials_enabled` | `TrueClass \| FalseClass` | Optional | Whether platform credentials are enabled. |
@@ -177,20 +175,11 @@ merchant_webhook_configuration = MerchantWebhookConfiguration.new(
     three_ds_required: true,
     allow_direct_token_creation: false
   ),
-  qr_scan_configuration: MerchantWebhookQrScanConfiguration.new(
-    enabled: true,
-    forbidden_qr_scan_gateways: [
-      'wechat'
-    ]
-  ),
   convenience_configuration: MerchantWebhookConvenienceConfiguration.new(
     enabled: true,
     expiration: 'P3D'
   ),
   paidy_configuration: MerchantWebhookPaidyConfiguration.new(
-    enabled: false
-  ),
-  qr_merchant_configuration: MerchantWebhookQrMerchantConfiguration.new(
     enabled: false
   ),
   online_configuration: MerchantWebhookOnlineConfiguration.new(

@@ -33,14 +33,6 @@ module UnivapayClientSdk
             LeafType.new(PaidyTransactionToken, UnionTypeContext.new(
               discriminator_value: 'paidy',
               discriminator: 'payment_type'
-            )),
-            LeafType.new(QrScanTransactionToken, UnionTypeContext.new(
-              discriminator_value: 'qr_scan',
-              discriminator: 'payment_type'
-            )),
-            LeafType.new(QrMerchantTransactionToken, UnionTypeContext.new(
-              discriminator_value: 'qr_merchant',
-              discriminator: 'payment_type'
             ))
           ]
         ),
@@ -191,14 +183,6 @@ module UnivapayClientSdk
             )),
             LeafType.new(PaidyTransactionToken, UnionTypeContext.new(
               discriminator_value: 'paidy',
-              discriminator: 'payment_type'
-            )),
-            LeafType.new(QrScanTransactionToken, UnionTypeContext.new(
-              discriminator_value: 'qr_scan',
-              discriminator: 'payment_type'
-            )),
-            LeafType.new(QrMerchantTransactionToken, UnionTypeContext.new(
-              discriminator_value: 'qr_merchant',
               discriminator: 'payment_type'
             ))
           ],

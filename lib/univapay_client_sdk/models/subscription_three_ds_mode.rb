@@ -17,12 +17,6 @@ module UnivapayClientSdk
       # TODO: Write general description for FORCE
       FORCE = 'force'.freeze,
 
-      # TODO: Write general description for SKIP
-      SKIP = 'skip'.freeze,
-
-      # TODO: Write general description for IF_AVAILABLE
-      IF_AVAILABLE = 'if_available'.freeze,
-
       # TODO: Write general description for PROVIDED
       PROVIDED = 'provided'.freeze
     ].freeze
@@ -42,8 +36,6 @@ module UnivapayClientSdk
       when 'normal' then NORMAL
       when 'require' then REQUIRE
       when 'force' then FORCE
-      when 'skip' then SKIP
-      when 'if_available' then IF_AVAILABLE
       when 'provided' then PROVIDED
       else
         default_value

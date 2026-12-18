@@ -17,16 +17,13 @@ module UnivapayClientSdk
     # Brand identifier for `payment_type`. For `card` and `apple_pay`, one of
     # the common `CardBrand` values (`visa`, `mastercard`, `american_express`,
     # `maestro`, `discover`, `jcb`, `diners_club`, `private_label`, `unionpay`)
-    # or an `unmapped_<raw value>` fallback. For `qr_scan`, a QR-CPM brand (e.g.
-    # `pay_pay`, `we_chat`, `qq`, `line_pay`, `au_pay`, `alipay_china`). For
-    # `qr_merchant`, a QR-MPM brand (e.g. `rakuten_pay_merchant`,
-    # `alipay_merchant_qr`, `pay_pay_merchant`, `d_barai_mpm`, `we_chat_mpm`).
-    # For `online`, an online-redirect brand (e.g. `alipay_online`,
-    # `pay_pay_online`, `we_chat_online`, `d_barai_online`, `kakaopay`). For
-    # `konbini`, a convenience-store brand (e.g. `seven_eleven`, `family_mart`,
-    # `lawson`). For `paidy` and `bank_transfer`, the payment type's own
-    # identifier. The full brand catalogue is large and gateway-dependent —
-    # treat this as an open string, not a fixed set.
+    # or an `unmapped_<raw value>` fallback. For `online`, an online-redirect
+    # brand (e.g. `alipay_online`, `pay_pay_online`, `we_chat_online`,
+    # `d_barai_online`, `kakaopay`). For `konbini`, a convenience-store brand
+    # (e.g. `seven_eleven`, `family_mart`, `lawson`). For `paidy` and
+    # `bank_transfer`, the payment type's own identifier. The full brand
+    # catalogue is large and gateway-dependent — treat this as an open string,
+    # not a fixed set.
     # @return [String]
     attr_accessor :brand
 
@@ -34,11 +31,6 @@ module UnivapayClientSdk
     # `apple_pay`.
     # @return [String]
     attr_accessor :card_brand
-
-    # Legacy alias of `brand`. Present only when `payment_type` is
-    # `qr_merchant`.
-    # @return [String]
-    attr_accessor :qr_brand
 
     # Legacy alias of `brand`. Present only when `payment_type` is `online`.
     # @return [String]
@@ -92,7 +84,6 @@ module UnivapayClientSdk
       @_hash['payment_type'] = 'payment_type'
       @_hash['brand'] = 'brand'
       @_hash['card_brand'] = 'card_brand'
-      @_hash['qr_brand'] = 'qr_brand'
       @_hash['online_brand'] = 'online_brand'
       @_hash['dynamic_info'] = 'dynamic_info'
       @_hash['support_auth_capture'] = 'support_auth_capture'
@@ -113,7 +104,6 @@ module UnivapayClientSdk
         payment_type
         brand
         card_brand
-        qr_brand
         online_brand
         dynamic_info
         support_auth_capture
@@ -137,7 +127,7 @@ module UnivapayClientSdk
     end
 
     def initialize(payment_type: SKIP, brand: SKIP, card_brand: SKIP,
-                   qr_brand: SKIP, online_brand: SKIP, dynamic_info: SKIP,
+                   online_brand: SKIP, dynamic_info: SKIP,
                    support_auth_capture: SKIP, requires_full_name: SKIP,
                    requires_cvv: SKIP, countries_allowed: SKIP,
                    supported_currencies: SKIP, cvv_auth: SKIP,
@@ -149,7 +139,6 @@ module UnivapayClientSdk
       @payment_type = payment_type unless payment_type == SKIP
       @brand = brand unless brand == SKIP
       @card_brand = card_brand unless card_brand == SKIP
-      @qr_brand = qr_brand unless qr_brand == SKIP
       @online_brand = online_brand unless online_brand == SKIP
       @dynamic_info = dynamic_info unless dynamic_info == SKIP
       @support_auth_capture = support_auth_capture unless support_auth_capture == SKIP
@@ -172,7 +161,6 @@ module UnivapayClientSdk
       payment_type = hash.key?('payment_type') ? hash['payment_type'] : SKIP
       brand = hash.key?('brand') ? hash['brand'] : SKIP
       card_brand = hash.key?('card_brand') ? hash['card_brand'] : SKIP
-      qr_brand = hash.key?('qr_brand') ? hash['qr_brand'] : SKIP
       online_brand = hash.key?('online_brand') ? hash['online_brand'] : SKIP
       dynamic_info = hash.key?('dynamic_info') ? hash['dynamic_info'] : SKIP
       support_auth_capture =
@@ -201,7 +189,6 @@ module UnivapayClientSdk
       CheckoutSupportedBrand.new(payment_type: payment_type,
                                  brand: brand,
                                  card_brand: card_brand,
-                                 qr_brand: qr_brand,
                                  online_brand: online_brand,
                                  dynamic_info: dynamic_info,
                                  support_auth_capture: support_auth_capture,
@@ -220,8 +207,8 @@ module UnivapayClientSdk
     def to_s
       class_name = self.class.name.split('::').last
       "<#{class_name} payment_type: #{@payment_type}, brand: #{@brand}, card_brand:"\
-      " #{@card_brand}, qr_brand: #{@qr_brand}, online_brand: #{@online_brand}, dynamic_info:"\
-      " #{@dynamic_info}, support_auth_capture: #{@support_auth_capture}, requires_full_name:"\
+      " #{@card_brand}, online_brand: #{@online_brand}, dynamic_info: #{@dynamic_info},"\
+      " support_auth_capture: #{@support_auth_capture}, requires_full_name:"\
       " #{@requires_full_name}, requires_cvv: #{@requires_cvv}, countries_allowed:"\
       " #{@countries_allowed}, supported_currencies: #{@supported_currencies}, cvv_auth:"\
       " #{@cvv_auth}, installment_capable: #{@installment_capable}, mcp_capable: #{@mcp_capable},"\
@@ -232,10 +219,10 @@ module UnivapayClientSdk
     def inspect
       class_name = self.class.name.split('::').last
       "<#{class_name} payment_type: #{@payment_type.inspect}, brand: #{@brand.inspect},"\
-      " card_brand: #{@card_brand.inspect}, qr_brand: #{@qr_brand.inspect}, online_brand:"\
-      " #{@online_brand.inspect}, dynamic_info: #{@dynamic_info.inspect}, support_auth_capture:"\
-      " #{@support_auth_capture.inspect}, requires_full_name: #{@requires_full_name.inspect},"\
-      " requires_cvv: #{@requires_cvv.inspect}, countries_allowed: #{@countries_allowed.inspect},"\
+      " card_brand: #{@card_brand.inspect}, online_brand: #{@online_brand.inspect}, dynamic_info:"\
+      " #{@dynamic_info.inspect}, support_auth_capture: #{@support_auth_capture.inspect},"\
+      " requires_full_name: #{@requires_full_name.inspect}, requires_cvv:"\
+      " #{@requires_cvv.inspect}, countries_allowed: #{@countries_allowed.inspect},"\
       " supported_currencies: #{@supported_currencies.inspect}, cvv_auth: #{@cvv_auth.inspect},"\
       " installment_capable: #{@installment_capable.inspect}, mcp_capable:"\
       " #{@mcp_capable.inspect}, mcp_only: #{@mcp_only.inspect}, additional_properties:"\

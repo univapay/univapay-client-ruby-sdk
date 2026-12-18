@@ -43,7 +43,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 
 **201**: Token Created
 
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `data` property of this instance returns the response data which is of type `CardTransactionToken | KonbiniTransactionToken | OnlineTransactionToken | BankTransferTransactionToken | PaidyTransactionToken | QrScanTransactionToken | QrMerchantTransactionToken`.
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `data` property of this instance returns the response data which is of type `CardTransactionToken | KonbiniTransactionToken | OnlineTransactionToken | BankTransferTransactionToken | PaidyTransactionToken`.
 
 ## Example Usage
 
@@ -495,7 +495,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 
 **200**: Token Details
 
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `data` property of this instance returns the response data which is of type `CardTransactionToken | KonbiniTransactionToken | OnlineTransactionToken | BankTransferTransactionToken | PaidyTransactionToken | QrScanTransactionToken | QrMerchantTransactionToken`.
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `data` property of this instance returns the response data which is of type `CardTransactionToken | KonbiniTransactionToken | OnlineTransactionToken | BankTransferTransactionToken | PaidyTransactionToken`.
 
 ## Example Usage
 
@@ -638,7 +638,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 
 **200**: Token Updated Successfully
 
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `data` property of this instance returns the response data which is of type `CardTransactionToken | KonbiniTransactionToken | OnlineTransactionToken | BankTransferTransactionToken | PaidyTransactionToken | QrScanTransactionToken | QrMerchantTransactionToken`.
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `data` property of this instance returns the response data which is of type `CardTransactionToken | KonbiniTransactionToken | OnlineTransactionToken | BankTransferTransactionToken | PaidyTransactionToken`.
 
 ## Example Usage
 

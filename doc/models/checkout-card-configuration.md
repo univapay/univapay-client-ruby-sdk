@@ -28,7 +28,6 @@ Card payment settings applied to checkout.
 | `allow_direct_token_creation` | `TrueClass \| FalseClass` | Optional | Whether direct card token creation is allowed without a hosted capture flow. |
 | `three_ds_required` | `TrueClass \| FalseClass` | Optional | Whether 3-D Secure is required for eligible card flows. |
 | `three_ds_address_required` | `TrueClass \| FalseClass` | Optional | Whether billing address data is required when running 3-D Secure. |
-| `three_ds_skip_enabled` | `TrueClass \| FalseClass` | Optional | Whether privileged callers may request a 3-D Secure skip. |
 | `three_ds_phone_number_required` | `TrueClass \| FalseClass` | Optional | Whether a phone number is required when running 3-D Secure. |
 | `additional_properties` | `Hash[String, Object]` | Optional | - |
 
@@ -46,7 +45,6 @@ checkout_card_configuration = CheckoutCardConfiguration.new(
   allow_direct_token_creation: true,
   three_ds_required: false,
   three_ds_address_required: false,
-  three_ds_skip_enabled: false,
   three_ds_phone_number_required: true,
   additional_properties: {
     'exampleAdditionalProperty' => JSON.parse('{"key1":"val1","key2":"val2"}')

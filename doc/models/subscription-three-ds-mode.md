@@ -14,13 +14,11 @@
 | `NORMAL` |
 | `REQUIRE` |
 | `FORCE` |
-| `SKIP` |
-| `IF_AVAILABLE` |
 | `PROVIDED` |
 
 ## Example
 
 ```ruby
-subscription_three_ds_mode = SubscriptionThreeDsMode::NORMAL
+subscription_three_ds_mode = SubscriptionThreeDsMode::FORCE
 ```
 

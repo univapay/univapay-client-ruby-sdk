@@ -66,10 +66,6 @@ module UnivapayClientSdk
     # @return [TrueClass | FalseClass]
     attr_accessor :three_ds_address_required
 
-    # Allows privileged callers to request 3-D Secure skip mode.
-    # @return [TrueClass | FalseClass]
-    attr_accessor :three_ds_skip_enabled
-
     # Allows direct card token creation without hosted capture flows.
     # @return [TrueClass | FalseClass]
     attr_accessor :allow_direct_token_creation
@@ -96,7 +92,6 @@ module UnivapayClientSdk
       @_hash['only_direct_currency'] = 'only_direct_currency'
       @_hash['three_ds_required'] = 'three_ds_required'
       @_hash['three_ds_address_required'] = 'three_ds_address_required'
-      @_hash['three_ds_skip_enabled'] = 'three_ds_skip_enabled'
       @_hash['allow_direct_token_creation'] = 'allow_direct_token_creation'
       @_hash['three_ds_phone_number_required'] =
         'three_ds_phone_number_required'
@@ -120,7 +115,6 @@ module UnivapayClientSdk
         only_direct_currency
         three_ds_required
         three_ds_address_required
-        three_ds_skip_enabled
         allow_direct_token_creation
         three_ds_phone_number_required
       ]
@@ -143,7 +137,6 @@ module UnivapayClientSdk
         only_direct_currency
         three_ds_required
         three_ds_address_required
-        three_ds_skip_enabled
         allow_direct_token_creation
         three_ds_phone_number_required
       ]
@@ -156,7 +149,7 @@ module UnivapayClientSdk
                    foreign_cards_allowed: SKIP, fail_on_new_email: SKIP,
                    card_limit: SKIP, allow_empty_cvv: SKIP,
                    only_direct_currency: SKIP, three_ds_required: SKIP,
-                   three_ds_address_required: SKIP, three_ds_skip_enabled: SKIP,
+                   three_ds_address_required: SKIP,
                    allow_direct_token_creation: SKIP,
                    three_ds_phone_number_required: SKIP,
                    additional_properties: nil)
@@ -186,7 +179,6 @@ module UnivapayClientSdk
         @three_ds_address_required =
           three_ds_address_required
       end
-      @three_ds_skip_enabled = three_ds_skip_enabled unless three_ds_skip_enabled == SKIP
       unless allow_direct_token_creation == SKIP
         @allow_direct_token_creation =
           allow_direct_token_creation
@@ -228,8 +220,6 @@ module UnivapayClientSdk
         hash.key?('three_ds_required') ? hash['three_ds_required'] : SKIP
       three_ds_address_required =
         hash.key?('three_ds_address_required') ? hash['three_ds_address_required'] : SKIP
-      three_ds_skip_enabled =
-        hash.key?('three_ds_skip_enabled') ? hash['three_ds_skip_enabled'] : SKIP
       allow_direct_token_creation =
         hash.key?('allow_direct_token_creation') ? hash['allow_direct_token_creation'] : SKIP
       three_ds_phone_number_required =
@@ -257,7 +247,6 @@ module UnivapayClientSdk
                                            only_direct_currency: only_direct_currency,
                                            three_ds_required: three_ds_required,
                                            three_ds_address_required: three_ds_address_required,
-                                           three_ds_skip_enabled: three_ds_skip_enabled,
                                            allow_direct_token_creation: allow_direct_token_creation,
                                            three_ds_phone_number_required: three_ds_phone_number_required,
                                            additional_properties: additional_properties)
@@ -273,10 +262,9 @@ module UnivapayClientSdk
       " foreign_cards_allowed: #{@foreign_cards_allowed}, fail_on_new_email:"\
       " #{@fail_on_new_email}, card_limit: #{@card_limit}, allow_empty_cvv: #{@allow_empty_cvv},"\
       " only_direct_currency: #{@only_direct_currency}, three_ds_required: #{@three_ds_required},"\
-      " three_ds_address_required: #{@three_ds_address_required}, three_ds_skip_enabled:"\
-      " #{@three_ds_skip_enabled}, allow_direct_token_creation: #{@allow_direct_token_creation},"\
-      " three_ds_phone_number_required: #{@three_ds_phone_number_required}, additional_properties:"\
-      " #{@additional_properties}>"
+      " three_ds_address_required: #{@three_ds_address_required}, allow_direct_token_creation:"\
+      " #{@allow_direct_token_creation}, three_ds_phone_number_required:"\
+      " #{@three_ds_phone_number_required}, additional_properties: #{@additional_properties}>"
     end
 
     # Provides a debugging-friendly string with detailed object information.
@@ -292,8 +280,7 @@ module UnivapayClientSdk
       " card_limit: #{@card_limit.inspect}, allow_empty_cvv: #{@allow_empty_cvv.inspect},"\
       " only_direct_currency: #{@only_direct_currency.inspect}, three_ds_required:"\
       " #{@three_ds_required.inspect}, three_ds_address_required:"\
-      " #{@three_ds_address_required.inspect}, three_ds_skip_enabled:"\
-      " #{@three_ds_skip_enabled.inspect}, allow_direct_token_creation:"\
+      " #{@three_ds_address_required.inspect}, allow_direct_token_creation:"\
       " #{@allow_direct_token_creation.inspect}, three_ds_phone_number_required:"\
       " #{@three_ds_phone_number_required.inspect}, additional_properties:"\
       " #{@additional_properties}>"

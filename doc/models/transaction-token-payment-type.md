@@ -16,12 +16,10 @@ Transaction Token Payment Type schema.
 | `ONLINE` |
 | `KONBINI` |
 | `BANK_TRANSFER` |
-| `QR_SCAN` |
-| `QR_MERCHANT` |
 
 ## Example
 
 ```ruby
-transaction_token_payment_type = TransactionTokenPaymentType::BANK_TRANSFER
+transaction_token_payment_type = TransactionTokenPaymentType::KONBINI
 ```
 

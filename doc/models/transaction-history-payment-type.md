@@ -12,8 +12,6 @@ The payment method used for the underlying charge.
 | Name |
 |  --- |
 | `CARD` |
-| `QR_SCAN` |
-| `QR_MERCHANT` |
 | `KONBINI` |
 | `APPLE_PAY` |
 | `PAIDY` |
@@ -23,6 +21,6 @@ The payment method used for the underlying charge.
 ## Example
 
 ```ruby
-transaction_history_payment_type = TransactionHistoryPaymentType::APPLE_PAY
+transaction_history_payment_type = TransactionHistoryPaymentType::ONLINE
 ```
 

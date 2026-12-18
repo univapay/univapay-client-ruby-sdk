@@ -93,10 +93,6 @@ module UnivapayClientSdk
     # @return [MerchantWebhookCardConfiguration]
     attr_accessor :card_configuration
 
-    # QR scan payment settings.
-    # @return [MerchantWebhookQrScanConfiguration]
-    attr_accessor :qr_scan_configuration
-
     # Convenience-store payment settings.
     # @return [MerchantWebhookConvenienceConfiguration]
     attr_accessor :convenience_configuration
@@ -104,10 +100,6 @@ module UnivapayClientSdk
     # Paidy payment settings.
     # @return [MerchantWebhookPaidyConfiguration]
     attr_accessor :paidy_configuration
-
-    # QR merchant payment settings.
-    # @return [MerchantWebhookQrMerchantConfiguration]
-    attr_accessor :qr_merchant_configuration
 
     # Online payment settings.
     # @return [MerchantWebhookOnlineConfiguration]
@@ -154,10 +146,8 @@ module UnivapayClientSdk
       @_hash['descriptor_provided_configuration'] =
         'descriptor_provided_configuration'
       @_hash['card_configuration'] = 'card_configuration'
-      @_hash['qr_scan_configuration'] = 'qr_scan_configuration'
       @_hash['convenience_configuration'] = 'convenience_configuration'
       @_hash['paidy_configuration'] = 'paidy_configuration'
-      @_hash['qr_merchant_configuration'] = 'qr_merchant_configuration'
       @_hash['online_configuration'] = 'online_configuration'
       @_hash['bank_transfer_configuration'] = 'bank_transfer_configuration'
       @_hash['platform_credentials_enabled'] = 'platform_credentials_enabled'
@@ -190,10 +180,8 @@ module UnivapayClientSdk
         customer_management_configuration
         descriptor_provided_configuration
         card_configuration
-        qr_scan_configuration
         convenience_configuration
         paidy_configuration
-        qr_merchant_configuration
         online_configuration
         bank_transfer_configuration
         platform_credentials_enabled
@@ -228,9 +216,8 @@ module UnivapayClientSdk
                    subscription_configuration: SKIP,
                    customer_management_configuration: SKIP,
                    descriptor_provided_configuration: SKIP,
-                   card_configuration: SKIP, qr_scan_configuration: SKIP,
-                   convenience_configuration: SKIP, paidy_configuration: SKIP,
-                   qr_merchant_configuration: SKIP, online_configuration: SKIP,
+                   card_configuration: SKIP, convenience_configuration: SKIP,
+                   paidy_configuration: SKIP, online_configuration: SKIP,
                    bank_transfer_configuration: SKIP,
                    platform_credentials_enabled: SKIP,
                    tagged_platform_credentials_enabled: SKIP,
@@ -280,16 +267,11 @@ module UnivapayClientSdk
           descriptor_provided_configuration
       end
       @card_configuration = card_configuration unless card_configuration == SKIP
-      @qr_scan_configuration = qr_scan_configuration unless qr_scan_configuration == SKIP
       unless convenience_configuration == SKIP
         @convenience_configuration =
           convenience_configuration
       end
       @paidy_configuration = paidy_configuration unless paidy_configuration == SKIP
-      unless qr_merchant_configuration == SKIP
-        @qr_merchant_configuration =
-          qr_merchant_configuration
-      end
       @online_configuration = online_configuration unless online_configuration == SKIP
       unless bank_transfer_configuration == SKIP
         @bank_transfer_configuration =
@@ -383,17 +365,11 @@ module UnivapayClientSdk
         hash.key?('descriptor_provided_configuration') ? hash['descriptor_provided_configuration'] : SKIP
       card_configuration = MerchantWebhookCardConfiguration.from_hash(hash['card_configuration']) if
         hash['card_configuration']
-      if hash['qr_scan_configuration']
-        qr_scan_configuration = MerchantWebhookQrScanConfiguration.from_hash(hash['qr_scan_configuration'])
-      end
       if hash['convenience_configuration']
         convenience_configuration = MerchantWebhookConvenienceConfiguration.from_hash(hash['convenience_configuration'])
       end
       if hash['paidy_configuration']
         paidy_configuration = MerchantWebhookPaidyConfiguration.from_hash(hash['paidy_configuration'])
-      end
-      if hash['qr_merchant_configuration']
-        qr_merchant_configuration = MerchantWebhookQrMerchantConfiguration.from_hash(hash['qr_merchant_configuration'])
       end
       if hash['online_configuration']
         online_configuration = MerchantWebhookOnlineConfiguration.from_hash(hash['online_configuration'])
@@ -435,10 +411,8 @@ module UnivapayClientSdk
                                        customer_management_configuration: customer_management_configuration,
                                        descriptor_provided_configuration: descriptor_provided_configuration,
                                        card_configuration: card_configuration,
-                                       qr_scan_configuration: qr_scan_configuration,
                                        convenience_configuration: convenience_configuration,
                                        paidy_configuration: paidy_configuration,
-                                       qr_merchant_configuration: qr_merchant_configuration,
                                        online_configuration: online_configuration,
                                        bank_transfer_configuration: bank_transfer_configuration,
                                        platform_credentials_enabled: platform_credentials_enabled,
@@ -463,10 +437,9 @@ module UnivapayClientSdk
       " #{@subscription_configuration}, customer_management_configuration:"\
       " #{@customer_management_configuration}, descriptor_provided_configuration:"\
       " #{@descriptor_provided_configuration}, card_configuration: #{@card_configuration},"\
-      " qr_scan_configuration: #{@qr_scan_configuration}, convenience_configuration:"\
-      " #{@convenience_configuration}, paidy_configuration: #{@paidy_configuration},"\
-      " qr_merchant_configuration: #{@qr_merchant_configuration}, online_configuration:"\
-      " #{@online_configuration}, bank_transfer_configuration: #{@bank_transfer_configuration},"\
+      " convenience_configuration: #{@convenience_configuration}, paidy_configuration:"\
+      " #{@paidy_configuration}, online_configuration: #{@online_configuration},"\
+      " bank_transfer_configuration: #{@bank_transfer_configuration},"\
       " platform_credentials_enabled: #{@platform_credentials_enabled},"\
       " tagged_platform_credentials_enabled: #{@tagged_platform_credentials_enabled},"\
       " additional_properties: #{@additional_properties}>"
@@ -491,15 +464,13 @@ module UnivapayClientSdk
       " #{@subscription_configuration.inspect}, customer_management_configuration:"\
       " #{@customer_management_configuration.inspect}, descriptor_provided_configuration:"\
       " #{@descriptor_provided_configuration.inspect}, card_configuration:"\
-      " #{@card_configuration.inspect}, qr_scan_configuration: #{@qr_scan_configuration.inspect},"\
-      " convenience_configuration: #{@convenience_configuration.inspect}, paidy_configuration:"\
-      " #{@paidy_configuration.inspect}, qr_merchant_configuration:"\
-      " #{@qr_merchant_configuration.inspect}, online_configuration:"\
-      " #{@online_configuration.inspect}, bank_transfer_configuration:"\
-      " #{@bank_transfer_configuration.inspect}, platform_credentials_enabled:"\
-      " #{@platform_credentials_enabled.inspect}, tagged_platform_credentials_enabled:"\
-      " #{@tagged_platform_credentials_enabled.inspect}, additional_properties:"\
-      " #{@additional_properties}>"
+      " #{@card_configuration.inspect}, convenience_configuration:"\
+      " #{@convenience_configuration.inspect}, paidy_configuration:"\
+      " #{@paidy_configuration.inspect}, online_configuration: #{@online_configuration.inspect},"\
+      " bank_transfer_configuration: #{@bank_transfer_configuration.inspect},"\
+      " platform_credentials_enabled: #{@platform_credentials_enabled.inspect},"\
+      " tagged_platform_credentials_enabled: #{@tagged_platform_credentials_enabled.inspect},"\
+      " additional_properties: #{@additional_properties}>"
     end
   end
 end

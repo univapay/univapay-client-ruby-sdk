@@ -65,8 +65,6 @@ module UnivapayClientSdk
     # `chargeback_reverse` cannot be set when creating a refund, and an existing
     # reason cannot be switched between chargeback and non-chargeback reasons. |
     # | 400 | INVALID_TOKEN_TYPE | Invalid transaction token type. |
-    # | 400 | INVALID_QR_SCAN_GATEWAY | The QR code scanning gateway is not
-    # configured or not active. |
     # | 400 | LAST_NAME_REQUIRED | A space-separated last name is required for
     # the cardholder. |
     # | 400 | LIVE_MODE_NOT_ENABLED_WHEN_UNVERIFIED | Account review must be
@@ -92,8 +90,6 @@ module UnivapayClientSdk
     # token on a subscription). |
     # | 400 | PROCESSING_MODE_MISMATCH | Application token and transaction token
     # modes do not match (e.g., live vs. test). |
-    # | 400 | QR_PROCESSING_DISABLED | QR processing is disabled for this
-    # payment method. |
     # | 400 | RECURRING_TOKEN_DISABLED | Transaction token is disabled or the
     # account lacks permission to use recurring tokens. |
     # | 400 | RECURRING_USAGE_LIMIT_REQUIRED | The `usage_limit` parameter is

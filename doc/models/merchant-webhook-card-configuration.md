@@ -27,7 +27,6 @@ Card payment settings.
 | `only_direct_currency` | `TrueClass \| FalseClass` | Optional | Limits card processing to direct-settlement currencies only. |
 | `three_ds_required` | `TrueClass \| FalseClass` | Optional | Requires 3-D Secure for eligible card flows. |
 | `three_ds_address_required` | `TrueClass \| FalseClass` | Optional | Requires billing address data when running 3-D Secure. |
-| `three_ds_skip_enabled` | `TrueClass \| FalseClass` | Optional | Allows privileged callers to request 3-D Secure skip mode. |
 | `allow_direct_token_creation` | `TrueClass \| FalseClass` | Optional | Allows direct card token creation without hosted capture flows. |
 | `three_ds_phone_number_required` | `TrueClass \| FalseClass` | Optional | Requires a phone number when running 3-D Secure. |
 | `additional_properties` | `Hash[String, Object]` | Optional | - |
